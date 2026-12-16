@@ -385,25 +385,26 @@
    "no": 14,
    "ch": 1,
    "chapter": "Ch.1 삼각형의 성질과 닮음",
-   "unit": "내심·외각 이등분선의 각",
+   "unit": "이등분선과 내심의 비",
    "difficulty": "상",
    "advanced": true,
-   "summary": "∠BIC=124° → 외각 이등분선의 교점 P, ∠BPC",
-   "question": "삼각형 ABC의 내심을 I라 하자. ∠BIC = 124°일 때, ∠B와 ∠C의 외각의 이등분선이 만나는 점을 P라 하면 ∠BPC의 크기를 구하시오.",
-   "answer": "56°",
+   "summary": "AB=10, AC=8, BC=12, AI:ID",
+   "question": "삼각형 ABC에서 AB = 10, AC = 8, BC = 12이다. ∠A의 이등분선이 변 BC와 만나는 점을 D, ∠B의 이등분선이 선분 AD와 만나는 점을 I라 할 때, AI : ID를 가장 간단한 자연수의 비로 나타내시오.",
+   "answer": "3 : 2",
    "steps": [
-    "∠BIC = 90° + ½∠A → 124° = 90° + ½∠A → ∠A = 68°",
-    "∠BPC = 90° - ½∠A (외각의 이등분선의 교점)",
-    "∠BPC = 90° - 34° = 56°"
+    "∠A의 이등분선 정리: BD : DC = AB : AC = 10 : 8 = 5 : 4",
+    "BD = 12 × 5/9 = 20/3",
+    "△ABD에서 BI는 ∠B의 이등분선 → AI : ID = AB : BD",
+    "AI : ID = 10 : 20/3 = 30 : 20 = 3 : 2"
    ],
-   "detail": "내심 I에 대하여 ∠BIC = 90° + ½∠A 이므로\n124° = 90° + ½∠A → ½∠A = 34° → ∠A = 68°\n∠B와 ∠C의 외각의 이등분선의 교점 P에 대하여\n∠PBC = 90° - ½∠B, ∠PCB = 90° - ½∠C\n이므로\n∠BPC = 180° - (∠PBC + ∠PCB) = 180° - (180° - ½(∠B + ∠C)) = ½(∠B + ∠C) = ½(112°) = 56°\n(공식) ∠BPC = 90° - ½∠A = 90° - 34° = 56°",
-   "labelTitle": "G-14 · 내심과 외각 이등분선",
-   "labelBody": "답: 56°\n∠BIC=90+∠A/2\n→ ∠A=68°\n∠BPC=90-∠A/2\n=56°",
+   "detail": "∠A의 이등분선 AD에 대하여 각의 이등분선 정리를 쓰면\nBD : DC = AB : AC = 10 : 8 = 5 : 4\nBD + DC = 12 이므로 BD = 12 × 5/9 = 20/3 이다.\n이제 삼각형 ABD에서 BI가 ∠B의 이등분선이므로 각의 이등분선 정리를 다시 적용하면\nAI : ID = AB : BD = 10 : 20/3 = 30 : 20 = 3 : 2\n이다.\n(정리) 삼각형 ABC에서 ∠A의 이등분선이 BC와 D에서 만나고 내심이 I일 때 AI : ID = (AB + AC) : BC = 18 : 12 = 3 : 2",
+   "labelTitle": "G-14 · 이등분선과 내심의 비",
+   "labelBody": "답: 3:2\nBD=12×5/9=20/3\nAI:ID=10:20/3\n=3:2",
    "figure": "wb1fig/g14.png",
-   "figAlt": "내심 I와 외각 이등분선의 교점 P",
+   "figAlt": "∠A, ∠B의 이등분선이 만나는 점 I",
    "query": "?q=G-14",
    "solutionUrl": "https://junhojay0102.github.io/answer-plz/?q=G-14",
-   "c15Url": "https://junhojay0102.github.io/c15-printer/?title=G-14+%C2%B7+%EB%82%B4%EC%8B%AC%EA%B3%BC+%EC%99%B8%EA%B0%81+%EC%9D%B4%EB%93%B1%EB%B6%84%EC%84%A0&body=%EB%8B%B5%3A+56%C2%B0%0A%E2%88%A0BIC%3D90%2B%E2%88%A0A%2F2%0A%E2%86%92+%E2%88%A0A%3D68%C2%B0%0A%E2%88%A0BPC%3D90-%E2%88%A0A%2F2%0A%3D56%C2%B0&fsize=18"
+   "c15Url": "https://junhojay0102.github.io/c15-printer/?title=G-14+%C2%B7+%EC%9D%B4%EB%93%B1%EB%B6%84%EC%84%A0%EA%B3%BC+%EB%82%B4%EC%8B%AC%EC%9D%98+%EB%B9%84&body=%EB%8B%B5%3A+3%3A2%0ABD%3D12%C3%975%2F9%3D20%2F3%0AAI%3AID%3D10%3A20%2F3%0A%3D3%3A2&fsize=18"
   },
   {
    "code": "G-15",

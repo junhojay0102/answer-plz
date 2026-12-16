@@ -7,6 +7,8 @@ C15 라벨 프린터 앱(<https://junhojay0102.github.io/c15-printer/>)과는 �
 - 문항 바로 열기: `https://junhojay0102.github.io/answer-plz/?q=LT-21` (문항 코드 `LT-01` ~ `LT-30`)
 - 시험지·정답지 PDF: QR을 찍으면 위 `?q=` 주소가 열립니다.
 
+> **배포**: GitHub Pages 소스는 `gh-pages` 브랜치입니다. `git push origin main && git push origin main:gh-pages` 두 줄을 같이 실행합니다.
+
 ## 구성
 
 | 파일 | 설명 |

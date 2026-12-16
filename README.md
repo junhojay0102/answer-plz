@@ -1,11 +1,19 @@
-# 중등 심화 레벨테스트 · 문항 해설
+# 문항 해설 · 레벨테스트 30제 / 1권 도형 60제
 
-중1~중3 전 과정 최상위 심화 수학 레벨테스트 30문항의 **정답·단계별 핵심 풀이**를 QR로 여는 독립 정적 페이지입니다.
-C15 라벨 프린터 앱(<https://junhojay0102.github.io/c15-printer/>)과는 저장소가 분리되어 있고, 인쇄는 앱의 `?title=&body=` 프리필 주소로만 연결됩니다.
+두 권의 문제집 해설을 QR로 여는 독립 정적 페이지입니다. 상단 탭으로 두 책을 전환합니다.
+
+| 책 | 코드 | 문항 | QR 인쇄 |
+| --- | --- | --- | --- |
+| 레벨테스트 30제 (중1~3 최상위 심화) | `LT-01` ~ `LT-30` | 30 | 11~30번 |
+| 1권 도형 집중 마스터 60제 | `G-01` ~ `G-60` | 60 | 상·에이급 40문항 |
 
 - 해설 페이지: <https://junhojay0102.github.io/answer-plz/>
-- 문항 바로 열기: `https://junhojay0102.github.io/answer-plz/?q=LT-21` (문항 코드 `LT-01` ~ `LT-30`)
-- 시험지·정답지 PDF: QR을 찍으면 위 `?q=` 주소가 열립니다.
+- 문항 바로 열기: `?q=G-15`, `?q=LT-21`
+- 책 목록: `?book=wb1` (1권), `?book=lt` (레벨테스트)
+- 검색창에는 `G-15`, `15`(현재 탭 기준), `LT-21` 모두 넣을 수 있습니다.
+
+C15 라벨 프린터 앱(<https://junhojay0102.github.io/c15-printer/>)과는 저장소가 분리되어 있고,
+인쇄는 앱의 `?title=&body=&fsize=18` 프리필 주소로만 연결됩니다.
 
 > **배포**: GitHub Pages 소스는 `gh-pages` 브랜치입니다. `git push origin main && git push origin main:gh-pages` 두 줄을 같이 실행합니다.
 
@@ -13,16 +21,19 @@ C15 라벨 프린터 앱(<https://junhojay0102.github.io/c15-printer/>)과는 �
 
 | 파일 | 설명 |
 | --- | --- |
-| `index.html` | 해설 페이지(정적, 빌드 없음). `?q=`·`?code=` 코드로 문항 라우팅, 목록·구간 필터·이전/다음 |
-| `solutions.json` | 30문항 데이터(`meta` + `items`): 문제·정답·단계별 풀이·상세 풀이·라벨 제목/본문·그림 경로·`solutionUrl`·`c15Url` |
-| `fig/` | 도형·그래프가 있는 문항의 흑백 그림 PNG |
+| `index.html` | 해설 페이지(정적, 빌드 없음). 책 전환 탭, `?q=`·`?code=`·`?book=` 라우팅, 목록·구간 필터·이전/다음 |
+| `solutions.json` | 레벨테스트 30문항(`LT-01`~`LT-30`) |
+| `wb1_solutions.json` | 1권 도형 60문항(`G-01`~`G-60`). `chapter`·`advanced`(QR 여부)·`unit`·`difficulty` 포함 |
+| `fig/` | 레벨테스트 도형 그림 PNG |
+| `wb1fig/` | 1권 도형 그림 PNG(300dpi, `g01.png`~`g60.png`, 개념 패턴 `c11`~`c32`) |
 
 각 문항의 **🖨️ C15 라벨로 바로 인쇄** 버튼은
 `https://junhojay0102.github.io/c15-printer/?title=…&body=…&fsize=18` 로 이동해,
-C15 앱의 `직접 쓰기` 탭에 라벨 제목·내용을 채우고 384px 미리보기를 띄웁니다(앱 안에 코드 입력 UI는 없음).
+C15 앱의 `직접 쓰기` 탭에 라벨 제목·내용을 채우고 384px 미리보기를 띄웁니다.
 
 ## 고치기
 
-문항 내용은 `/workspace/work/leveltest/content.py` 의 `ITEMS` 가 원본이고,
-`build_json.py` 가 이 저장소의 `solutions.json` 을, `make_pdfs.py` 가 시험지·정답지 PDF를 만듭니다.
-`content.py` 의 `TEST_URL` 은 `https://junhojay0102.github.io/answer-plz/` 입니다.
+- 레벨테스트: `/workspace/work/leveltest/content.py` → `build_json.py`, `make_pdfs.py`
+- 1권 도형 60제: `/workspace/work/wb1/ch{1,2,3}_content.py`(문항), `ch{1,2,3}_figs.py`(도형),
+  `concepts.py`(개념 사전), `make_pdf.py`(PDF), `build_json.py`(`wb1_solutions.json`),
+  `verify_ch{1,2,3}.py`(정답 검산)

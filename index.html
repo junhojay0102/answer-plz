@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>중등 심화 레벨테스트 · 문항 해설</title>
-<meta name="description" content="중1~3 심화 수학 레벨테스트 30문항 해설 — QR로 열고 C15 라벨로 바로 인쇄">
+<title>문항 해설 · 레벨테스트 30제 / 1권 도형 60제</title>
+<meta name="description" content="중등 심화 레벨테스트 30문항과 1권 도형 집중 마스터 60제 해설 — QR로 열고 C15 라벨로 바로 인쇄">
 <meta name="theme-color" content="#ffffff">
 <style>
   :root {
@@ -70,9 +70,7 @@
     margin-right: auto; text-decoration: none; min-width: 0;
     flex: 1 1 auto;
   }
-  .brand > span:last-child {
-    min-width: 0; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.3;
-  }
+  .brand > span:last-child { min-width: 0; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.3; }
   .brand .dot {
     width: 28px; height: 28px; border-radius: 8px; flex: 0 0 auto;
     background: linear-gradient(135deg, #60a5fa, #1d4ed8);
@@ -96,24 +94,37 @@
   }
   .btn:active { transform: scale(0.98); }
   .btn-primary { background: var(--accent); border-color: transparent; color: #fff; }
-  .btn-big { width: 100%; padding: 15px 16px; font-size: 16px; border-radius: 14px; }
+  .btn-big { width: 100%; padding: 15px 16px; font-size: 16px; border-radius: 14px; white-space: normal; text-align: center; }
   .btn-ghost { background: transparent; }
+
+  /* 책 전환 탭 */
+  .tabs {
+    max-width: 760px; margin: 0 auto; padding: 8px 14px 0;
+    display: flex; gap: 6px; min-width: 0;
+  }
+  .tab {
+    flex: 1 1 0; min-width: 0; padding: 9px 8px; border-radius: 12px 12px 0 0;
+    border: 1px solid var(--line); border-bottom: none; background: var(--bg); color: var(--muted);
+    font-size: 13px; font-weight: 800; cursor: pointer; text-align: center;
+    line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .tab.on { background: var(--surface); color: var(--text); box-shadow: 0 -2px 0 var(--accent) inset; }
+  .tab small { display: block; font-size: 11px; font-weight: 700; color: var(--muted); }
 
   main { max-width: 760px; margin: 0 auto; padding: 16px 14px 48px; }
 
   .card {
     background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 16px; margin-bottom: 14px;
+    padding: 16px; margin-bottom: 14px; min-width: 0;
   }
 
-  /* 목록 */
-  .card { min-width: 0; }
   .intro h1 { margin: 0 0 6px; font-size: 20px; letter-spacing: -0.03em; word-break: keep-all; overflow-wrap: anywhere; }
-  .intro p { margin: 0; color: var(--muted); font-size: 13.5px; overflow-wrap: anywhere; }
+  .intro p { margin: 0; color: var(--muted); font-size: 13.5px; overflow-wrap: anywhere; word-break: keep-all; }
   .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
   .chip {
     border: 1px solid var(--line); background: var(--bg); color: var(--muted);
     border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+    min-width: 0;
   }
   .chip.on { background: var(--accent); border-color: transparent; color: #fff; }
   .list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; min-width: 0; }
@@ -142,13 +153,14 @@
   .pill {
     display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px;
     font-size: 11.5px; font-weight: 800; background: var(--soft); color: var(--muted);
+    white-space: nowrap;
   }
-  .pill.중 { background: var(--ok-soft); color: var(--ok); }
+  .pill.개념, .pill.기본 { background: var(--ok-soft); color: var(--ok); }
   .pill.중상 { background: var(--accent-soft); color: var(--accent); }
   .pill.상 { background: var(--warn-soft); color: var(--warn); }
   .pill.최상 { background: var(--killer-soft); color: var(--killer); }
+  .pill.qr { background: var(--accent-soft); color: var(--accent); }
 
-  /* 문항 */
   .navrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; min-width: 0; }
   .navrow .pos { font-size: 13px; font-weight: 700; color: var(--muted); flex: 0 0 auto; }
   .navrow > span:last-child { display: flex; gap: 6px; min-width: 0; flex-wrap: wrap; }
@@ -183,10 +195,7 @@
 
   h2.sect { font-size: 14px; margin: 0 0 10px; letter-spacing: -0.01em; }
   ol.steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
-  ol.steps li {
-    display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.6;
-    min-width: 0;
-  }
+  ol.steps li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.6; min-width: 0; }
   ol.steps li > span:last-child { min-width: 0; flex: 1 1 0; word-break: keep-all; overflow-wrap: anywhere; }
   ol.steps .n {
     flex: 0 0 auto; width: 21px; height: 21px; border-radius: 50%;
@@ -196,8 +205,8 @@
   .detail { font-size: 14.5px; line-height: 1.85; white-space: pre-line; word-break: keep-all; overflow-wrap: anywhere; }
 
   .cta-card { background: linear-gradient(180deg, var(--accent-soft), var(--surface)); }
-  .cta-card p { margin: 8px 2px 0; font-size: 12px; color: var(--muted); line-height: 1.55; }
-  .footnote { font-size: 12px; color: var(--muted); text-align: center; margin-top: 18px; line-height: 1.6; }
+  .cta-card p { margin: 8px 2px 0; font-size: 12px; color: var(--muted); line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+  .footnote { font-size: 12px; color: var(--muted); text-align: center; margin-top: 18px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
 
   .toast {
     position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
@@ -215,14 +224,15 @@
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="./" id="brandLink">
-      <span class="dot">LT</span>
-      <span>중등 심화 레벨테스트 해설</span>
+      <span class="dot" id="brandDot">해설</span>
+      <span id="brandText">문항 해설</span>
     </a>
     <form class="search" id="searchForm" autocomplete="off">
-      <input id="qInput" type="text" inputmode="text" placeholder="코드 예: LT-21" aria-label="문항 코드 입력">
+      <input id="qInput" type="text" inputmode="text" placeholder="코드 예: G-15" aria-label="문항 코드 입력">
       <button class="btn btn-primary" type="submit">열기</button>
     </form>
   </div>
+  <div class="tabs" id="tabs" role="tablist"></div>
 </header>
 
 <main id="app">
@@ -234,18 +244,27 @@
 <script>
 (function () {
   "use strict";
-  var DATA_URL = "./solutions.json";
   var app = document.getElementById("app");
   var qInput = document.getElementById("qInput");
   var toastEl = document.getElementById("toast");
-  var state = { data: null, filter: "all" };
-  // C15 프린터 앱(별도 저장소) — 라벨 인쇄는 앱의 "직접 쓰기" 프리필 주소로 넘긴다.
+  var tabsEl = document.getElementById("tabs");
   var C15_APP = "https://junhojay0102.github.io/c15-printer/";
-  function c15Url(it) {
-    if (it.c15Url) return it.c15Url;
-    return C15_APP + "?title=" + encodeURIComponent(it.labelTitle || (it.code + " 해설")) +
-      "&body=" + encodeURIComponent(it.labelBody || "") + "&fsize=18";
-  }
+
+  var BOOKS = [
+    {
+      id: "lt", file: "./solutions.json", prefix: "LT", short: "LT",
+      tab: "레벨테스트 30제", tabSub: "중1~3 심화 · 30문항",
+      filters: [["all", "전체 30"], ["1-10", "1~10번 · 기본"], ["11-20", "11~20번 · 상"], ["21-30", "21~30번 · 최상"]]
+    },
+    {
+      id: "wb1", file: "./wb1_solutions.json", prefix: "G", short: "G",
+      tab: "1권 도형 60제", tabSub: "삼각형·원·삼각비 · 60문항",
+      filters: [["all", "전체 60"], ["ch1", "Ch.1 1~20"], ["ch2", "Ch.2 21~40"], ["ch3", "Ch.3 41~60"],
+                ["basic", "기본 20"], ["adv", "심화 40 · QR"]]
+    }
+  ];
+
+  var state = { books: {}, filter: "all", current: "lt", data: null };
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function esc(s) {
@@ -257,77 +276,115 @@
     toastEl.textContent = msg;
     toastEl.classList.add("show");
     clearTimeout(toast._t);
-    toast._t = setTimeout(function () { toastEl.classList.remove("show"); }, 2200);
+    toast._t = setTimeout(function () { toastEl.classList.remove("show"); }, 2400);
   }
-  function normalizeCode(raw) {
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function bookById(id) {
+    for (var i = 0; i < BOOKS.length; i++) if (BOOKS[i].id === id) return BOOKS[i];
+    return BOOKS[0];
+  }
+  function normBook(id) { return id === "wb1" ? "wb1" : "lt"; }
+
+  function parseCode(raw, bookId) {
     if (!raw) return null;
     var s = String(raw).trim().toUpperCase().replace(/\s+/g, "");
-    var m = s.match(/^LT-?(\d{1,2})$/);
-    if (!m) m = s.match(/^(\d{1,2})$/);
+    var m = s.match(/^(LT|G|WB|W)?-?0*(\d{1,2})$/);
     if (!m) return null;
-    var n = parseInt(m[1], 10);
-    if (n < 1 || n > 30) return null;
-    return "LT-" + (n < 10 ? "0" : "") + n;
+    var pre = m[1] || "", n = parseInt(m[2], 10);
+    if (!n || n > 99) return null;
+    if (pre === "G" || pre === "WB" || pre === "W") return "G-" + pad2(n);
+    if (pre === "LT") return "LT-" + pad2(n);
+    return (bookId === "wb1" ? "G-" : "LT-") + pad2(n);
   }
   function itemByCode(code) {
-    if (!state.data) return null;
-    for (var i = 0; i < state.data.items.length; i++) {
-      if (state.data.items[i].code === code) return state.data.items[i];
-    }
+    var b = bookById(code.indexOf("G-") === 0 ? "wb1" : "lt");
+    var d = state.books[b.id];
+    if (!d) return null;
+    for (var i = 0; i < d.items.length; i++) if (d.items[i].code === code) return d.items[i];
     return null;
   }
-  function itemByNo(no) { return state.data.items[no - 1] || null; }
-  function currentCode() {
-    var p = new URLSearchParams(location.search);
-    return normalizeCode(p.get("q") || p.get("code") || "");
-  }
-  function setUrl(code, replace) {
-    var base = location.pathname;
-    var url = code ? base + "?q=" + encodeURIComponent(code) : base;
-    if (replace) history.replaceState({ code: code || null }, "", url);
-    else history.pushState({ code: code || null }, "", url);
+  function listOf(bookId) { var d = state.books[bookId]; return d ? d.items : []; }
+
+  function buildTabs() {
+    var html = "";
+    BOOKS.forEach(function (b) {
+      var d = state.books[b.id];
+      var on = state.current === b.id;
+      html += '<button type="button" class="tab' + (on ? " on" : "") + '" role="tab" aria-selected="' + on +
+        '" data-book="' + b.id + '">' + esc(b.tab) + '<small>' + esc(b.tabSub) + '</small></button>';
+    });
+    tabsEl.innerHTML = html;
+    Array.prototype.forEach.call(tabsEl.querySelectorAll(".tab"), function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.getAttribute("data-book");
+        state.current = id;
+        state.filter = "all";
+        setUrl(null, false, id);
+        buildTabs();
+        renderList();
+      });
+    });
   }
 
   function diffClass(d) {
-    if (d === "중") return "중";
+    if (d === "개념" || d === "기본") return "개념";
     if (d === "중상") return "중상";
     if (d === "상") return "상";
     return "최상";
   }
 
   function renderList() {
-    document.title = state.data.meta.title + " · 문항 해설";
+    var b = bookById(state.current);
+    var d = state.books[b.id];
+    if (!d) return;
+    state.data = d;
+    document.title = d.meta.title + " · 문항 해설";
+    $("#brandText").textContent = d.meta.title + " 해설";
+    $("#brandDot").textContent = b.short;
     qInput.value = "";
-    var items = state.data.items;
-    var f = state.filter;
-    var shown = items.filter(function (it) {
+    qInput.placeholder = "코드 예: " + b.prefix + "-15";
+
+    var items = d.items.filter(function (it) {
+      var f = state.filter;
       if (f === "all") return true;
       if (f === "1-10") return it.no <= 10;
       if (f === "11-20") return it.no >= 11 && it.no <= 20;
       if (f === "21-30") return it.no >= 21;
+      if (f === "ch1") return it.no <= 20;
+      if (f === "ch2") return it.no >= 21 && it.no <= 40;
+      if (f === "ch3") return it.no >= 41;
+      if (f === "basic") return !it.advanced;
+      if (f === "adv") return !!it.advanced;
       return true;
     });
-    var html = '';
-    html += '<section class="card intro">';
-    html += '<h1>' + esc(state.data.meta.title) + ' · 문항 해설</h1>';
-    html += '<p>' + esc(state.data.meta.subtitle) + ' · 제한시간 ' + esc(state.data.meta.timeLimitMin) + '분 · ' + esc(state.data.meta.fullScore) + '점</p>';
-    html += '<p style="margin-top:8px">시험지의 QR코드를 찍거나 위 검색창에 <b>문항 코드(LT-01 ~ LT-30)</b>를 넣으면 해당 문항의 정답과 단계별 풀이가 열려요. 각 해설 화면의 <b>🖨️ C15 라벨로 바로 인쇄</b> 버튼을 누르면 C15 프린터 앱에서 라벨 미리보기가 만들어져요.</p>';
+
+    var html = '<section class="card intro">';
+    html += '<h1>' + esc(d.meta.title) + ' · 문항 해설</h1>';
+    html += '<p>' + esc(d.meta.subtitle) + '</p>';
+    if (b.id === "wb1") {
+      html += '<p style="margin-top:8px">문제집 1권의 <b>60문항 전체 해설</b>입니다. QR이 인쇄된 <b>상·에이급 40문항(G-08~G-20 · G-27~G-40 · G-48~G-60)</b>은 책에서 바로 열 수 있어요. 아래 목록에서 아무 문항이나 눌러도 됩니다.</p>';
+    } else {
+      html += '<p style="margin-top:8px">시험지의 QR코드를 찍거나 위 검색창에 <b>문항 코드(LT-01 ~ LT-30)</b>를 넣으면 해당 문항의 정답과 단계별 풀이가 열립니다.</p>';
+    }
     html += '<div class="chips" role="group" aria-label="구간 필터">';
-    [["all", "전체 30"], ["1-10", "1~10번 · 기본"], ["11-20", "11~20번 · 상"], ["21-30", "21~30번 · 최상"]].forEach(function (c) {
-      html += '<button type="button" class="chip' + (state.filter === c[0] ? " on" : "") + '" data-filter="' + c[0] + '">' + c[1] + '</button>';
+    b.filters.forEach(function (f) {
+      html += '<button type="button" class="chip' + (state.filter === f[0] ? " on" : "") + '" data-filter="' +
+        f[0] + '">' + esc(f[1]) + '</button>';
     });
     html += '</div></section>';
     html += '<div class="list">';
-    shown.forEach(function (it) {
+    items.forEach(function (it) {
       html += '<a class="row" href="?q=' + encodeURIComponent(it.code) + '" data-code="' + it.code + '">';
       html += '<span class="code">' + it.code + '</span>';
       html += '<span class="body"><span class="title">' + esc(it.summary) + '</span>';
-      html += '<span class="sub">' + esc(it.course) + ' · ' + esc(it.unit) + ' · ' + it.points + '점</span></span>';
+      html += '<span class="sub">' + esc(it.chapter || it.unit) + ' · ' + esc(it.unit) + '</span></span>';
       html += '<span class="pill ' + diffClass(it.difficulty) + '">' + esc(it.difficulty) + '</span>';
       html += '<span class="arrow">›</span></a>';
     });
+    if (!items.length) html += '<div class="empty">해당 구간에 문항이 없습니다.</div>';
     html += '</div>';
-    html += '<p class="footnote">시험지·정답지의 QR을 찍으면 그 문항 해설이 바로 열려요.<br>C15 프린터 앱: <a href="' + C15_APP + '" target="_blank" rel="noopener">junhojay0102.github.io/c15-printer/</a></p>';
+    html += '<p class="footnote">QR 해설 주소: junhojay0102.github.io/answer-plz/?q=' + (b.prefix === "G" ? "G-15" : "LT-15") +
+      '<br>C15 프린터 앱: <a href="' + C15_APP + '" target="_blank" rel="noopener">junhojay0102.github.io/c15-printer/</a></p>';
     app.innerHTML = html;
 
     Array.prototype.forEach.call(app.querySelectorAll(".chip"), function (btn) {
@@ -342,15 +399,30 @@
         openItem(a.getAttribute("data-code"), false);
       });
     });
+    window.scrollTo(0, 0);
+  }
+
+  function c15Url(it) {
+    if (it.c15Url) return it.c15Url;
+    return C15_APP + "?title=" + encodeURIComponent(it.labelTitle || (it.code + " 해설")) +
+      "&body=" + encodeURIComponent(it.labelBody || "") + "&fsize=18";
   }
 
   function renderItem(it) {
-    var prev = itemByNo(it.no - 1);
-    var next = itemByNo(it.no + 1);
-    var html = '';
-    html += '<div class="navrow">';
+    var bookId = it.code.indexOf("G-") === 0 ? "wb1" : "lt";
+    var b = bookById(bookId);
+    var items = listOf(bookId);
+    var idx = -1;
+    for (var i = 0; i < items.length; i++) if (items[i].code === it.code) idx = i;
+    var prev = idx > 0 ? items[idx - 1] : null;
+    var next = (idx >= 0 && idx < items.length - 1) ? items[idx + 1] : null;
+    document.title = it.code + " · " + it.unit + " — " + b.tab + " 해설";
+    $("#brandText").textContent = b.tab + " 해설";
+    $("#brandDot").textContent = b.short;
+
+    var html = '<div class="navrow">';
     html += '<button type="button" class="btn btn-ghost" id="btnList">☰ 목록</button>';
-    html += '<span class="pos">' + it.no + ' / ' + state.data.meta.total + '</span>';
+    html += '<span class="pos">' + it.no + ' / ' + items.length + '</span>';
     html += '<span style="display:flex;gap:6px">';
     html += '<button type="button" class="btn" id="btnPrev"' + (prev ? '' : ' disabled') + '>← ' + (prev ? '이전' : '') + '</button>';
     html += '<button type="button" class="btn" id="btnNext"' + (next ? '' : ' disabled') + '>' + (next ? '다음' : '') + ' →</button>';
@@ -359,10 +431,10 @@
     html += '<section class="card">';
     html += '<span class="hero-code">' + esc(it.code) + ' · ' + it.no + '번</span>';
     html += '<div class="meta">';
-    html += '<span class="pill">' + esc(it.course) + '</span>';
+    html += '<span class="pill">' + esc(it.chapter || b.tab) + '</span>';
     html += '<span class="pill">' + esc(it.unit) + '</span>';
     html += '<span class="pill ' + diffClass(it.difficulty) + '">난이도 ' + esc(it.difficulty) + '</span>';
-    html += '<span class="pill">' + it.points + '점</span>';
+    if (it.advanced) html += '<span class="pill qr">QR 문항</span>';
     html += '</div>';
     html += '<h1 class="summary">' + esc(it.summary) + '</h1>';
     html += '<p class="qtext">' + esc(it.question) + '</p>';
@@ -371,97 +443,128 @@
     }
     html += '</section>';
 
-    html += '<section class="card answer-card">';
-    html += '<div><div class="label">정답</div><div class="answer">' + esc(it.answer) + '</div></div>';
-    html += '</section>';
+    html += '<section class="card answer-card"><div><div class="label">정답</div><div class="answer">' +
+      esc(it.answer) + '</div></div></section>';
 
-    html += '<section class="card">';
-    html += '<h2 class="sect">단계별 핵심 풀이</h2>';
-    html += '<ol class="steps">';
+    html += '<section class="card"><h2 class="sect">단계별 핵심 풀이</h2><ol class="steps">';
     (it.steps || []).forEach(function (s, i) {
       html += '<li><span class="n">' + (i + 1) + '</span><span>' + esc(s) + '</span></li>';
     });
     html += '</ol></section>';
 
-    html += '<section class="card">';
-    html += '<h2 class="sect">상세 풀이</h2>';
-    html += '<div class="detail">' + esc(it.detail) + '</div>';
-    html += '</section>';
+    html += '<section class="card"><h2 class="sect">상세 풀이</h2><div class="detail">' + esc(it.detail) + '</div></section>';
 
     html += '<section class="card cta-card">';
     html += '<a class="btn btn-primary btn-big" id="btnC15" href="' + esc(c15Url(it)) + '">🖨️ C15 라벨로 바로 인쇄</a>';
     html += '<p>C15 프린터 앱이 열리며 이 문항의 <b>정답·핵심 풀이</b>가 384px 흑백 라벨로 자동으로 만들어져요. 그다음 <b>C15 바로 인쇄</b>만 누르면 돼요.</p>';
     html += '</section>';
 
-    html += '<p class="footnote">QR 해설 주소: ' + esc(state.data.meta.testUrl) + '?q=' + encodeURIComponent(it.code) + '</p>';
+    html += '<p class="footnote">QR 해설 주소: ' + esc((state.data && state.data.meta.testUrl) || "https://junhojay0102.github.io/answer-plz/") +
+      '?q=' + encodeURIComponent(it.code) + '</p>';
     app.innerHTML = html;
     window.scrollTo(0, 0);
 
-    $("#btnList").addEventListener("click", function () { setUrl(null, false); renderList(); });
+    $("#btnList").addEventListener("click", function () {
+      state.current = bookId;
+      buildTabs();
+      setUrl(null, false, bookId);
+      renderList();
+    });
     if (prev) $("#btnPrev").addEventListener("click", function () { openItem(prev.code, false); });
     if (next) $("#btnNext").addEventListener("click", function () { openItem(next.code, false); });
   }
 
   function renderUnknown(raw) {
     var html = '<section class="card"><h1 style="margin:0 0 8px;font-size:19px">문항을 찾지 못했어요</h1>';
-    html += '<p style="margin:0;color:var(--muted);font-size:13.5px">“' + esc(raw || "") + '”에 해당하는 문항 코드가 없어요. <b>LT-01 ~ LT-30</b> 형식으로 다시 넣어 주세요.</p>';
+    html += '<p style="margin:0;color:var(--muted);font-size:13.5px">“' + esc(raw || "") +
+      '”에 해당하는 문항 코드가 없어요. <b>LT-01 ~ LT-30</b> 또는 <b>G-01 ~ G-60</b> 형식으로 넣어 주세요.</p>';
     html += '<p style="margin:12px 0 0"><button type="button" class="btn btn-primary" id="btnGoList">문항 목록 보기</button></p></section>';
     app.innerHTML = html;
-    $("#btnGoList").addEventListener("click", function () { setUrl(null, true); renderList(); });
+    $("#btnGoList").addEventListener("click", function () {
+      setUrl(null, true, state.current);
+      renderList();
+    });
+  }
+
+  function setUrl(code, replace, bookId) {
+    var base = location.pathname;
+    var url = base;
+    if (code) url += "?q=" + encodeURIComponent(code);
+    else if (bookId) url += "?book=" + encodeURIComponent(bookId);
+    if (replace) history.replaceState({ code: code || null }, "", url);
+    else history.pushState({ code: code || null }, "", url);
   }
 
   function openItem(code, replace) {
     var it = itemByCode(code);
     if (!it) { renderUnknown(code); return; }
+    state.current = it.code.indexOf("G-") === 0 ? "wb1" : "lt";
+    state.data = state.books[state.current];
     qInput.value = it.code;
-    document.title = it.code + " · " + it.unit + " — 중등 심화 레벨테스트 해설";
-    if (replace === false) setUrl(it.code, false); else setUrl(it.code, true);
+    buildTabs();
+    setUrl(it.code, replace !== false);
     renderItem(it);
   }
 
   function route(replace) {
-    var raw = new URLSearchParams(location.search).get("q") || new URLSearchParams(location.search).get("code");
+    var p = new URLSearchParams(location.search);
+    var raw = p.get("q") || p.get("code");
+    var bk = p.get("book");
+    if (bk) state.current = normBook(bk);
     if (!raw) {
-      document.title = "중등 심화 레벨테스트 · 문항 해설";
-      qInput.value = "";
+      buildTabs();
       renderList();
       return;
     }
-    var code = normalizeCode(raw);
+    var code = parseCode(raw, state.current);
     var it = code ? itemByCode(code) : null;
     if (!it) { renderUnknown(raw); return; }
+    state.current = it.code.indexOf("G-") === 0 ? "wb1" : "lt";
+    state.data = state.books[state.current];
     qInput.value = it.code;
-    document.title = it.code + " · " + it.unit + " — 중등 심화 레벨테스트 해설";
+    buildTabs();
     if (replace) setUrl(it.code, true);
     renderItem(it);
   }
 
   document.getElementById("searchForm").addEventListener("submit", function (ev) {
     ev.preventDefault();
-    var raw = qInput.value;
-    var code = normalizeCode(raw);
-    if (!code) { toast("문항 코드를 LT-01 ~ LT-30 형식으로 넣어 줘."); return; }
+    var code = parseCode(qInput.value, state.current);
+    if (!code) { toast("문항 코드를 LT-15 또는 G-15 형식으로 넣어 줘."); return; }
     if (!itemByCode(code)) { toast("그 코드의 문항이 없어."); return; }
     openItem(code, false);
   });
   document.getElementById("brandLink").addEventListener("click", function (ev) {
     ev.preventDefault();
-    setUrl(null, false);
+    setUrl(null, false, state.current);
     renderList();
   });
   window.addEventListener("popstate", function () { route(false); });
 
-  fetch(DATA_URL, { cache: "no-store" })
-    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-    .then(function (data) {
-      state.data = data;
-      document.title = data.meta.title + " · 문항 해설";
-      route(true);
-    })
-    .catch(function (err) {
-      app.innerHTML = '<div class="card"><h1 style="margin:0 0 8px;font-size:19px">해설 데이터를 불러오지 못했어요</h1>' +
-        '<p style="margin:0;color:var(--muted);font-size:13.5px">인터넷 연결을 확인한 뒤 새로고침해 주세요. (' + esc(err.message || err) + ')</p></div>';
-    });
+  var loaded = {}, errs = 0;
+  BOOKS.forEach(function (b) {
+    fetch(b.file, { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (data) { state.books[b.id] = data; })
+      .catch(function (err) {
+        errs++;
+        state.books[b.id] = { meta: { title: b.tab, subtitle: "데이터를 불러오지 못했습니다 (" + err.message + ")" }, items: [] };
+      })
+      .then(function () {
+        loaded[b.id] = true;
+        if (Object.keys(loaded).length === BOOKS.length) {
+          var p = new URLSearchParams(location.search);
+          if (p.get("book")) state.current = normBook(p.get("book"));
+          buildTabs();
+          if (errs === BOOKS.length) {
+            app.innerHTML = '<div class="card"><h1 style="margin:0 0 8px;font-size:19px">해설 데이터를 불러오지 못했어요</h1>' +
+              '<p style="margin:0;color:var(--muted);font-size:13.5px">인터넷 연결을 확인한 뒤 새로고침해 주세요.</p></div>';
+            return;
+          }
+          route(true);
+        }
+      });
+  });
 })();
 </script>
 </body>

@@ -384,7 +384,7 @@
     if (!items.length) html += '<div class="empty">해당 구간에 문항이 없습니다.</div>';
     html += '</div>';
     html += '<p class="footnote">QR 해설 주소: junhojay0102.github.io/answer-plz/?q=' + (b.prefix === "G" ? "G-15" : "LT-15") +
-      '<br>C15 프린터 앱: <a href="' + C15_APP + '" target="_blank" rel="noopener">junhojay0102.github.io/c15-printer/</a></p>';
+      ' · C15 프린터 앱: <a href="' + C15_APP + '" target="_blank" rel="noopener">junhojay0102.github.io/c15-printer/</a></p>';
     app.innerHTML = html;
 
     Array.prototype.forEach.call(app.querySelectorAll(".chip"), function (btn) {

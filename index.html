@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>문항 해설 · 레벨테스트 30제 / 1권 도형 60제</title>
-<meta name="description" content="중등 심화 레벨테스트 30문항과 1권 도형 집중 마스터 60제 해설 — QR로 열고 C15 라벨로 바로 인쇄">
+<meta name="description" content="중등 심화 레벨테스트 30문항과 1권 도형 집중 마스터 60제 해설 — 교재 드롭다운·검색 자동완성, QR로 열고 C15 라벨로 바로 인쇄">
 <meta name="theme-color" content="#ffffff">
 <style>
   :root {
@@ -53,6 +53,7 @@
   a { color: inherit; }
   button { font-family: inherit; }
 
+  /* ── 상단 바: 브랜드 · 교재 드롭다운 · 검색 ── */
   .topbar {
     position: sticky; top: 0; z-index: 20;
     background: color-mix(in srgb, var(--surface) 92%, transparent);
@@ -60,31 +61,79 @@
     border-bottom: 1px solid var(--line);
   }
   .topbar-inner {
+    position: relative;
     max-width: 760px; margin: 0 auto; padding: 10px 14px;
-    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-    min-width: 0;
+    display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 262px);
+    grid-template-areas: "brand book search";
+    align-items: center; gap: 8px;
   }
   .brand {
+    grid-area: brand;
     display: flex; align-items: center; gap: 8px;
     font-weight: 800; font-size: 15px; letter-spacing: -0.02em;
-    margin-right: auto; text-decoration: none; min-width: 0;
-    flex: 1 1 auto;
+    text-decoration: none; min-width: 0; white-space: nowrap;
   }
-  .brand > span:last-child { min-width: 0; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.3; }
   .brand .dot {
     width: 28px; height: 28px; border-radius: 8px; flex: 0 0 auto;
     background: linear-gradient(135deg, #60a5fa, #1d4ed8);
-    color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 800;
+    color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 800;
   }
-  .search {
-    display: flex; gap: 6px; align-items: center; min-width: 0;
-    flex: 1 1 auto; justify-content: flex-end;
+
+  /* 교재 드롭다운 */
+  .booksel { grid-area: book; position: relative; min-width: 0; }
+  .bookbtn {
+    display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0;
+    padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--text); font: inherit;
+    font-size: 13.5px; font-weight: 800; cursor: pointer; text-align: left;
   }
+  .bookbtn:hover, .bookbtn[aria-expanded="true"] { border-color: var(--accent); }
+  .bk-badge {
+    flex: 0 0 auto; font-size: 11px; font-weight: 800; letter-spacing: 0.02em;
+    color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 2px 6px;
+  }
+  .bk-name {
+    flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .bk-count { flex: 0 0 auto; font-size: 11px; font-weight: 700; color: var(--muted); }
+  .bk-caret { flex: 0 0 auto; font-size: 10px; color: var(--muted); }
+  .bookmenu {
+    position: absolute; right: 0; top: calc(100% + 6px); z-index: 45;
+    list-style: none; margin: 0; padding: 6px;
+    width: max(100%, 252px); max-width: calc(100vw - 28px);
+    max-height: min(62vh, 380px); overflow-y: auto; -webkit-overflow-scrolling: touch;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    box-shadow: 0 18px 44px rgba(15, 23, 42, 0.22);
+  }
+  .bookmenu[hidden] { display: none; }
+  .bookopt {
+    display: flex; align-items: center; gap: 9px; width: 100%; min-width: 0;
+    padding: 9px; border: 0; background: transparent; color: var(--text);
+    border-radius: 10px; font: inherit; font-size: 13px; font-weight: 800;
+    cursor: pointer; text-align: left;
+  }
+  .bookopt:hover, .bookopt:focus-visible { background: var(--soft); outline: none; }
+  .bookopt[aria-selected="true"] { background: var(--accent-soft); }
+  .bookopt .opt-main { flex: 1 1 auto; min-width: 0; display: block; }
+  .bookopt .opt-name {
+    display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .bookopt .opt-sub {
+    display: block; margin-top: 1px; font-size: 11px; font-weight: 600; color: var(--muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .bookopt .opt-check { flex: 0 0 auto; width: 14px; color: var(--accent); font-size: 13px; visibility: hidden; }
+  .bookopt[aria-selected="true"] .opt-check { visibility: visible; }
+
+  /* 검색 */
+  .search { grid-area: search; display: flex; gap: 6px; align-items: center; min-width: 0; }
   .search input {
-    width: 118px; min-width: 0; flex: 1 1 118px; max-width: 160px; padding: 8px 10px; border-radius: 10px;
+    flex: 1 1 auto; width: 100%; min-width: 0;
+    padding: 8px 10px; border-radius: 10px;
     border: 1px solid var(--line); background: var(--bg); color: var(--text);
-    font: inherit; font-size: 14px; text-transform: uppercase;
+    font: inherit; font-size: 14px;
   }
+  .search input::placeholder { color: var(--muted); opacity: 0.85; }
   .search input:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
   .btn {
     appearance: none; border: 1px solid var(--line); background: var(--soft); color: var(--text);
@@ -97,19 +146,55 @@
   .btn-big { width: 100%; padding: 15px 16px; font-size: 16px; border-radius: 14px; white-space: normal; text-align: center; }
   .btn-ghost { background: transparent; }
 
-  /* 책 전환 탭 */
-  .tabs {
-    max-width: 760px; margin: 0 auto; padding: 8px 14px 0;
-    display: flex; gap: 6px; min-width: 0;
+  /* 자동완성 목록 */
+  .suggest {
+    position: absolute; right: 14px; top: calc(100% + 6px); z-index: 40;
+    width: min(440px, calc(100% - 28px));
+    max-height: min(64vh, 430px); overflow-y: auto; -webkit-overflow-scrolling: touch;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    box-shadow: 0 18px 44px rgba(15, 23, 42, 0.22);
+    padding: 6px;
   }
-  .tab {
-    flex: 1 1 0; min-width: 0; padding: 9px 8px; border-radius: 12px 12px 0 0;
-    border: 1px solid var(--line); border-bottom: none; background: var(--bg); color: var(--muted);
-    font-size: 13px; font-weight: 800; cursor: pointer; text-align: center;
-    line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere;
+  .suggest[hidden] { display: none; }
+  .sg-group {
+    padding: 8px 9px 4px; font-size: 11px; font-weight: 800; letter-spacing: 0.02em;
+    color: var(--muted);
   }
-  .tab.on { background: var(--surface); color: var(--text); box-shadow: 0 -2px 0 var(--accent) inset; }
-  .tab small { display: block; font-size: 11px; font-weight: 700; color: var(--muted); }
+  .sg {
+    display: flex; align-items: center; gap: 9px; min-width: 0;
+    padding: 8px 9px; border-radius: 10px; cursor: pointer;
+  }
+  .sg[aria-selected="true"] { background: var(--accent-soft); }
+  .sg-code {
+    flex: 0 0 auto; min-width: 46px; font-size: 12.5px; font-weight: 800;
+    font-variant-numeric: tabular-nums; color: var(--accent); white-space: nowrap;
+  }
+  .sg-badge {
+    flex: 0 0 auto; width: 26px; height: 26px; border-radius: 8px;
+    background: linear-gradient(135deg, #60a5fa, #1d4ed8); color: #fff;
+    display: grid; place-items: center; font-size: 11px; font-weight: 800;
+  }
+  .sg-main { flex: 1 1 auto; min-width: 0; display: block; }
+  .sg-title {
+    display: block; font-size: 13px; font-weight: 700; line-height: 1.35;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .sg-sub {
+    display: block; margin-top: 1px; font-size: 11px; color: var(--muted); line-height: 1.35;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .sg .pill { flex: 0 0 auto; }
+  .sg-tag {
+    flex: 0 0 auto; font-size: 10.5px; font-weight: 800; color: var(--muted);
+    background: var(--soft); border-radius: 999px; padding: 3px 8px;
+  }
+  .sg-empty { padding: 14px 10px; font-size: 12.5px; color: var(--muted); line-height: 1.65; word-break: keep-all; }
+  .sg-foot {
+    margin-top: 4px; padding: 7px 9px 5px; border-top: 1px solid var(--line);
+    font-size: 11px; color: var(--muted);
+  }
+  mark { background: #fde68a; color: inherit; border-radius: 3px; padding: 0 1px; }
+  @media (prefers-color-scheme: dark) { mark { background: #7a5a12; color: #fff; } }
 
   main { max-width: 760px; margin: 0 auto; padding: 16px 14px 48px; }
 
@@ -217,6 +302,26 @@
   .toast.show { opacity: 1; }
   .empty { text-align: center; color: var(--muted); padding: 28px 10px; font-size: 14px; }
   .skel { color: var(--muted); padding: 30px 10px; text-align: center; font-size: 14px; }
+
+  /* 좁은 화면: 브랜드+교재 한 줄, 검색 한 줄 */
+  @media (max-width: 640px) {
+    .topbar-inner {
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-areas: "brand book" "search search";
+      row-gap: 8px;
+    }
+    .bookbtn { font-size: 13px; }
+    .bk-count { display: none; }
+    .sg-foot { display: none; }
+    .search input { font-size: 16px; } /* iOS 자동 확대 방지 */
+    .suggest { max-height: min(58vh, 380px); }
+  }
+  @media (max-width: 380px) {
+    .topbar-inner { padding: 9px 12px; }
+    .suggest { right: 12px; width: calc(100% - 24px); }
+    .brand { font-size: 14px; }
+    .sg-code { min-width: 42px; font-size: 12px; }
+  }
 </style>
 </head>
 <body>
@@ -224,15 +329,29 @@
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="./" id="brandLink">
-      <span class="dot" id="brandDot">해설</span>
-      <span id="brandText">문항 해설</span>
+      <span class="dot" id="brandDot">LT</span>
+      <span>문항 해설</span>
     </a>
-    <form class="search" id="searchForm" autocomplete="off">
-      <input id="qInput" type="text" inputmode="text" placeholder="코드 예: G-15" aria-label="문항 코드 입력">
+
+    <div class="booksel" id="bookSel">
+      <button type="button" class="bookbtn" id="bookBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="bookMenu" aria-label="교재 선택">
+        <span class="bk-badge" id="bkBadge">LT</span>
+        <span class="bk-name" id="bkName">레벨테스트 30제</span>
+        <span class="bk-count" id="bkCount">30문항</span>
+        <span class="bk-caret" aria-hidden="true">▼</span>
+      </button>
+      <ul class="bookmenu" id="bookMenu" role="listbox" aria-label="교재 목록" hidden></ul>
+    </div>
+
+    <form class="search" id="searchForm" autocomplete="off" role="search">
+      <input id="qInput" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false"
+             aria-controls="suggestList" aria-label="교재·문항 검색"
+             placeholder="검색: G-24, 회전" autocomplete="off" autocapitalize="off" spellcheck="false">
       <button class="btn btn-primary" type="submit">열기</button>
     </form>
+
+    <div class="suggest" id="suggestList" role="listbox" aria-label="검색 결과" hidden></div>
   </div>
-  <div class="tabs" id="tabs" role="tablist"></div>
 </header>
 
 <main id="app">
@@ -244,27 +363,45 @@
 <script>
 (function () {
   "use strict";
+
   var app = document.getElementById("app");
   var qInput = document.getElementById("qInput");
   var toastEl = document.getElementById("toast");
-  var tabsEl = document.getElementById("tabs");
+  var searchForm = document.getElementById("searchForm");
+  var bookSel = document.getElementById("bookSel");
+  var bookBtn = document.getElementById("bookBtn");
+  var bookMenu = document.getElementById("bookMenu");
+  var suggestEl = document.getElementById("suggestList");
   var C15_APP = "https://junhojay0102.github.io/c15-printer/";
 
+  // 교재를 늘릴 때는 여기에 한 줄만 추가하고 JSON 파일을 같이 올리면 된다.
+  // id·file·prefix·badge·name·sub·count·keys·filters 만 채우면 드롭다운·검색에 자동으로 들어간다.
   var BOOKS = [
     {
-      id: "lt", file: "./solutions.json", prefix: "LT", short: "LT",
-      tab: "레벨테스트 30제", tabSub: "중1~3 심화 · 30문항",
+      id: "lt", file: "./solutions.json", prefix: "LT", badge: "LT",
+      name: "레벨테스트 30제",
+      full: "중등 심화 수학 레벨테스트",
+      sub: "중1~3 최상위 심화 · 30문항",
+      count: "30문항",
+      keys: ["레벨테스트", "레벨", "level test", "심화", "중등 심화", "30제"],
       filters: [["all", "전체 30"], ["1-10", "1~10번 · 기본"], ["11-20", "11~20번 · 상"], ["21-30", "21~30번 · 최상"]]
     },
     {
-      id: "wb1", file: "./wb1_solutions.json", prefix: "G", short: "G",
-      tab: "1권 도형 60제", tabSub: "삼각형·원·삼각비 · 60문항",
+      id: "wb1", file: "./wb1_solutions.json", prefix: "G", badge: "G",
+      name: "1권 도형 60제",
+      full: "1권 도형 집중 마스터 60제",
+      sub: "삼각형·닮음 / 피타고라스·회전 / 원·삼각비 · 60문항",
+      count: "60문항",
+      keys: ["1권", "도형", "도형집중", "도형 집중 마스터", "기하", "60제", "에이급"],
       filters: [["all", "전체 60"], ["ch1", "Ch.1 1~20"], ["ch2", "Ch.2 21~40"], ["ch3", "Ch.3 41~60"],
                 ["basic", "기본 20"], ["adv", "심화 40 · QR"]]
     }
   ];
 
-  var state = { books: {}, filter: "all", current: "lt", data: null };
+  var state = { books: {}, filter: "all", current: BOOKS[0].id, data: null };
+  var INDEX = [];
+  var sg = { open: false, list: [], active: -1, raw: "" };
+  var menuOpen = false;
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function esc(s) {
@@ -272,58 +409,254 @@
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
+  function norm(s) { return String(s == null ? "" : s).toLowerCase().replace(/\s+/g, " ").trim(); }
+  function squash(s) { return norm(s).replace(/[\s\-_.·]/g, ""); }
   function toast(msg) {
     toastEl.textContent = msg;
     toastEl.classList.add("show");
     clearTimeout(toast._t);
-    toast._t = setTimeout(function () { toastEl.classList.remove("show"); }, 2400);
+    toast._t = setTimeout(function () { toastEl.classList.remove("show"); }, 2600);
   }
-  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function padNo(n) { return n < 10 ? "0" + n : String(n); }
   function bookById(id) {
     for (var i = 0; i < BOOKS.length; i++) if (BOOKS[i].id === id) return BOOKS[i];
     return BOOKS[0];
   }
-  function normBook(id) { return id === "wb1" ? "wb1" : "lt"; }
-
-  function parseCode(raw, bookId) {
-    if (!raw) return null;
-    var s = String(raw).trim().toUpperCase().replace(/\s+/g, "");
-    var m = s.match(/^(LT|G|WB|W)?-?0*(\d{1,2})$/);
-    if (!m) return null;
-    var pre = m[1] || "", n = parseInt(m[2], 10);
-    if (!n || n > 99) return null;
-    if (pre === "G" || pre === "WB" || pre === "W") return "G-" + pad2(n);
-    if (pre === "LT") return "LT-" + pad2(n);
-    return (bookId === "wb1" ? "G-" : "LT-") + pad2(n);
+  function normBook(id) {
+    for (var i = 0; i < BOOKS.length; i++) if (BOOKS[i].id === id) return BOOKS[i].id;
+    return BOOKS[0].id;
   }
-  function itemByCode(code) {
-    var b = bookById(code.indexOf("G-") === 0 ? "wb1" : "lt");
-    var d = state.books[b.id];
-    if (!d) return null;
-    for (var i = 0; i < d.items.length; i++) if (d.items[i].code === code) return d.items[i];
+  function bookByPrefix(pre) {
+    var p = String(pre || "").toUpperCase();
+    for (var i = 0; i < BOOKS.length; i++) if (BOOKS[i].prefix.toUpperCase() === p) return BOOKS[i].id;
+    if (p === "WB" || p === "W") return "wb1"; // 예전 코드 별칭
     return null;
   }
   function listOf(bookId) { var d = state.books[bookId]; return d ? d.items : []; }
 
-  function buildTabs() {
+  function itemByCode(code) {
+    for (var b = 0; b < BOOKS.length; b++) {
+      var items = listOf(BOOKS[b].id);
+      for (var i = 0; i < items.length; i++) if (items[i].code === code) return items[i];
+    }
+    return null;
+  }
+  function bookIdOfCode(code) {
+    for (var b = 0; b < BOOKS.length; b++) {
+      var items = listOf(BOOKS[b].id);
+      for (var i = 0; i < items.length; i++) if (items[i].code === code) return BOOKS[b].id;
+    }
+    return state.current;
+  }
+
+  var PREFIX_RE = (function () {
+    var pre = ["WB", "W"];
+    BOOKS.forEach(function (b) { if (pre.indexOf(b.prefix.toUpperCase()) < 0) pre.push(b.prefix.toUpperCase()); });
+    return pre.join("|");
+  })();
+
+  function parseCode(raw, bookId) {
+    if (!raw) return null;
+    var s = String(raw).trim().toUpperCase().replace(/\s+/g, "");
+    var m = new RegExp("^(" + PREFIX_RE + ")?-?(\\d{1,3})$").exec(s);
+    if (!m) return null;
+    var pre = m[1] || "", n = parseInt(m[2], 10);
+    if (!n) return null;
+    var bid = pre ? bookByPrefix(pre) : (bookId || state.current);
+    if (!bid) return null;
+    var b = bookById(bid);
+    return b.prefix + "-" + padNo(n);
+  }
+
+  /* ── 교재 드롭다운 ── */
+
+  function buildBookMenu() {
     var html = "";
     BOOKS.forEach(function (b) {
-      var d = state.books[b.id];
-      var on = state.current === b.id;
-      html += '<button type="button" class="tab' + (on ? " on" : "") + '" role="tab" aria-selected="' + on +
-        '" data-book="' + b.id + '">' + esc(b.tab) + '<small>' + esc(b.tabSub) + '</small></button>';
+      html += '<li role="none"><button type="button" class="bookopt" role="option" aria-selected="false" data-book="' +
+        esc(b.id) + '"><span class="bk-badge">' + esc(b.badge) + '</span>' +
+        '<span class="opt-main"><span class="opt-name">' + esc(b.name) + '</span>' +
+        '<span class="opt-sub">' + esc(b.sub) + '</span></span>' +
+        '<span class="opt-check" aria-hidden="true">✓</span></button></li>';
     });
-    tabsEl.innerHTML = html;
-    Array.prototype.forEach.call(tabsEl.querySelectorAll(".tab"), function (btn) {
-      btn.addEventListener("click", function () {
-        var id = btn.getAttribute("data-book");
-        state.current = id;
-        state.filter = "all";
-        setUrl(null, false, id);
-        buildTabs();
-        renderList();
+    bookMenu.innerHTML = html;
+    Array.prototype.forEach.call(bookMenu.querySelectorAll(".bookopt"), function (btn) {
+      btn.addEventListener("click", function () { selectBook(btn.getAttribute("data-book")); });
+    });
+  }
+
+  function syncBookUI() {
+    var b = bookById(state.current);
+    $("#bkBadge").textContent = b.badge;
+    $("#bkName").textContent = b.name;
+    $("#bkCount").textContent = b.count || "";
+    $("#brandDot").textContent = b.badge;
+    qInput.placeholder = "검색: " + b.prefix + "-15, 회전";
+    Array.prototype.forEach.call(bookMenu.querySelectorAll(".bookopt"), function (btn) {
+      btn.setAttribute("aria-selected", btn.getAttribute("data-book") === b.id ? "true" : "false");
+    });
+  }
+
+  function openBookMenu() {
+    if (menuOpen) return;
+    closeSuggest();
+    menuOpen = true;
+    bookMenu.hidden = false;
+    bookBtn.setAttribute("aria-expanded", "true");
+    var sel = bookMenu.querySelector('.bookopt[aria-selected="true"]') || bookMenu.querySelector(".bookopt");
+    if (sel) sel.focus();
+  }
+  function closeBookMenu() {
+    if (!menuOpen) return;
+    menuOpen = false;
+    bookMenu.hidden = true;
+    bookBtn.setAttribute("aria-expanded", "false");
+  }
+  bookBtn.addEventListener("click", function () { menuOpen ? closeBookMenu() : openBookMenu(); });
+  bookBtn.addEventListener("keydown", function (ev) {
+    if (ev.key === "ArrowDown" || ev.key === "Enter" || ev.key === " ") {
+      ev.preventDefault();
+      openBookMenu();
+    } else if (ev.key === "Escape") {
+      closeBookMenu();
+    }
+  });
+  bookMenu.addEventListener("keydown", function (ev) {
+    var opts = Array.prototype.slice.call(bookMenu.querySelectorAll(".bookopt"));
+    var i = opts.indexOf(document.activeElement);
+    if (ev.key === "ArrowDown") { ev.preventDefault(); (opts[i + 1] || opts[0]).focus(); }
+    else if (ev.key === "ArrowUp") { ev.preventDefault(); (opts[i - 1] || opts[opts.length - 1]).focus(); }
+    else if (ev.key === "Escape") { ev.preventDefault(); closeBookMenu(); bookBtn.focus(); }
+    else if (ev.key === "Tab") { closeBookMenu(); }
+  });
+
+  function selectBook(id) {
+    closeBookMenu();
+    var nid = normBook(id);
+    var changed = nid !== state.current;
+    state.current = nid;
+    state.filter = "all";
+    state.data = state.books[nid] || null;
+    if (changed) setUrl(null, false, nid);
+    qInput.value = "";
+    closeSuggest();
+    syncBookUI();
+    renderList();
+  }
+
+  /* ── 검색 자동완성 ── */
+
+  function buildIndex() {
+    INDEX = [];
+    BOOKS.forEach(function (b, bi) {
+      var d = state.books[b.id];
+      if (!d || !d.items) return;
+      d.items.forEach(function (it) {
+        INDEX.push({
+          book: b, bi: bi, it: it,
+          summary: norm(it.summary), label: norm(it.labelTitle), unit: norm(it.unit),
+          chapter: norm(it.chapter), question: norm(it.question), answer: norm(it.answer),
+          steps: norm((it.steps || []).join(" ")), detail: norm(it.detail)
+        });
       });
     });
+  }
+
+  function codeQuery(qc) {
+    var m = new RegExp("^(" + PREFIX_RE + ")?-?(\\d{1,3})(?:번|번째|번문항)?$").exec(qc);
+    if (m) return { pre: (m[1] || "").toUpperCase(), num: parseInt(m[2], 10), raw: m[2] };
+    var p = new RegExp("^(" + PREFIX_RE + ")-?$").exec(qc);
+    if (p) return { pre: p[1].toUpperCase(), num: null, raw: "" };
+    return null;
+  }
+
+  function codeScore(rec, cq) {
+    var it = rec.it, bid = rec.book.id;
+    if (cq.pre) {
+      var target = bookByPrefix(cq.pre);
+      if (target !== bid) return 0;
+    }
+    if (cq.num == null) return 85;
+    if (it.no === cq.num) return (cq.pre || bid === state.current) ? 100 : 90;
+    if (String(it.no).indexOf(cq.raw) === 0) return 65;
+    return 0;
+  }
+
+  var FIELDS = [["summary", 67], ["label", 60], ["unit", 55], ["chapter", 50],
+                ["question", 42], ["answer", 30], ["steps", 24], ["detail", 20]];
+
+  function keywordScore(rec, tokens) {
+    var lowest = 999, inSummary = 0;
+    for (var t = 0; t < tokens.length; t++) {
+      var tok = tokens[t], tokC = squash(tok), bestF = 0;
+      for (var f = 0; f < FIELDS.length; f++) {
+        var txt = rec[FIELDS[f][0]];
+        if (!txt) continue;
+        if (txt.indexOf(tok) >= 0 || txt.replace(/\s+/g, "").indexOf(tokC) >= 0) {
+          bestF = FIELDS[f][1];
+          break;
+        }
+      }
+      if (!bestF) return 0;
+      if (bestF < lowest) lowest = bestF;
+      if (rec.summary.indexOf(tok) >= 0) inSummary++;
+    }
+    return lowest + (inSummary === tokens.length ? 8 : 0);
+  }
+
+  function sortHits(hits) {
+    hits.sort(function (a, b) {
+      if (b.score !== a.score) return b.score - a.score;
+      var ca = a.rec.book.id === state.current ? 0 : 1;
+      var cb = b.rec.book.id === state.current ? 0 : 1;
+      if (ca !== cb) return ca - cb;
+      if (a.rec.bi !== b.rec.bi) return a.rec.bi - b.rec.bi;
+      return a.rec.it.no - b.rec.it.no;
+    });
+  }
+
+  function bookScore(b, qc) {
+    var exacts = [b.name, b.full, b.id, b.prefix, b.badge].concat(b.keys || []);
+    for (var i = 0; i < exacts.length; i++) if (squash(exacts[i]) === qc) return 100;
+    var loose = [b.name, b.full, b.sub, b.id].concat(b.keys || []).join(" ");
+    if (qc.length >= 2 && squash(loose).indexOf(qc) >= 0) return 70;
+    return 0;
+  }
+
+  function searchSuggestions(raw) {
+    var q = norm(raw);
+    if (!q) return [];
+    var qc = squash(q);
+    var cq = codeQuery(qc);
+    var out = [];
+
+    if (!cq) {
+      var books = [];
+      BOOKS.forEach(function (b) {
+        var s = bookScore(b, qc);
+        if (s) books.push({ type: "book", book: b, score: s });
+      });
+      books.sort(function (a, b) { return b.score - a.score; });
+      out = out.concat(books.slice(0, 3));
+
+      var tokens = q.split(" ").filter(Boolean);
+      var hits = [];
+      INDEX.forEach(function (rec) {
+        var sc = keywordScore(rec, tokens);
+        if (sc > 0) hits.push({ type: "item", rec: rec, score: sc });
+      });
+      sortHits(hits);
+      out = out.concat(hits.slice(0, 8));
+    } else {
+      var hits2 = [];
+      INDEX.forEach(function (rec) {
+        var sc = codeScore(rec, cq);
+        if (sc > 0) hits2.push({ type: "item", rec: rec, score: sc });
+      });
+      sortHits(hits2);
+      out = hits2.slice(0, 10);
+    }
+    return out;
   }
 
   function diffClass(d) {
@@ -333,18 +666,146 @@
     return "최상";
   }
 
+  function hl(text, raw) {
+    var out = esc(text);
+    var tokens = norm(raw).split(" ").filter(Boolean);
+    tokens.sort(function (a, b) { return b.length - a.length; });
+    tokens.forEach(function (t) {
+      var e = esc(t);
+      if (!e) return;
+      try {
+        out = out.replace(new RegExp("(" + e.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi"), "<mark>$1</mark>");
+      } catch (err) { /* 무시 */ }
+    });
+    return out;
+  }
+
+  function subLine(it) {
+    var ch = it.chapter, un = it.unit;
+    if (ch && un && ch !== un) return ch + " · " + un;
+    return ch || un || "";
+  }
+
+  function renderSg(list, raw) {
+    if (!list.length) {
+      return '<div class="sg-empty">“' + esc(raw) + '”에 맞는 교재·문항이 없어요.<br>' +
+        '코드(<b>G-24</b>)나 낱말(<b>회전</b>, <b>닮음</b>, <b>켤레</b>)로 찾아보세요.</div>';
+    }
+    var html = "", last = "";
+    list.forEach(function (r, i) {
+      if (r.type !== last) {
+        html += '<div class="sg-group" role="presentation">' + (r.type === "book" ? "교재" : "문항") + "</div>";
+        last = r.type;
+      }
+      if (r.type === "book") {
+        var b = r.book;
+        html += '<div class="sg" role="option" id="sg-' + i + '" data-i="' + i + '" aria-selected="false">' +
+          '<span class="sg-badge">' + esc(b.badge) + '</span>' +
+          '<span class="sg-main"><span class="sg-title">' + hl(b.name, raw) + '</span>' +
+          '<span class="sg-sub">' + esc(b.sub) + '</span></span>' +
+          '<span class="sg-tag">교재</span></div>';
+      } else {
+        var it = r.rec.it;
+        html += '<div class="sg" role="option" id="sg-' + i + '" data-i="' + i + '" aria-selected="false">' +
+          '<span class="sg-code">' + esc(it.code) + '</span>' +
+          '<span class="sg-main"><span class="sg-title">' + hl(it.summary, raw) + '</span>' +
+          '<span class="sg-sub">' + esc(subLine(it)) + '</span></span>' +
+          '<span class="pill ' + diffClass(it.difficulty) + '">' + esc(it.difficulty) + '</span></div>';
+      }
+    });
+    html += '<div class="sg-foot">↑↓ 이동 · Enter 열기 · Esc 닫기</div>';
+    return html;
+  }
+
+  function setActive(i) {
+    var opts = suggestEl.querySelectorAll(".sg");
+    if (!opts.length) {
+      sg.active = -1;
+      qInput.removeAttribute("aria-activedescendant");
+      return;
+    }
+    if (i < 0) i = opts.length - 1;
+    if (i >= opts.length) i = 0;
+    sg.active = i;
+    for (var k = 0; k < opts.length; k++) opts[k].setAttribute("aria-selected", k === i ? "true" : "false");
+    qInput.setAttribute("aria-activedescendant", opts[i].id);
+    if (opts[i].scrollIntoView) opts[i].scrollIntoView({ block: "nearest" });
+  }
+
+  function updateSuggest() {
+    var raw = qInput.value.trim();
+    if (!raw) { closeSuggest(); return; }
+    var list = searchSuggestions(raw);
+    sg.list = list;
+    sg.raw = raw;
+    suggestEl.innerHTML = renderSg(list, raw);
+    suggestEl.hidden = false;
+    sg.open = true;
+    qInput.setAttribute("aria-expanded", "true");
+    setActive(list.length ? 0 : -1);
+  }
+
+  function closeSuggest() {
+    sg.open = false;
+    sg.active = -1;
+    sg.list = [];
+    suggestEl.hidden = true;
+    suggestEl.innerHTML = "";
+    qInput.setAttribute("aria-expanded", "false");
+    qInput.removeAttribute("aria-activedescendant");
+  }
+
+  function runSuggestion(r) {
+    if (!r) return;
+    if (r.type === "book") {
+      closeSuggest();
+      selectBook(r.book.id);
+      return;
+    }
+    var code = r.rec.it.code;
+    closeSuggest();
+    qInput.value = code;
+    openItem(code, false);
+  }
+
+  qInput.addEventListener("input", updateSuggest);
+  qInput.addEventListener("focus", function () { if (qInput.value.trim()) updateSuggest(); });
+  qInput.addEventListener("keydown", function (ev) {
+    if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+      if (!sg.open) updateSuggest();
+      if (!sg.list.length) return;
+      ev.preventDefault();
+      setActive(sg.active + (ev.key === "ArrowDown" ? 1 : -1));
+    } else if (ev.key === "Escape" && sg.open) {
+      ev.preventDefault();
+      closeSuggest();
+    }
+  });
+  suggestEl.addEventListener("mousedown", function (ev) {
+    var el = ev.target && ev.target.closest ? ev.target.closest(".sg") : null;
+    if (!el) return;
+    ev.preventDefault();
+    runSuggestion(sg.list[parseInt(el.getAttribute("data-i"), 10)]);
+  });
+  document.addEventListener("mousedown", function (ev) {
+    if (menuOpen && !bookSel.contains(ev.target)) closeBookMenu();
+    if (sg.open && !suggestEl.contains(ev.target) && ev.target !== qInput) closeSuggest();
+  });
+
+  /* ── 목록·문항 렌더 ── */
+
   function renderList() {
     var b = bookById(state.current);
     var d = state.books[b.id];
     if (!d) return;
+    state.current = b.id;
     state.data = d;
     document.title = d.meta.title + " · 문항 해설";
-    $("#brandText").textContent = d.meta.title + " 해설";
-    $("#brandDot").textContent = b.short;
+    syncBookUI();
     qInput.value = "";
-    qInput.placeholder = "코드 예: " + b.prefix + "-15";
+    closeSuggest();
 
-    var items = d.items.filter(function (it) {
+    var items = (d.items || []).filter(function (it) {
       var f = state.filter;
       if (f === "all") return true;
       if (f === "1-10") return it.no <= 10;
@@ -363,9 +824,10 @@
     html += '<p>' + esc(d.meta.subtitle) + '</p>';
     if (b.id === "wb1") {
       html += '<p style="margin-top:8px">문제집 1권의 <b>60문항 전체 해설</b>입니다. QR이 인쇄된 <b>상·에이급 40문항(G-08~G-20 · G-27~G-40 · G-48~G-60)</b>은 책에서 바로 열 수 있어요. 아래 목록에서 아무 문항이나 눌러도 됩니다.</p>';
-    } else {
-      html += '<p style="margin-top:8px">시험지의 QR코드를 찍거나 위 검색창에 <b>문항 코드(LT-01 ~ LT-30)</b>를 넣으면 해당 문항의 정답과 단계별 풀이가 열립니다.</p>';
     }
+    html += '<p style="margin-top:8px">위 <b>교재 드롭다운</b>으로 책을 바꾸고, 검색창에 <b>' + esc(b.prefix) +
+      '-01 ~ ' + esc(b.prefix) + '-' + padNo((d.items || []).length) +
+      '</b> 코드나 <b>낱말</b>(회전·닮음·켤레)을 넣으면 해당 문항 해설로 바로 이동합니다.</p>';
     html += '<div class="chips" role="group" aria-label="구간 필터">';
     b.filters.forEach(function (f) {
       html += '<button type="button" class="chip' + (state.filter === f[0] ? " on" : "") + '" data-filter="' +
@@ -377,13 +839,13 @@
       html += '<a class="row" href="?q=' + encodeURIComponent(it.code) + '" data-code="' + it.code + '">';
       html += '<span class="code">' + it.code + '</span>';
       html += '<span class="body"><span class="title">' + esc(it.summary) + '</span>';
-      html += '<span class="sub">' + esc(it.chapter || it.unit) + ' · ' + esc(it.unit) + '</span></span>';
+      html += '<span class="sub">' + esc(subLine(it)) + '</span></span>';
       html += '<span class="pill ' + diffClass(it.difficulty) + '">' + esc(it.difficulty) + '</span>';
       html += '<span class="arrow">›</span></a>';
     });
     if (!items.length) html += '<div class="empty">해당 구간에 문항이 없습니다.</div>';
     html += '</div>';
-    html += '<p class="footnote">QR 해설 주소: junhojay0102.github.io/answer-plz/?q=' + (b.prefix === "G" ? "G-15" : "LT-15") +
+    html += '<p class="footnote">QR 해설 주소: junhojay0102.github.io/answer-plz/?q=' + (b.prefix === "G" ? "G-15" : b.prefix + "-15") +
       ' · C15 프린터 앱: <a href="' + C15_APP + '" target="_blank" rel="noopener">junhojay0102.github.io/c15-printer/</a></p>';
     app.innerHTML = html;
 
@@ -409,16 +871,14 @@
   }
 
   function renderItem(it) {
-    var bookId = it.code.indexOf("G-") === 0 ? "wb1" : "lt";
+    var bookId = bookIdOfCode(it.code);
     var b = bookById(bookId);
     var items = listOf(bookId);
     var idx = -1;
     for (var i = 0; i < items.length; i++) if (items[i].code === it.code) idx = i;
     var prev = idx > 0 ? items[idx - 1] : null;
     var next = (idx >= 0 && idx < items.length - 1) ? items[idx + 1] : null;
-    document.title = it.code + " · " + it.unit + " — " + b.tab + " 해설";
-    $("#brandText").textContent = b.tab + " 해설";
-    $("#brandDot").textContent = b.short;
+    document.title = it.code + " · " + it.unit + " — " + b.name + " 해설";
 
     var html = '<div class="navrow">';
     html += '<button type="button" class="btn btn-ghost" id="btnList">☰ 목록</button>';
@@ -431,7 +891,7 @@
     html += '<section class="card">';
     html += '<span class="hero-code">' + esc(it.code) + ' · ' + it.no + '번</span>';
     html += '<div class="meta">';
-    html += '<span class="pill">' + esc(it.chapter || b.tab) + '</span>';
+    html += '<span class="pill">' + esc(it.chapter || b.name) + '</span>';
     html += '<span class="pill">' + esc(it.unit) + '</span>';
     html += '<span class="pill ' + diffClass(it.difficulty) + '">난이도 ' + esc(it.difficulty) + '</span>';
     if (it.advanced) html += '<span class="pill qr">QR 문항</span>';
@@ -466,7 +926,8 @@
 
     $("#btnList").addEventListener("click", function () {
       state.current = bookId;
-      buildTabs();
+      state.data = state.books[bookId] || null;
+      syncBookUI();
       setUrl(null, false, bookId);
       renderList();
     });
@@ -477,7 +938,8 @@
   function renderUnknown(raw) {
     var html = '<section class="card"><h1 style="margin:0 0 8px;font-size:19px">문항을 찾지 못했어요</h1>';
     html += '<p style="margin:0;color:var(--muted);font-size:13.5px">“' + esc(raw || "") +
-      '”에 해당하는 문항 코드가 없어요. <b>LT-01 ~ LT-30</b> 또는 <b>G-01 ~ G-60</b> 형식으로 넣어 주세요.</p>';
+      '”에 해당하는 문항 코드가 없어요. <b>LT-01 ~ LT-30</b> 또는 <b>G-01 ~ G-60</b> 형식으로 넣거나, ' +
+      '검색창에 낱말(회전·닮음·켤레)을 넣어 보세요.</p>';
     html += '<p style="margin:12px 0 0"><button type="button" class="btn btn-primary" id="btnGoList">문항 목록 보기</button></p></section>';
     app.innerHTML = html;
     $("#btnGoList").addEventListener("click", function () {
@@ -487,21 +949,28 @@
   }
 
   function setUrl(code, replace, bookId) {
-    var base = location.pathname;
-    var url = base;
-    if (code) url += "?q=" + encodeURIComponent(code);
-    else if (bookId) url += "?book=" + encodeURIComponent(bookId);
-    if (replace) history.replaceState({ code: code || null }, "", url);
-    else history.pushState({ code: code || null }, "", url);
+    // q·code·book만 바꾸고 나머지 파라미터(프리필 등)는 그대로 둔다.
+    var p = new URLSearchParams(location.search);
+    p.delete("q");
+    p.delete("code");
+    p.delete("book");
+    if (code) p.set("q", code);
+    else if (bookId) p.set("book", bookId);
+    var qs = p.toString();
+    var url = location.pathname + (qs ? "?" + qs : "") + location.hash;
+    var st = { code: code || null, book: bookId || null };
+    if (replace) history.replaceState(st, "", url);
+    else history.pushState(st, "", url);
   }
 
   function openItem(code, replace) {
     var it = itemByCode(code);
     if (!it) { renderUnknown(code); return; }
-    state.current = it.code.indexOf("G-") === 0 ? "wb1" : "lt";
-    state.data = state.books[state.current];
+    state.current = bookIdOfCode(code);
+    state.data = state.books[state.current] || null;
     qInput.value = it.code;
-    buildTabs();
+    closeSuggest();
+    syncBookUI();
     setUrl(it.code, replace !== false);
     renderItem(it);
   }
@@ -512,27 +981,35 @@
     var bk = p.get("book");
     if (bk) state.current = normBook(bk);
     if (!raw) {
-      buildTabs();
+      state.data = state.books[state.current] || null;
+      syncBookUI();
       renderList();
       return;
     }
     var code = parseCode(raw, state.current);
     var it = code ? itemByCode(code) : null;
-    if (!it) { renderUnknown(raw); return; }
-    state.current = it.code.indexOf("G-") === 0 ? "wb1" : "lt";
-    state.data = state.books[state.current];
+    if (!it) { syncBookUI(); renderUnknown(raw); return; }
+    state.current = bookIdOfCode(it.code);
+    state.data = state.books[state.current] || null;
     qInput.value = it.code;
-    buildTabs();
+    syncBookUI();
     if (replace) setUrl(it.code, true);
     renderItem(it);
   }
 
-  document.getElementById("searchForm").addEventListener("submit", function (ev) {
+  searchForm.addEventListener("submit", function (ev) {
     ev.preventDefault();
-    var code = parseCode(qInput.value, state.current);
-    if (!code) { toast("문항 코드를 LT-15 또는 G-15 형식으로 넣어 줘."); return; }
-    if (!itemByCode(code)) { toast("그 코드의 문항이 없어."); return; }
-    openItem(code, false);
+    if (sg.open && sg.active >= 0 && sg.list[sg.active]) {
+      runSuggestion(sg.list[sg.active]);
+      return;
+    }
+    var raw = qInput.value.trim();
+    if (!raw) { toast("교재 이름이나 문항 코드를 넣어 줘."); return; }
+    var results = searchSuggestions(raw);
+    if (results.length) { runSuggestion(results[0]); return; }
+    var code = parseCode(raw, state.current);
+    if (code && itemByCode(code)) { openItem(code, false); return; }
+    toast("‘" + raw + "’에 맞는 문항이 없어. 코드는 G-24 형식이야.");
   });
   document.getElementById("brandLink").addEventListener("click", function (ev) {
     ev.preventDefault();
@@ -541,6 +1018,9 @@
   });
   window.addEventListener("popstate", function () { route(false); });
 
+  buildBookMenu();
+  syncBookUI();
+
   var loaded = {}, errs = 0;
   BOOKS.forEach(function (b) {
     fetch(b.file, { cache: "no-store" })
@@ -548,14 +1028,16 @@
       .then(function (data) { state.books[b.id] = data; })
       .catch(function (err) {
         errs++;
-        state.books[b.id] = { meta: { title: b.tab, subtitle: "데이터를 불러오지 못했습니다 (" + err.message + ")" }, items: [] };
+        state.books[b.id] = { meta: { title: b.name, subtitle: "데이터를 불러오지 못했습니다 (" + err.message + ")" }, items: [] };
       })
       .then(function () {
         loaded[b.id] = true;
         if (Object.keys(loaded).length === BOOKS.length) {
+          buildIndex();
           var p = new URLSearchParams(location.search);
           if (p.get("book")) state.current = normBook(p.get("book"));
-          buildTabs();
+          state.data = state.books[state.current] || null;
+          syncBookUI();
           if (errs === BOOKS.length) {
             app.innerHTML = '<div class="card"><h1 style="margin:0 0 8px;font-size:19px">해설 데이터를 불러오지 못했어요</h1>' +
               '<p style="margin:0;color:var(--muted);font-size:13.5px">인터넷 연결을 확인한 뒤 새로고침해 주세요.</p></div>';

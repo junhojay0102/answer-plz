@@ -346,7 +346,8 @@
     <form class="search" id="searchForm" autocomplete="off" role="search">
       <input id="qInput" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false"
              aria-controls="suggestList" aria-label="교재·문항 검색"
-             placeholder="검색: G-24, 회전" autocomplete="off" autocapitalize="off" spellcheck="false">
+             placeholder="검색: G-24, 회전" autocomplete="off" autocapitalize="off" spellcheck="false"
+             enterkeyhint="go">
       <button class="btn btn-primary" type="submit">열기</button>
     </form>
 
@@ -534,11 +535,13 @@
     var fromMenu = menuOpen;
     closeBookMenu();
     var nid = normBook(id);
+    var p = new URLSearchParams(location.search);
+    var onItem = !!(p.get("q") || p.get("code"));
     var changed = nid !== state.current;
     state.current = nid;
     state.filter = "all";
     state.data = state.books[nid] || null;
-    if (changed) setUrl(null, false, nid);
+    if (changed || onItem) setUrl(null, false, nid);
     qInput.value = "";
     closeSuggest();
     syncBookUI();
@@ -692,7 +695,7 @@
   function renderSg(list, raw) {
     if (!list.length) {
       return '<div class="sg-empty">“' + esc(raw) + '”에 맞는 교재·문항이 없어요.<br>' +
-        '코드(<b>G-24</b>)나 낱말(<b>회전</b>, <b>닮음</b>, <b>켤레</b>)로 찾아보세요.</div>';
+        '코드(<b>G-24</b>)나 낱말(<b>회전</b>, <b>닮음</b>, <b>내심</b>)로 찾아보세요.</div>';
     }
     var html = "", last = "";
     list.forEach(function (r, i) {
@@ -830,7 +833,7 @@
     }
     html += '<p style="margin-top:8px">위 <b>교재 드롭다운</b>으로 책을 바꾸고, 검색창에 <b>' + esc(b.prefix) +
       '-01 ~ ' + esc(b.prefix) + '-' + padNo((d.items || []).length) +
-      '</b> 코드나 <b>낱말</b>(회전·닮음·켤레)을 넣으면 해당 문항 해설로 바로 이동합니다.</p>';
+      '</b> 코드나 <b>낱말</b>(회전·닮음·내심)을 넣으면 해당 문항 해설로 바로 이동합니다.</p>';
     html += '<div class="chips" role="group" aria-label="구간 필터">';
     b.filters.forEach(function (f) {
       html += '<button type="button" class="chip' + (state.filter === f[0] ? " on" : "") + '" data-filter="' +
@@ -939,10 +942,12 @@
   }
 
   function renderUnknown(raw) {
+    var b = bookById(state.current);
+    var n = listOf(b.id).length;
     var html = '<section class="card"><h1 style="margin:0 0 8px;font-size:19px">문항을 찾지 못했어요</h1>';
     html += '<p style="margin:0;color:var(--muted);font-size:13.5px">“' + esc(raw || "") +
-      '”에 해당하는 문항 코드가 없어요. <b>LT-01 ~ LT-30</b> 또는 <b>G-01 ~ G-60</b> 형식으로 넣거나, ' +
-      '검색창에 낱말(회전·닮음·켤레)을 넣어 보세요.</p>';
+      '”에 해당하는 문항 코드가 없어요. <b>' + esc(b.prefix) + '-01 ~ ' + esc(b.prefix) + '-' + padNo(n) +
+      '</b> 형식으로 넣거나, 검색창에 낱말(회전·닮음·내심)을 넣어 보세요.</p>';
     html += '<p style="margin:12px 0 0"><button type="button" class="btn btn-primary" id="btnGoList">문항 목록 보기</button></p></section>';
     app.innerHTML = html;
     $("#btnGoList").addEventListener("click", function () {
@@ -973,6 +978,7 @@
     state.data = state.books[state.current] || null;
     qInput.value = it.code;
     closeSuggest();
+    if (qInput.blur) qInput.blur();
     syncBookUI();
     setUrl(it.code, replace !== false);
     renderItem(it);

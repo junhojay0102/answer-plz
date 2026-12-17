@@ -531,6 +531,7 @@
   });
 
   function selectBook(id) {
+    var fromMenu = menuOpen;
     closeBookMenu();
     var nid = normBook(id);
     var changed = nid !== state.current;
@@ -542,6 +543,7 @@
     closeSuggest();
     syncBookUI();
     renderList();
+    if (fromMenu) bookBtn.focus();
   }
 
   /* ── 검색 자동완성 ── */
@@ -618,7 +620,8 @@
   function bookScore(b, qc) {
     var exacts = [b.name, b.full, b.id, b.prefix, b.badge].concat(b.keys || []);
     for (var i = 0; i < exacts.length; i++) if (squash(exacts[i]) === qc) return 100;
-    var loose = [b.name, b.full, b.sub, b.id].concat(b.keys || []).join(" ");
+    // sub는 단원 낱말(회전 등)까지 담고 있어 교재 후보를 흐리므로 이름·별칭만 본다.
+    var loose = [b.name, b.full, b.id].concat(b.keys || []).join(" ");
     if (qc.length >= 2 && squash(loose).indexOf(qc) >= 0) return 70;
     return 0;
   }

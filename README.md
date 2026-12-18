@@ -23,11 +23,51 @@ QR·OMR 앱이 쓰는 `?q=` 주소와 `?book=`·`?code=` 주소는 그대로 동
 
 > **배포**: GitHub Pages 소스는 `gh-pages` 브랜치입니다. `git push origin main && git push origin main:gh-pages` 두 줄을 같이 실행합니다.
 
+## 단계별 풀이 (스포일러 방지)
+
+문항 해설에 들어가면 **답은 가려져 있고 `1단계`만 열려 있습니다.**
+
+`1단계 · 핵심 조건/개념`(열림) → `2단계 · 접근/식 세우기`(가림) → `3단계 · 상세 계산/풀이`(가림) → `최종 답`(가림)
+
+- 각 단계 머리글을 누르면 펼쳐지고, 열린 단계 아래 `다음 단계 보기 →` 버튼으로 이어서 펼칠 수 있습니다.
+- 닫힌 단계는 본문을 DOM에 아예 넣지 않아 화면·소스에서 정답이 보이지 않습니다.
+- 단계 본문에 정답 값이 계산 결과로 나오면 `▢`(점선 표시)로 가려 두고, **최종 답**을 열면 함께 풀립니다(길이 1짜리 숫자는 가리지 않음).
+- 기존 JSON(`steps[]`·`detail`·`answer`)은 클라이언트에서 매핑합니다: 1단계=`steps[0]`, 2단계=`steps[1]`, 3단계=`steps[2..]` + `detail`, 최종 답=`answer`. (2스텝 문항은 3단계=`detail`)
+- 나중에 JSON에 `step1`/`step2`/`step3`(또는 `hint`) 필드를 직접 넣으면 그 값을 우선 사용합니다.
+- 수식은 기존 한 줄 표기(`^`, `_`, `√`, `(a)/(b)`)를 그대로 쓰고, `x^2`는 위첨자·`a_n`은 아래첨자·`(a)/(b)`는 분수로 조판합니다. LaTeX가 섞여 와도 읽히는 기호로 바꿉니다.
+
+## 📷 문제 찍기 (콴다식 단계별 풀이)
+
+목록 화면의 `📷 문제 찍기` 버튼 또는 오른쪽 아래 떠 있는 버튼으로 엽니다.
+
+1. **사진 찍기**(`<input capture="environment">`) / **앨범에서 고르기** → 8핸들 크롭·90° 회전 → `이 부분 풀기`
+2. 크롭한 JPEG를 Gemini 비전 API(`gemini-3.5-flash-lite` 기본, 실패 시 `gemini-3.1-flash-lite`·`gemini-3.6-flash`·`gemini-flash-latest`)로 보내 아래 JSON을 받습니다.
+   `{is_learning, subject, problem, step1, step2, step3, answer, answer_note}`
+3. 결과도 **1단계만 열린 상태**로 표시하고, `2단계`·`3단계`·`최종 답`은 눌러야 열립니다.
+4. 각 단계 아래 입력창으로 **추가 질문**(“왜 여기서 이 식을 써?”)을 할 수 있고, 답은 그 단계 안에 쌓입니다.
+5. Gemini로 가는 모든 프롬프트 맨 앞에는 C15 프린터 앱과 같은 **학습 전용 가드레일**이 붙습니다. 학습과 무관한 사진·질문은 거절 JSON만 돌려받아 화면에 “학습과 관련된 문제만 도울 수 있어요.”만 표시합니다.
+
+### API 키 (C15 프린터 앱과 공유)
+
+- 같은 주소(`https://junhojay0102.github.io`)라서 C15가 `localStorage`의 `c15_gemini_key`·`c15_gemini_model`에 저장한 키를 그대로 읽습니다. C15에 키가 있으면 따로 입력할 필요가 없습니다.
+- 키가 없을 때만 찍기 화면에 `🔑 Gemini API 키` 칸이 보이고, 키가 있으면 헤더의 `🔑 키` 버튼(`?keys=1`)으로 엽니다.
+- **🔐 키 암호화 백업·불러오기**는 C15와 같은 `keys.enc.json` 형식(PBKDF2-SHA256 60만회 + AES-256-GCM)입니다. `keys.js`가 C15의 `C15Keys`를 그대로 담고 있고, `https://junhojay0102.github.io/c15-printer/keys.enc.json`(또는 `./keys.enc.json`)을 조용히 확인해 비밀번호로 복호화해 불러옵니다. `?backup=1`로 열면 그 칸이 펼쳐진 채로 시작합니다.
+- `keys.enc.json`이나 실제 키 값은 이 저장소에 넣지 않습니다.
+
+## 구성 (추가)
+
+| 파일 | 설명 |
+| --- | --- |
+| `ai.js` | Gemini 호출·프롬프트(가드레일 포함)·JSON 파싱·오류 메시지 |
+| `keys.js` | C15 프린터 앱과 호환되는 `keys.enc.json` 암호화·복호화 모듈(`C15Keys`) |
+
+QA 스크립트는 `/workspace/work/answer-plz-qa/qa.py`(360×800 Playwright, Gemini는 모킹), 스크린샷은 `/workspace/downloads/answer-plz-qa/`에 있습니다.
+
 ## 구성
 
 | 파일 | 설명 |
 | --- | --- |
-| `index.html` | 해설 페이지(정적, 빌드 없음). 교재 드롭다운·검색 자동완성, `?q=`·`?code=`·`?book=` 라우팅, 목록·구간 필터·이전/다음 |
+| `index.html` | 해설 페이지(정적, 빌드 없음). 교재 드롭다운·검색 자동완성, `?q=`·`?code=`·`?book=` 라우팅, 목록·구간 필터·이전/다음, 단계별 풀이 카드, 📷 문제 찍기 모달(크롭·결과·추가 질문·키 설정) |
 | `solutions.json` | 레벨테스트 30문항(`LT-01`~`LT-30`) |
 | `wb1_solutions.json` | 1권 도형 60문항(`G-01`~`G-60`). `chapter`·`advanced`(QR 여부)·`unit`·`difficulty` 포함 |
 | `fig/` | 레벨테스트 도형 그림 PNG |

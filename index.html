@@ -143,7 +143,7 @@
   }
   .btn:active { transform: scale(0.98); }
   .btn-primary { background: var(--accent); border-color: transparent; color: #fff; }
-  .btn-big { width: 100%; padding: 15px 16px; font-size: 16px; border-radius: 14px; white-space: normal; text-align: center; }
+  .btn-big { width: 100%; padding: 15px 16px; font-size: 16px; border-radius: 14px; white-space: normal; text-align: center; word-break: keep-all; }
   .btn-ghost { background: transparent; }
 
   /* 자동완성 목록 */
@@ -196,7 +196,7 @@
   mark { background: #fde68a; color: inherit; border-radius: 3px; padding: 0 1px; }
   @media (prefers-color-scheme: dark) { mark { background: #7a5a12; color: #fff; } }
 
-  main { max-width: 760px; margin: 0 auto; padding: 16px 14px 48px; }
+  main { max-width: 760px; margin: 0 auto; padding: 16px 14px 96px; }
 
   .card {
     background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
@@ -297,7 +297,7 @@
     position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
     background: #111827; color: #fff; padding: 10px 16px; border-radius: 12px;
     font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .2s;
-    max-width: 86vw; text-align: center; z-index: 50;
+    max-width: 86vw; text-align: center; z-index: 90;
   }
   .toast.show { opacity: 1; }
   .empty { text-align: center; color: var(--muted); padding: 28px 10px; font-size: 14px; }
@@ -321,6 +321,156 @@
     .suggest { right: 12px; width: calc(100% - 24px); }
     .brand { font-size: 14px; }
     .sg-code { min-width: 42px; font-size: 12px; }
+  }
+
+  /* ══════════ 단계별 풀이 카드 (1단계 열림 → 2·3단계·최종 답 가림) ══════════ */
+  :root { --violet: #6d28d9; --violet-soft: #f1eaff; }
+  @media (prefers-color-scheme: dark) { :root { --violet: #c4b5fd; --violet-soft: #241b3d; } }
+  .stage-guide { margin: 12px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
+  .stage-card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); margin-bottom: 10px; overflow: hidden; min-width: 0;
+  }
+  .stage-card.s1 { --st-c: var(--accent); --st-bg: var(--accent-soft); }
+  .stage-card.s2 { --st-c: var(--warn); --st-bg: var(--warn-soft); }
+  .stage-card.s3 { --st-c: var(--violet); --st-bg: var(--violet-soft); }
+  .stage-card.s4, .stage-card.ans { --st-c: var(--ok); --st-bg: var(--ok-soft); }
+  .stage-head {
+    width: 100%; display: flex; align-items: center; gap: 9px; min-width: 0;
+    padding: 13px 14px; border: 0; background: transparent; color: var(--text);
+    font: inherit; text-align: left; cursor: pointer;
+  }
+  .stage-head:hover { background: var(--soft); }
+  .stage-head:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .stage-card.open > .stage-head { background: var(--st-bg); }
+  .stage-badge {
+    flex: 0 0 auto; display: inline-grid; place-items: center;
+    padding: 3px 8px; border-radius: 8px; background: var(--st-c); color: #fff;
+    font-size: 11.5px; font-weight: 800; letter-spacing: 0.01em; white-space: nowrap;
+  }
+  @media (prefers-color-scheme: dark) { .stage-badge { color: #0e131b; } }
+  .stage-title {
+    flex: 1 1 auto; min-width: 0; font-size: 14px; font-weight: 800; letter-spacing: -0.01em;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .stage-lock { flex: 0 0 auto; font-size: 11px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .stage-caret { flex: 0 0 auto; font-size: 12px; color: var(--muted); transition: transform .15s; }
+  .stage-card.open .stage-caret { transform: rotate(180deg); }
+  .stage-body { padding: 12px 14px 14px; border-top: 1px solid var(--line); min-width: 0; }
+  .stage-body[hidden] { display: none; }
+  .stage-text { font-size: 14.5px; line-height: 1.75; white-space: pre-line; word-break: keep-all; overflow-wrap: anywhere; min-width: 0; }
+  .stage-label { font-size: 12px; font-weight: 800; color: var(--st-c, var(--accent)); margin: 0 0 6px; }
+  .stage-sub { margin-top: 12px; }
+  .stage-card .steps li { font-size: 14px; }
+  .stage-card .detail { font-size: 14px; line-height: 1.8; }
+  .ans-mask {
+    appearance: none; border: 1px dashed var(--warn); background: var(--warn-soft); color: var(--warn);
+    border-radius: 6px; padding: 0 6px; font: inherit; font-weight: 800; line-height: 1.35;
+    cursor: pointer; vertical-align: baseline;
+  }
+  .ans-mask.shown { border: 0; background: var(--ok-soft); color: var(--ok); padding: 0 3px; cursor: default; }
+  .answer-final { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .answer-final .lab { font-size: 12px; font-weight: 800; color: var(--ok); letter-spacing: 0.02em; }
+  .answer-final .val { font-size: 26px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: anywhere; }
+  .answer-final .note { font-size: 13px; color: var(--muted); line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
+  .stage-foot { margin-top: 12px; display: flex; justify-content: flex-end; }
+  .stage-next {
+    appearance: none; border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    border-radius: 10px; padding: 7px 11px; font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+  .stage-next:hover { border-color: var(--accent); }
+  .stage-qa { margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 12px; min-width: 0; }
+  .qa-thread { display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; }
+  .qa-thread:empty { display: none; }
+  .qa-item { font-size: 13px; line-height: 1.65; padding: 8px 10px; border-radius: 10px; word-break: keep-all; overflow-wrap: anywhere; }
+  .qa-item.q { background: var(--soft); color: var(--text); font-weight: 700; }
+  .qa-item.a { background: var(--accent-soft); color: var(--text); }
+  .qa-item.err { background: var(--warn-soft); color: var(--warn); font-weight: 700; }
+  .qa-item .who { display: block; font-size: 11px; font-weight: 800; color: var(--muted); margin-bottom: 2px; }
+  .qa-form { display: flex; gap: 6px; min-width: 0; }
+  .qa-form input {
+    flex: 1 1 auto; min-width: 0; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--text); font: inherit; font-size: 16px;
+  }
+  .qa-form input:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+  .qa-form .btn { flex: 0 0 auto; padding: 8px 12px; }
+  .qa-hint { margin: 6px 2px 0; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+
+  /* 수식 표기: 위첨자·아래첨자·분수 */
+  sup, sub { font-size: 0.72em; line-height: 0; }
+  .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 2px; line-height: 1.15; font-size: 0.9em; }
+  .frac .num { padding: 0 3px; border-bottom: 1.5px solid currentColor; }
+  .frac .den { padding: 0 3px; }
+
+  /* ══════════ 📷 문제 찍기 (FAB · 전체 화면 모달) ══════════ */
+  .scan-fab {
+    position: fixed; right: 14px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 30;
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 12px 17px; border-radius: 999px; border: 0; cursor: pointer;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff;
+    font: inherit; font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em;
+    box-shadow: 0 10px 26px rgba(29, 78, 216, 0.38);
+  }
+  .scan-fab:active { transform: scale(0.97); }
+  .scan-fab .ico { font-size: 17px; line-height: 1; }
+  body.modal-open { overflow: hidden; }
+  .scan-overlay { position: fixed; inset: 0; z-index: 60; background: var(--bg); display: flex; flex-direction: column; overflow: hidden; }
+  .scan-overlay[hidden] { display: none; }
+  .scan-overlay [hidden] { display: none !important; }
+  .scan-panel { display: flex; flex-direction: column; width: 100%; max-width: 720px; margin: 0 auto; height: 100%; min-height: 0; }
+  .scan-head { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .scan-head h2 { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 15.5px; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .scan-head .btn { padding: 7px 10px; font-size: 13px; }
+  .scan-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 14px 12px calc(28px + env(safe-area-inset-bottom, 0px)); }
+  .scan-screen[hidden] { display: none; }
+  .scan-lead { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); line-height: 1.65; word-break: keep-all; overflow-wrap: anywhere; }
+  .scan-screen .card { padding: 14px; }
+  .scan-screen .btn-big + .btn-big { margin-top: 8px; }
+  .keycard h3 { margin: 0 0 6px; font-size: 14px; }
+  .keycard p { margin: 0 0 10px; font-size: 12.5px; color: var(--muted); line-height: 1.6; word-break: keep-all; }
+  .keyrow { display: flex; gap: 6px; min-width: 0; align-items: center; }
+  .keyrow input {
+    flex: 1 1 auto; min-width: 0; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--text); font: inherit; font-size: 16px;
+  }
+  .keyrow .btn { flex: 0 0 auto; padding: 8px 11px; }
+  .keystatus { margin-top: 8px; font-size: 12px; color: var(--muted); line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+  .keystatus.ok { color: var(--ok); font-weight: 700; }
+  .keystatus.err { color: var(--warn); font-weight: 700; }
+  .keybackup { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 10px; }
+  .keybackup summary { cursor: pointer; font-size: 12.5px; font-weight: 800; color: var(--text); }
+  .keybackup .kb-body { padding-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+  .keybackup textarea {
+    width: 100%; min-height: 62px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--text); font: inherit; font-size: 13px; resize: vertical;
+  }
+  .keybackup .keyrow { flex-wrap: wrap; }
+  .keybackup .btn { padding: 7px 10px; font-size: 12.5px; }
+  .crop-toolbar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .crop-toolbar .btn { padding: 7px 10px; font-size: 13px; }
+  .crop-hint { font-size: 12px; color: var(--muted); margin-left: auto; }
+  .crop-wrap { display: flex; justify-content: center; background: #0b0f16; border-radius: 12px; padding: 8px; overflow: hidden; }
+  .crop-wrap canvas { display: block; max-width: 100%; height: auto; touch-action: none; cursor: crosshair; border-radius: 6px; }
+  .crop-actions { display: flex; gap: 8px; margin-top: 12px; }
+  .crop-actions .btn { flex: 1 1 0; padding: 11px 10px; font-size: 14px; }
+  .scan-loading { text-align: center; padding: 34px 16px !important; }
+  .spinner { width: 34px; height: 34px; margin: 0 auto 14px; border-radius: 50%; border: 3px solid var(--soft); border-top-color: var(--accent); animation: spin 0.9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .scan-loading .msg { margin: 0; font-size: 14.5px; font-weight: 800; }
+  .scan-loading .sub { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+  .scan-res-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+  .scan-res-head .grow { flex: 1 1 auto; }
+  .scan-res-head .btn { padding: 7px 10px; font-size: 12.5px; }
+  .scan-problem { margin-top: 10px; font-size: 15px; line-height: 1.75; white-space: pre-line; word-break: keep-all; overflow-wrap: anywhere; }
+  .scan-actions { display: flex; gap: 8px; margin-top: 14px; }
+  .scan-actions .btn { flex: 1 1 0; padding: 11px 10px; font-size: 14px; }
+  .scan-error .msg { margin: 0 0 12px; font-size: 14px; line-height: 1.7; color: var(--text); white-space: pre-line; word-break: keep-all; overflow-wrap: anywhere; }
+  @media (max-width: 380px) {
+    .stage-title { font-size: 13px; }
+    .stage-head { padding: 12px 11px; gap: 7px; }
+    .stage-body { padding: 11px 12px 13px; }
+    .stage-lock { font-size: 10.5px; }
+    .scan-fab { right: 10px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); padding: 11px 14px; font-size: 14px; }
   }
 </style>
 </head>
@@ -359,8 +509,109 @@
   <div class="skel">해설 데이터를 불러오는 중…</div>
 </main>
 
+<button type="button" class="scan-fab" id="btnScanFab" aria-haspopup="dialog" aria-controls="scanOverlay">
+  <span class="ico" aria-hidden="true">📷</span><span>문제 찍기</span>
+</button>
+
+<input type="file" id="fileCamera" accept="image/*" capture="environment" hidden>
+<input type="file" id="fileGallery" accept="image/*" hidden>
+
+<div class="scan-overlay" id="scanOverlay" role="dialog" aria-modal="true" aria-labelledby="scanTitle" hidden>
+  <div class="scan-panel">
+    <header class="scan-head">
+      <button type="button" class="btn btn-ghost" id="scanClose">← 닫기</button>
+      <h2 id="scanTitle">📷 문제 찍기</h2>
+      <button type="button" class="btn btn-ghost" id="scanKeyManage" hidden>🔑 키</button>
+    </header>
+    <div class="scan-body" id="scanBody">
+
+      <section class="scan-screen" data-screen="pick">
+        <div class="card">
+          <p class="scan-lead">문제 사진을 찍거나 앨범에서 고르면 AI가 <b>1단계 → 2단계 → 3단계 → 최종 답</b>으로 나눠서 풀어 줘요. 답은 처음에 가려져 있어요.</p>
+          <button type="button" class="btn btn-primary btn-big" id="btnTakePhoto">📷 사진 찍기</button>
+          <button type="button" class="btn btn-big" id="btnPickGallery">🖼️ 앨범에서 고르기</button>
+          <p class="qa-hint" id="scanKeyNote"></p>
+        </div>
+        <section class="card keycard" id="scanKeyCard" hidden>
+          <h3>🔑 Gemini API 키</h3>
+          <p>C15 프린터 앱에 저장한 키를 이 사이트가 그대로 씁니다(같은 주소라 자동 공유). 없으면 AI Studio에서 무료 키를 만들어 붙여넣어 주세요.</p>
+          <div class="keyrow">
+            <input type="password" id="scanKeyInput" placeholder="Gemini API 키 (AIza…)" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn btn-primary" id="scanKeySave">저장</button>
+            <button type="button" class="btn" id="scanKeyDel" hidden>지우기</button>
+          </div>
+          <div class="keystatus" id="scanKeyStatus"></div>
+          <details class="keybackup" id="keyBackupBox" hidden>
+            <summary>🔐 키 암호화 백업 · 불러오기 (keys.enc.json)</summary>
+            <div class="kb-body">
+              <div class="keystatus" id="kbRepoStatus"></div>
+              <div class="keyrow" id="kbRepoRow" hidden>
+                <input type="password" id="kbRepoPw" placeholder="백업 비밀번호" autocomplete="off">
+                <button type="button" class="btn btn-primary" id="kbRepoLoad">저장소 백업 불러오기</button>
+              </div>
+              <textarea id="kbPaste" placeholder="또는 keys.enc.json 내용을 여기에 붙여넣기" spellcheck="false"></textarea>
+              <div class="keyrow">
+                <input type="password" id="kbPastePw" placeholder="붙여넣은 암호문의 비밀번호" autocomplete="off">
+                <button type="button" class="btn" id="kbPasteLoad">붙여넣은 것 불러오기</button>
+              </div>
+              <div class="keyrow">
+                <input type="password" id="kbNewPw" placeholder="새 백업 비밀번호 (10자 이상)" autocomplete="off">
+                <button type="button" class="btn" id="kbDownload">keys.enc.json 저장</button>
+              </div>
+              <div class="keystatus" id="kbStatus"></div>
+              <div class="keystatus err" id="kbConfirmMsg" hidden></div>
+              <div class="keyrow" id="kbConfirmRow" hidden>
+                <button type="button" class="btn" id="kbConfirmCancel">취소</button>
+                <button type="button" class="btn btn-primary" id="kbConfirmOk">백업 키로 바꾸기</button>
+              </div>
+            </div>
+          </details>
+        </section>
+      </section>
+
+      <section class="scan-screen" data-screen="crop" hidden>
+        <div class="card">
+          <div class="crop-toolbar">
+            <button type="button" class="btn" id="cropRotL">⟲ 90°</button>
+            <button type="button" class="btn" id="cropRotR">⟳ 90°</button>
+            <span class="crop-hint">문제 부분만 네모를 맞춰 주세요</span>
+          </div>
+          <div class="crop-wrap"><canvas id="cropCanvas" aria-label="문제 사진 자르기"></canvas></div>
+          <div class="crop-actions">
+            <button type="button" class="btn" id="cropRedo">다시 고르기</button>
+            <button type="button" class="btn btn-primary" id="cropGo">이 부분 풀기 →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="scan-screen" data-screen="loading" hidden>
+        <div class="card scan-loading">
+          <div class="spinner" aria-hidden="true"></div>
+          <p class="msg" id="scanLoadMsg">AI가 문제를 읽고 있어요…</p>
+          <p class="sub">1단계 → 2단계 → 3단계 → 최종 답으로 정리 중이에요. 보통 5~20초 걸려요.</p>
+        </div>
+      </section>
+
+      <section class="scan-screen" data-screen="error" hidden>
+        <div class="card scan-error">
+          <p class="msg" id="scanErrMsg"></p>
+          <div class="crop-actions">
+            <button type="button" class="btn" id="scanErrPick">다시 찍기</button>
+            <button type="button" class="btn btn-primary" id="scanErrRetry">같은 사진으로 다시 시도</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="scan-screen" data-screen="result" id="screenResult" hidden></section>
+
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="./keys.js"></script>
+<script src="./ai.js"></script>
 <script>
 (function () {
   "use strict";
@@ -798,6 +1049,369 @@
     if (sg.open && !suggestEl.contains(ev.target) && ev.target !== qInput) closeSuggest();
   });
 
+  /* ── 단계별 풀이: 수식 표기 · 정답 가리기 · 단계 카드 ── */
+
+  var MASK_OPEN = "\u0001", MASK_CLOSE = "\u0002";
+  var ANSWER_UNITS = ["cm²", "cm", "m²", "m", "원", "개", "명", "초", "분", "%", "°"];
+
+  function escapeRe(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+
+  /* 한 줄 수식 표기(^, _, (a)/(b), 유니코드)를 살짝 다듬는다. LaTeX 가 섞여 와도 읽히게 바꾼다. */
+  function prettyMath(raw) {
+    var s = esc(raw);
+    s = s.replace(/\\(?:text|mathrm|mathbf|operatorname)\s*\{([^{}]*)\}/g, "$1");
+    s = s.replace(/\\d?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, "($1)/($2)");
+    s = s.replace(/\\sqrt\s*\{([^{}]*)\}/g, "√($1)");
+    s = s.replace(/\\sqrt\s*([0-9A-Za-z])/g, "√$1");
+    s = s.replace(/\\(?:overline|bar)\s*\{([^{}]*)\}/g, "overline($1)");
+    s = s.replace(/\^\s*\{?\s*\\circ\s*\}?/g, "°");
+    var sym = {
+      angle: "∠", measuredangle: "∠", triangle: "△", times: "×", div: "÷", cdot: "·", cdots: "⋯", ldots: "…", dots: "…",
+      pm: "±", mp: "∓", le: "≤", leq: "≤", ge: "≥", geq: "≥", ne: "≠", neq: "≠", approx: "≈", infty: "∞",
+      pi: "π", theta: "θ", alpha: "α", beta: "β", gamma: "γ", delta: "δ", omega: "ω", Delta: "Δ", Omega: "Ω",
+      Sigma: "Σ", sigma: "σ", lambda: "λ", mu: "μ", perp: "⊥", parallel: "∥", rightarrow: "→", Rightarrow: "⇒",
+      therefore: "∴", because: "∵", in: "∈", notin: "∉", cup: "∪", cap: "∩", circ: "°", degree: "°", quad: " ", qquad: " "
+    };
+    s = s.replace(/\\([A-Za-z]+)\s?/g, function (m, name) {
+      return Object.prototype.hasOwnProperty.call(sym, name) ? sym[name] : m;
+    });
+    s = s.replace(/\\[{}|,;:!]/g, function (m) { return m === "\\{" ? "{" : (m === "\\}" ? "}" : ""); });
+    s = s.replace(/\\[()\[\]]/g, "").replace(/\$\$?/g, "");
+    // 위첨자: ^2, ^(n-1), ^{2n}, ^-1, ^a
+    s = s.replace(/\^(\{[^{}]+\}|\([^()]+\)|[+\-]?[A-Za-z0-9]+)/g, function (m, g) {
+      var inner = (g.charAt(0) === "{" || g.charAt(0) === "(") ? g.slice(1, -1) : g;
+      if (inner.length > 14) return m;
+      return "<sup>" + inner + "</sup>";
+    });
+    // 아래첨자: _2, _(n-1), _{2n}, _a
+    s = s.replace(/([A-Za-z0-9)\]°])_(\{[^{}]+\}|\([^()]+\)|[A-Za-z0-9]+)/g, function (m, pre, g) {
+      var inner = (g.charAt(0) === "{" || g.charAt(0) === "(") ? g.slice(1, -1) : g;
+      if (inner.length > 14) return m;
+      return pre + "<sub>" + inner + "</sub>";
+    });
+    // 분수: (a)/(b)
+    s = s.replace(/\(([^()<>]{1,24})\)\/\(([^()<>]{1,24})\)/g, '<span class="frac"><span class="num">$1</span><span class="den">$2</span></span>');
+    return s;
+  }
+
+  function answerVariants(ans) {
+    var a = String(ans == null ? "" : ans).trim();
+    if (!a) return [];
+    var set = {};
+    function add(v) { v = String(v == null ? "" : v).trim(); if (v.length >= 2) set[v] = 1; }
+    add(a); add(a.replace(/\s+/g, "")); add(a.replace(/,/g, ""));
+    var thousand = /^-?\d{1,3}(,\d{3})+(\.\d+)?\s*[^\d]*$/.test(a);
+    if (!thousand && (a.indexOf(",") >= 0 || a.indexOf("또는") >= 0)) {
+      a.split(/,|또는/).forEach(function (p) { add(p); add(p.replace(/\s+/g, "")); });
+    }
+    Object.keys(set).forEach(function (v) {
+      ANSWER_UNITS.forEach(function (u) {
+        if (v.length > u.length && v.slice(-u.length) === u) add(v.slice(0, -u.length));
+      });
+    });
+    return Object.keys(set).sort(function (x, y) { return y.length - x.length; });
+  }
+
+  /* 해설 본문에 정답 값이 나오면 ▢ 로 가린다(최종 답을 열면 풀림).
+   * 길이 1짜리 숫자 답은 풀이 중간 계산과 구분이 안 돼 가리지 않는다. */
+  function maskHtml(raw, answer, reveal) {
+    var s = String(raw == null ? "" : raw);
+    if (reveal) return prettyMath(s);
+    var store = [];
+    function take(v) { store.push(v); return MASK_OPEN + (store.length - 1) + MASK_CLOSE; }
+    answerVariants(answer).forEach(function (v) {
+      var pat = v.split(" ").map(escapeRe).join("\\s*");
+      var pre = /^[0-9]/.test(v) ? "(?<![0-9.])" : "";
+      var post = /[0-9]$/.test(v) ? "(?![0-9.])" : "";
+      try {
+        s = s.replace(new RegExp("(=|→|⇒)\\s*(" + pre + pat + post + ")", "g"), function (m, a, b) { return a + " " + take(b); });
+        s = s.replace(new RegExp("(따라서[^\\n.]{0,40}?)(" + pre + pat + post + ")", "g"), function (m, a, b) { return a + take(b); });
+        s = s.replace(new RegExp("(" + pre + pat + post + ")(\\s*(?:이다|입니다|이 된다|개|원|명))", "g"), function (m, a, b) { return take(a) + b; });
+      } catch (e) { /* 이 표기는 건너뜀 */ }
+    });
+    var html = prettyMath(s);
+    return html.replace(new RegExp(MASK_OPEN + "(\\d+)" + MASK_CLOSE, "g"), function (m, i) {
+      var real = store[+i] || "";
+      return '<button type="button" class="ans-mask" data-real="' + esc(real) + '" title="최종 답을 열면 보여요">▢</button>';
+    });
+  }
+
+  /* 기존 JSON(steps·detail·answer)을 1·2·3단계로 매핑한다.
+   * 이미 step1/step2/step3(또는 hint) 필드가 있는 문항은 그걸 그대로 쓴다. */
+  function buildItemStages(it) {
+    var S = (it.steps || []).map(function (x) { return String(x == null ? "" : x).trim(); }).filter(Boolean);
+    var D = String(it.detail || "").trim();
+    var s1 = String(it.step1 || it.stage1 || it.hint || "").trim();
+    var s2 = String(it.step2 || it.stage2 || "").trim();
+    var s3 = String(it.step3 || it.stage3 || "").trim();
+
+    if (!s1 && !s2 && !s3) {
+      s1 = S[0] || "";
+      s2 = S[1] || "";
+      if (S.length >= 3) {
+        s3 = ""; // 3단계 = 남은 핵심 계산 + 상세 풀이(detail)
+      } else if (S.length === 2) {
+        s3 = D; D = "";
+      } else {
+        var lines = D ? D.split("\n") : [];
+        if (lines.length >= 3) {
+          var mid = Math.ceil(lines.length / 2);
+          if (!s1) s1 = lines.slice(0, mid).join("\n");
+          if (!s2) s2 = lines.slice(0, mid).join("\n");
+          s3 = lines.slice(mid).join("\n");
+          D = "";
+        } else {
+          s3 = D; D = "";
+        }
+      }
+    } else {
+      if (!s1) s1 = S[0] || "";
+      if (!s2) s2 = S[1] || "";
+    }
+
+    var rest = S.slice(2);
+    return [
+      { key: "s1", badge: "1단계", title: "핵심 조건 · 개념", kind: "text", text: s1 || ("단원: " + (it.unit || "") + " — 문제의 조건을 먼저 정리해 보자.") },
+      { key: "s2", badge: "2단계", title: "접근 · 식 세우기", kind: "text", text: s2 || "조건을 식으로 세우고 어떤 관계를 쓸지 골라 보자." },
+      { key: "s3", badge: "3단계", title: "상세 계산 · 풀이", kind: "full", steps: s3 ? [] : rest, text: s3, detail: s3 ? "" : D }
+    ];
+  }
+
+  /* 단계 카드 4장(1·2·3단계 + 최종 답). 처음에는 s1 만 열려 있다.
+   * 닫힌 카드는 본문을 DOM 에 아예 넣지 않아 스포일러를 막는다. */
+  var STAGE_VIEWS = {};
+  var stageUidSeq = 0;
+  var STAGE_ORDER = ["s1", "s2", "s3", "ans"];
+
+  function StageView(cfg) {
+    this.cfg = cfg || {};
+    this.cfg.stages = this.cfg.stages || [];
+    this.uid = "sv" + (++stageUidSeq);
+    this.open = { s1: true, s2: false, s3: false, ans: false };
+    this.reveal = false;
+    this.qa = {};
+    this.qaBusy = {};
+    STAGE_VIEWS[this.uid] = this;
+  }
+  StageView.prototype.stageByKey = function (key) {
+    for (var i = 0; i < this.cfg.stages.length; i++) if (this.cfg.stages[i].key === key) return this.cfg.stages[i];
+    return null;
+  };
+  StageView.prototype.stageHtml = function (st) {
+    if (!st) return "";
+    var reveal = this.reveal, ans = this.cfg.answer || "";
+    var html = "";
+    if (st.kind === "full") {
+      var rest = st.steps || [];
+      if (rest.length) {
+        html += '<div class="stage-label">핵심 계산</div><ol class="steps">';
+        for (var i = 0; i < rest.length; i++) {
+          html += '<li><span class="n">' + (i + 1) + '</span><span>' + maskHtml(rest[i], ans, reveal) + '</span></li>';
+        }
+        html += '</ol>';
+      }
+      if (st.detail) {
+        if (rest.length) html += '<div class="stage-sub"><div class="stage-label">자세한 풀이</div></div>';
+        html += '<div class="stage-text detail">' + maskHtml(st.detail, ans, reveal) + '</div>';
+      }
+      if (!rest.length && !st.detail && st.text) {
+        html += '<div class="stage-text">' + maskHtml(st.text, ans, reveal) + '</div>';
+      }
+    } else {
+      html += '<div class="stage-text">' + maskHtml(st.text || "", ans, reveal) + '</div>';
+    }
+    return html;
+  };
+  StageView.prototype.answerHtml = function () {
+    var c = this.cfg;
+    var html = '<div class="answer-final"><div class="lab">최종 답</div>';
+    html += '<div class="val">' + prettyMath(c.answer || "—") + '</div>';
+    if (c.answerNote) html += '<div class="note">' + prettyMath(c.answerNote) + '</div>';
+    html += '</div>';
+    return html;
+  };
+  StageView.prototype.bodyFor = function (key) {
+    var html = key === "ans" ? this.answerHtml() : this.stageHtml(this.stageByKey(key));
+    var i = STAGE_ORDER.indexOf(key);
+    if (i >= 0 && i < STAGE_ORDER.length - 1) {
+      var nk = STAGE_ORDER[i + 1];
+      if (!this.open[nk]) {
+        var ns = nk === "ans" ? { badge: "최종 답", title: "정답 확인" } : this.stageByKey(nk);
+        if (ns) html += '<div class="stage-foot"><button type="button" class="stage-next" data-open-stage="' + nk + '">' + esc(ns.badge) + ' · ' + esc(ns.title) + ' 보기 →</button></div>';
+      }
+    }
+    if (this.cfg.follow) html += this.qaHtml(key);
+    return html;
+  };
+  StageView.prototype.html = function () {
+    var self = this;
+    var meta = this.cfg.stages.concat([{ key: "ans", badge: "최종 답", title: "정답 확인", kind: "answer" }]);
+    var out = "";
+    meta.forEach(function (st) {
+      var isOpen = !!self.open[st.key];
+      out += '<section class="stage-card ' + st.key + (isOpen ? ' open' : '') + '" data-stage="' + st.key + '">';
+      out += '<button type="button" class="stage-head" aria-expanded="' + (isOpen ? 'true' : 'false') + '" aria-controls="stBody-' + self.uid + '-' + st.key + '" data-toggle-stage="' + st.key + '">';
+      out += '<span class="stage-badge">' + esc(st.badge) + '</span>';
+      out += '<span class="stage-title">' + esc(st.title) + '</span>';
+      if (!isOpen) out += '<span class="stage-lock">🔒 눌러서 보기</span>';
+      out += '<span class="stage-caret" aria-hidden="true">▾</span></button>';
+      out += '<div class="stage-body" id="stBody-' + self.uid + '-' + st.key + '"' + (isOpen ? '' : ' hidden') + '>' + (isOpen ? self.bodyFor(st.key) : '') + '</div>';
+      out += '</section>';
+    });
+    return out;
+  };
+  StageView.prototype.host = function () {
+    var list = document.querySelectorAll('[data-sv]');
+    for (var i = 0; i < list.length; i++) if (list[i].getAttribute('data-sv') === this.uid) return list[i];
+    return null;
+  };
+  StageView.prototype.toggle = function (key) { this.setOpen(key, !this.open[key]); };
+  StageView.prototype.setOpen = function (key, open) {
+    var host = this.host();
+    if (!host) return;
+    this.open[key] = !!open;
+    if (key === "ans") this.reveal = !!open;
+    this.refreshCard(key, host);
+    if (key === "ans" && open) {
+      this.revealMasks(host);
+    }
+    // 바로 앞 단계가 열려 있으면 '다음 단계 보기' 버튼도 상태에 맞춘다
+    var idx = STAGE_ORDER.indexOf(key);
+    if (idx > 0) {
+      var prev = STAGE_ORDER[idx - 1];
+      if (this.open[prev]) this.refreshBody(prev, host);
+    }
+    if (open) {
+      var card = host.querySelector('.stage-card[data-stage="' + key + '"]');
+      if (card && card.scrollIntoView) { try { card.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) { /* 구형 브라우저 */ } }
+    }
+  };
+  StageView.prototype.refreshCard = function (key, host) {
+    var card = host.querySelector('.stage-card[data-stage="' + key + '"]');
+    if (!card) return;
+    var isOpen = !!this.open[key];
+    card.classList.toggle("open", isOpen);
+    var head = card.querySelector(".stage-head");
+    var body = card.querySelector(".stage-body");
+    if (head) head.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    var lock = head ? head.querySelector(".stage-lock") : null;
+    if (isOpen) { if (lock) lock.remove(); }
+    else if (head && !lock) {
+      var lk = document.createElement("span"); lk.className = "stage-lock"; lk.textContent = "🔒 눌러서 보기";
+      head.insertBefore(lk, head.querySelector(".stage-caret"));
+    }
+    if (!body) return;
+    if (isOpen) {
+      body.hidden = false;
+      body.innerHTML = this.bodyFor(key);
+    } else {
+      body.hidden = true;
+      body.innerHTML = "";
+    }
+  };
+  StageView.prototype.refreshBody = function (key, host) {
+    var card = host.querySelector('.stage-card[data-stage="' + key + '"]');
+    if (!card) return;
+    var body = card.querySelector(".stage-body");
+    if (!body || !this.open[key]) return;
+    body.innerHTML = this.bodyFor(key);
+  };
+  StageView.prototype.revealMasks = function (host) {
+    var masks = host.querySelectorAll(".ans-mask");
+    for (var i = 0; i < masks.length; i++) {
+      var el = masks[i];
+      el.textContent = el.getAttribute("data-real") || "";
+      el.classList.add("shown");
+    }
+  };
+  StageView.prototype.qaHtml = function (key) {
+    var list = this.qa[key] || [];
+    var html = '<div class="stage-qa" data-qa="' + key + '"><div class="qa-thread">';
+    list.forEach(function (item) {
+      html += '<div class="qa-item q"><span class="who">나</span>' + esc(item.q) + '</div>';
+      if (item.loading) html += '<div class="qa-item a"><span class="who">튜터</span>생각 중…</div>';
+      else if (item.refused) html += '<div class="qa-item err"><span class="who">튜터</span>' + esc(item.a || AnsAI.REFUSAL_TEXT) + '</div>';
+      else if (item.a) html += '<div class="qa-item a"><span class="who">튜터</span>' + prettyMath(item.a) + '</div>';
+      if (item.err) html += '<div class="qa-item err"><span class="who">튜터</span>' + esc(item.err) + '</div>';
+    });
+    html += '</div>';
+    html += '<form class="qa-form" data-qa-form="' + key + '" autocomplete="off">';
+    html += '<input type="text" class="qa-input" placeholder="예: 왜 여기서 이 식을 써?" aria-label="이 단계 추가 질문" maxlength="300" enterkeyhint="send">';
+    html += '<button type="submit" class="btn btn-primary qa-send">질문</button></form>';
+    html += '<p class="qa-hint">이 단계에서 막히는 부분을 물어보세요. 학습과 관련된 질문만 답해요.</p>';
+    html += '</div>';
+    return html;
+  };
+  StageView.prototype.followContext = function (key) {
+    var f = this.cfg.follow || {};
+    var labels = { s1: "1단계 · 핵심 조건/개념", s2: "2단계 · 접근/식 세우기", s3: "3단계 · 상세 계산/풀이", ans: "최종 답" };
+    return {
+      problem: f.problem || "", step1: f.step1 || "", step2: f.step2 || "", step3: f.step3 || "",
+      answer: f.answer || "", answerNote: f.answerNote || "",
+      stageLabel: labels[key] || key, answerOpen: !!this.open.ans
+    };
+  };
+  StageView.prototype.ask = async function (key, q) {
+    if (!this.cfg.follow || this.qaBusy[key]) return;
+    var list = this.qa[key] || (this.qa[key] = []);
+    var item = { q: q, a: "", loading: true };
+    list.push(item);
+    this.qaBusy[key] = true;
+    this.refreshBody(key, this.host());
+    try {
+      var apiKey = getGeminiKey();
+      if (!apiKey) throw new Error("Gemini API 키가 필요해요. 위 🔑 키에서 먼저 저장해 주세요.");
+      var history = list.slice(0, -1).filter(function (h) { return !h.loading && h.a && !h.refused && !h.err; });
+      var ctx = Object.assign(this.followContext(key), { history: history });
+      var prompt = AnsAI.followPrompt(ctx, q);
+      var r = await AnsAI.requestWithFallback({ apiKey: apiKey, model: getGeminiModel(), prompt: prompt, maxOutputTokens: 1024 });
+      var parsed = AnsAI.parseReply(r.text);
+      item.loading = false;
+      if (parsed.refusal) { item.refused = true; item.a = AnsAI.REFUSAL_TEXT; }
+      else if (!parsed.reply) { item.err = "답이 비어 있어요. 다시 물어봐 주세요."; }
+      else item.a = parsed.reply;
+    } catch (e) {
+      item.loading = false;
+      item.err = e && e.message ? e.message : String(e);
+    }
+    this.qaBusy[key] = false;
+    var host = this.host();
+    if (host) this.refreshBody(key, host);
+  };
+
+  // 단계 카드 클릭(펼치기·다음 단계·가려진 값)은 문서 하나에만 위임한다.
+  document.addEventListener("click", function (ev) {
+    var el = ev.target && ev.target.closest ? ev.target.closest("[data-toggle-stage],[data-open-stage],.ans-mask") : null;
+    if (!el) return;
+    var host = el.closest("[data-sv]");
+    if (!host) return;
+    var view = STAGE_VIEWS[host.getAttribute("data-sv")];
+    if (!view) return;
+    if (el.classList.contains("ans-mask")) {
+      if (!view.open.ans) { view.setOpen("ans", true); }
+      return;
+    }
+    if (el.hasAttribute("data-toggle-stage")) { view.toggle(el.getAttribute("data-toggle-stage")); return; }
+    var nk = el.getAttribute("data-open-stage");
+    if (nk) view.setOpen(nk, true);
+  });
+
+  // 추가 질문 전송
+  document.addEventListener("submit", function (ev) {
+    var form = ev.target && ev.target.closest ? ev.target.closest(".qa-form") : null;
+    if (!form) return;
+    ev.preventDefault();
+    var host = form.closest("[data-sv]");
+    var view = host && STAGE_VIEWS[host.getAttribute("data-sv")];
+    if (!view) return;
+    var key = form.getAttribute("data-qa-form");
+    var input = form.querySelector(".qa-input");
+    var q = input ? input.value.trim() : "";
+    if (!q) { toast("질문을 입력해 주세요."); if (input) input.focus(); return; }
+    if (view.qaBusy[key]) return;
+    view.ask(key, q);
+  });
+
   /* ── 목록·문항 렌더 ── */
 
   function renderList() {
@@ -839,7 +1453,9 @@
       html += '<button type="button" class="chip' + (state.filter === f[0] ? " on" : "") + '" data-filter="' +
         f[0] + '">' + esc(f[1]) + '</button>';
     });
-    html += '</div></section>';
+    html += '</div>';
+    html += '<button type="button" class="btn btn-primary btn-big" id="btnScanIntro" style="margin-top:12px">📷 문제 찍기 — 사진으로 단계별 풀이</button>';
+    html += '</section>';
     html += '<div class="list">';
     items.forEach(function (it) {
       html += '<a class="row" href="?q=' + encodeURIComponent(it.code) + '" data-code="' + it.code + '">';
@@ -867,6 +1483,8 @@
         openItem(a.getAttribute("data-code"), false);
       });
     });
+    var scanIntro = $("#btnScanIntro");
+    if (scanIntro) scanIntro.addEventListener("click", function () { openScan(); });
     window.scrollTo(0, 0);
   }
 
@@ -902,23 +1520,19 @@
     html += '<span class="pill ' + diffClass(it.difficulty) + '">난이도 ' + esc(it.difficulty) + '</span>';
     if (it.advanced) html += '<span class="pill qr">QR 문항</span>';
     html += '</div>';
-    html += '<h1 class="summary">' + esc(it.summary) + '</h1>';
-    html += '<p class="qtext">' + esc(it.question) + '</p>';
+    html += '<h1 class="summary">' + prettyMath(it.summary) + '</h1>';
+    html += '<p class="qtext">' + prettyMath(it.question) + '</p>';
     if (it.figure) {
       html += '<figure class="fig"><img src="' + esc(it.figure) + '" alt="' + esc(it.figAlt || (it.code + ' 그림')) + '" loading="lazy"></figure>';
     }
+    html += '<p class="stage-guide">답은 가려져 있어요. <b>1단계 힌트</b>부터 차례로 펼쳐 보세요.</p>';
     html += '</section>';
 
-    html += '<section class="card answer-card"><div><div class="label">정답</div><div class="answer">' +
-      esc(it.answer) + '</div></div></section>';
-
-    html += '<section class="card"><h2 class="sect">단계별 핵심 풀이</h2><ol class="steps">';
-    (it.steps || []).forEach(function (s, i) {
-      html += '<li><span class="n">' + (i + 1) + '</span><span>' + esc(s) + '</span></li>';
+    var sv = new StageView({
+      answer: it.answer, answerNote: it.answerNote || "",
+      stages: buildItemStages(it)
     });
-    html += '</ol></section>';
-
-    html += '<section class="card"><h2 class="sect">상세 풀이</h2><div class="detail">' + esc(it.detail) + '</div></section>';
+    html += '<div class="stage-wrap" data-sv="' + sv.uid + '">' + sv.html() + '</div>';
 
     html += '<section class="card cta-card">';
     html += '<a class="btn btn-primary btn-big" id="btnC15" href="' + esc(c15Url(it)) + '">🖨️ C15 라벨로 바로 인쇄</a>';
@@ -1006,6 +1620,609 @@
     renderItem(it);
   }
 
+  /* ══════════ 📷 문제 찍기 (사진 → 단계별 풀이) ══════════ */
+
+  var C15_BASE = "https://junhojay0102.github.io/c15-printer/";
+  var GKEY = "c15_gemini_key", GMODEL = "c15_gemini_model", WSKEY = "c15_wavespeed_key";
+  var KEY_STORE = { gemini: GKEY, wavespeed: WSKEY };
+  var KEY_LABEL = { gemini: "Gemini", wavespeed: "WaveSpeedAI" };
+
+  function lsGet(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function getGeminiKey() { return lsGet(GKEY).trim(); }
+  function getGeminiModel() {
+    var m = lsGet(GMODEL).trim();
+    return AnsAI.MODELS.indexOf(m) >= 0 ? m : AnsAI.DEFAULT_MODEL;
+  }
+
+  var scanOverlay = document.getElementById("scanOverlay");
+  var scanBody = document.getElementById("scanBody");
+  var scanTitleEl = document.getElementById("scanTitle");
+  var keyPanelForced = false, backupForced = false, keyCardUserOpen = false;
+  try {
+    keyPanelForced = C15Keys.keysParamOn(location.search) || C15Keys.keysParamOn(location.hash);
+    backupForced = C15Keys.backupParamOn(location.search) || C15Keys.backupParamOn(location.hash);
+  } catch (e) { /* keys.js 없음 */ }
+
+  function setStatus(el, text, kind) {
+    if (!el) return;
+    el.textContent = text || "";
+    el.className = "keystatus" + (kind ? " " + kind : "");
+  }
+
+  function refreshKeyCard() {
+    var k = getGeminiKey();
+    var st = document.getElementById("scanKeyStatus");
+    if (st) {
+      if (k) setStatus(st, "저장됨 · 끝 4자리 " + k.slice(-4) + " · 이 기기에만 (C15 프린터 앱과 공유)", "ok");
+      else setStatus(st, "아직 키가 없어요. AI Studio(aistudio.google.com/apikey)에서 무료로 발급받아 붙여넣으세요.");
+    }
+    var save = document.getElementById("scanKeySave");
+    if (save) save.textContent = k ? "키 바꾸기" : "키 저장";
+    var del = document.getElementById("scanKeyDel");
+    if (del) del.hidden = !k;
+    var note = document.getElementById("scanKeyNote");
+    if (note) note.textContent = k ? "" : "아래 🔑 Gemini API 키를 먼저 저장해 주세요.";
+  }
+
+  /* 키가 이 기기에 있으면 설정칸을 숨긴다(C15 와 같은 규칙). ?keys=1 · ?backup=1 로 1회성으로 연다. */
+  function applyKeyVisibility() {
+    var hasKey = !!getGeminiKey();
+    var show = !hasKey || keyPanelForced || keyCardUserOpen;
+    var card = document.getElementById("scanKeyCard");
+    var manage = document.getElementById("scanKeyManage");
+    if (card) card.hidden = !show;
+    if (manage) manage.hidden = show;
+    var box = document.getElementById("keyBackupBox");
+    if (box) {
+      box.hidden = !show;
+      if (show && backupForced) box.open = true;
+    }
+    refreshKeyCard();
+  }
+
+  document.getElementById("scanKeySave").addEventListener("click", function () {
+    var inp = document.getElementById("scanKeyInput");
+    var v = inp.value.trim();
+    if (v.length < 20) {
+      setStatus(document.getElementById("scanKeyStatus"), "키가 너무 짧아요. AI Studio에서 받은 키 전체를 붙여넣어 주세요.", "err");
+      inp.focus();
+      return;
+    }
+    lsSet(GKEY, v);
+    inp.value = "";
+    keyPanelForced = false; backupForced = false;
+    refreshKeyCard();
+    applyKeyVisibility();
+    toast("키를 이 브라우저에만 저장했어요.");
+  });
+
+  /* WebView(학습지원 앱)에는 JS 확인창이 없어서 두 번 누르기로 확인한다. */
+  var delArmed = null;
+  document.getElementById("scanKeyDel").addEventListener("click", function () {
+    var btn = this;
+    if (!delArmed) {
+      btn.textContent = "한 번 더 누르면 지움";
+      delArmed = setTimeout(function () { delArmed = null; btn.textContent = "지우기"; }, 4000);
+      return;
+    }
+    clearTimeout(delArmed); delArmed = null; btn.textContent = "지우기";
+    lsDel(GKEY);
+    document.getElementById("scanKeyInput").value = "";
+    applyKeyVisibility();
+    toast("저장한 키를 지웠어요.");
+  });
+
+  document.getElementById("scanKeyManage").addEventListener("click", function () {
+    keyCardUserOpen = true;
+    applyKeyVisibility();
+    var inp = document.getElementById("scanKeyInput");
+    if (inp) inp.focus();
+  });
+
+  /* ── keys.enc.json 암호화 백업·불러오기 (C15 와 같은 파일 형식) ── */
+  var repoBackupText = "";
+  async function detectRepoBackup(silent) {
+    var st = document.getElementById("kbRepoStatus");
+    var row = document.getElementById("kbRepoRow");
+    repoBackupText = "";
+    if (row) row.hidden = true;
+    if (!silent) setStatus(st, "저장소 백업 파일 확인 중…");
+    var urls = [C15_BASE + "keys.enc.json", "./keys.enc.json"];
+    var text = "";
+    for (var i = 0; i < urls.length; i++) {
+      try {
+        var res = await fetch(urls[i], { cache: "no-store" });
+        if (res.ok) { text = await res.text(); break; }
+      } catch (e) { /* 다음 경로 */ }
+    }
+    if (!text) { setStatus(st, "저장소에 등록된 백업 파일이 없어요(오프라인·차단 포함). 아래 붙여넣기로 불러올 수 있어요."); return false; }
+    try { C15Keys.parseEnvelope(text); }
+    catch (e) { setStatus(st, "백업 파일을 읽을 수 없어요: " + C15Keys.friendlyError(e), "err"); return false; }
+    repoBackupText = text;
+    setStatus(st, "C15 저장소에 암호화된 키 파일이 있어요 · " + (Math.round((text.length / 1024) * 10) / 10) + "KB · 비밀번호를 넣고 불러와 주세요.", "ok");
+    if (row) row.hidden = false;
+    return true;
+  }
+
+  function storedKeyNames(keys) {
+    return ["gemini", "wavespeed"].filter(function (n) { return keys && keys[n]; });
+  }
+
+  var pendingImport = null;
+  function hideKbConfirm() {
+    pendingImport = null;
+    document.getElementById("kbConfirmRow").hidden = true;
+    document.getElementById("kbConfirmMsg").hidden = true;
+  }
+  function applyKeysNow(payload) {
+    var keys = payload.keys || {};
+    var names = storedKeyNames(keys);
+    names.forEach(function (n) { lsSet(KEY_STORE[n], keys[n]); });
+    hideKbConfirm();
+    keyCardUserOpen = false;
+    keyPanelForced = false; backupForced = false;
+    applyKeyVisibility();
+    refreshKeyCard();
+    var label = names.map(function (n) { return KEY_LABEL[n]; }).join(" · ");
+    var msg = names.length
+      ? "🔓 " + label + " " + names.length + "개를 불러왔어요. 이 브라우저(localStorage)에만 저장돼요."
+      : "열었는데 지금 쓰는 키(Gemini·WaveSpeedAI)는 없어요.";
+    setStatus(document.getElementById("kbStatus"), msg, names.length ? "ok" : "err");
+    if (names.length) toast("🔓 키를 불러왔어요. 이제 문제를 찍어 보세요.");
+    return { cancelled: false, applied: names.length };
+  }
+  /* 이 기기에 다른 키가 있으면 JS 확인창 대신 화면 안 버튼으로 한 번 더 묻는다(WebView 호환). */
+  function applyImportedKeys(payload) {
+    var keys = payload.keys || {};
+    var names = storedKeyNames(keys);
+    var changed = names.filter(function (n) {
+      var cur = lsGet(KEY_STORE[n]).trim();
+      return cur && cur !== keys[n]; // 새 기기(빈 칸)에는 묻지 않고 바로 넣는다
+    });
+    if (changed.length) {
+      pendingImport = payload;
+      var msg = document.getElementById("kbConfirmMsg");
+      msg.textContent = "이 기기에 다른 키가 있어요. 바뀌는 키: " + changed.map(function (n) { return KEY_LABEL[n]; }).join(" · ") + " — 백업 파일의 키로 바꿀까요?";
+      msg.hidden = false;
+      document.getElementById("kbConfirmRow").hidden = false;
+      setStatus(document.getElementById("kbStatus"), "아래 버튼으로 바꿀지 한 번 더 확인해 주세요.");
+      return { pending: true, applied: 0 };
+    }
+    return applyKeysNow(payload);
+  }
+  document.getElementById("kbConfirmOk").addEventListener("click", function () {
+    if (pendingImport) applyKeysNow(pendingImport);
+  });
+  document.getElementById("kbConfirmCancel").addEventListener("click", function () {
+    hideKbConfirm();
+    setStatus(document.getElementById("kbStatus"), "불러오기를 취소했어요. 이 기기에 있던 키는 그대로예요.");
+  });
+
+  document.getElementById("kbRepoLoad").addEventListener("click", async function () {
+    var btn = this, old = btn.textContent;
+    var pw = document.getElementById("kbRepoPw").value;
+    if (!pw) { setStatus(document.getElementById("kbStatus"), "백업 비밀번호를 넣어 주세요.", "err"); return; }
+    btn.disabled = true; btn.textContent = "복호화 중…";
+    try {
+      if (!repoBackupText) await detectRepoBackup(true);
+      if (!repoBackupText) { setStatus(document.getElementById("kbStatus"), "저장소에 백업 파일이 없어요. 아래 붙여넣기로 불러와 주세요.", "err"); return; }
+      var payload = await C15Keys.decryptKeys({ password: pw, text: repoBackupText });
+      document.getElementById("kbRepoPw").value = "";
+      applyImportedKeys(payload);
+    } catch (e) {
+      setStatus(document.getElementById("kbStatus"), "불러오지 못했어요: " + C15Keys.friendlyError(e), "err");
+    } finally { btn.disabled = false; btn.textContent = old; }
+  });
+
+  document.getElementById("kbPasteLoad").addEventListener("click", async function () {
+    var btn = this, old = btn.textContent;
+    var text = document.getElementById("kbPaste").value.trim();
+    var pw = document.getElementById("kbPastePw").value;
+    if (!text) { setStatus(document.getElementById("kbStatus"), "붙여넣기 칸에 keys.enc.json 내용을 넣어 주세요.", "err"); return; }
+    var chk = C15Keys.checkPassword(pw);
+    if (!chk.ok) { setStatus(document.getElementById("kbStatus"), "백업에 쓴 비밀번호(10자 이상)를 넣어 주세요.", "err"); return; }
+    btn.disabled = true; btn.textContent = "복호화 중…";
+    try {
+      var payload = await C15Keys.decryptKeys({ password: pw, text: text });
+      document.getElementById("kbPastePw").value = "";
+      applyImportedKeys(payload);
+    } catch (e) {
+      setStatus(document.getElementById("kbStatus"), "불러오지 못했어요: " + C15Keys.friendlyError(e), "err");
+    } finally { btn.disabled = false; btn.textContent = old; }
+  });
+
+  document.getElementById("kbDownload").addEventListener("click", async function () {
+    var btn = this, old = btn.textContent;
+    var pw = document.getElementById("kbNewPw").value;
+    var chk = C15Keys.checkPassword(pw);
+    if (!chk.ok) { setStatus(document.getElementById("kbStatus"), "🔒 " + chk.reason, "err"); return; }
+    var keys = { gemini: getGeminiKey(), wavespeed: lsGet(WSKEY).trim() };
+    if (!storedKeyNames(keys).length) { setStatus(document.getElementById("kbStatus"), "이 기기에 저장된 키가 없어요. 먼저 위 칸에서 키를 저장해 주세요.", "err"); return; }
+    btn.disabled = true; btn.textContent = "암호화 중…";
+    try {
+      var env = await C15Keys.encryptKeys({ password: pw, keys: keys });
+      var text = C15Keys.toJson(env);
+      var url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+      var a = document.createElement("a");
+      a.href = url; a.download = "keys.enc.json";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      document.getElementById("kbNewPw").value = "";
+      setStatus(document.getElementById("kbStatus"), "🔐 키를 암호화해 keys.enc.json 으로 저장했어요. C15 저장소 루트에 올리면 어느 기기에서든 불러와요.", "ok");
+    } catch (e) {
+      setStatus(document.getElementById("kbStatus"), "암호화하지 못했어요: " + C15Keys.friendlyError(e), "err");
+    } finally { btn.disabled = false; btn.textContent = old; }
+  });
+
+  document.getElementById("keyBackupBox").addEventListener("toggle", function () {
+    if (this.open) detectRepoBackup(true);
+  });
+
+  /* ── 사진 → 크롭 → 크롭한 이미지를 Gemini 에 보내 풀이 받기 ── */
+  var scan = {
+    screen: "pick", img: null, rot: 0, scale: 1, cw: 0, ch: 0,
+    rect: { x: 0, y: 0, w: 0, h: 0 }, drag: null,
+    payload: null, sol: null, view: null
+  };
+
+  function showScreen(name) {
+    scan.screen = name;
+    var screens = scanBody.querySelectorAll(".scan-screen");
+    for (var i = 0; i < screens.length; i++) screens[i].hidden = screens[i].getAttribute("data-screen") !== name;
+    scanBody.scrollTop = 0;
+  }
+
+  function resetToPick() {
+    scan.sol = null; scan.payload = null; scan.img = null; scan.drag = null; scan.view = null;
+    scanTitleEl.textContent = "📷 문제 찍기";
+    var res = document.getElementById("screenResult");
+    if (res) res.innerHTML = "";
+    showScreen("pick");
+    applyKeyVisibility();
+  }
+
+  function openScan() {
+    scanOverlay.hidden = false;
+    document.body.classList.add("modal-open");
+    keyCardUserOpen = false;
+    resetToPick();
+    if (backupForced) {
+      var box = document.getElementById("keyBackupBox");
+      if (box) { box.open = true; detectRepoBackup(true); }
+    }
+    if (!getGeminiKey()) {
+      var inp = document.getElementById("scanKeyInput");
+      if (inp) { try { inp.focus(); } catch (e) {} }
+    }
+  }
+
+  function closeScan() {
+    scanOverlay.hidden = true;
+    document.body.classList.remove("modal-open");
+    scan.drag = null;
+  }
+
+  document.getElementById("btnScanFab").addEventListener("click", openScan);
+  document.getElementById("scanClose").addEventListener("click", closeScan);
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && !scanOverlay.hidden) closeScan();
+  });
+
+  var fileCamera = document.getElementById("fileCamera");
+  var fileGallery = document.getElementById("fileGallery");
+  document.getElementById("btnTakePhoto").addEventListener("click", function () { fileCamera.value = ""; fileCamera.click(); });
+  document.getElementById("btnPickGallery").addEventListener("click", function () { fileGallery.value = ""; fileGallery.click(); });
+  [fileCamera, fileGallery].forEach(function (inp) {
+    inp.addEventListener("change", function () {
+      var f = inp.files && inp.files[0];
+      inp.value = ""; // 같은 사진을 다시 고를 때도 change 가 오도록 비워 둔다
+      if (f) loadScanImage(f);
+    });
+  });
+
+  function loadScanImage(file) {
+    if (!file) return;
+    if (!/^image\//.test(file.type || "") && !/\.(jpe?g|png|webp|gif|bmp|heic|heif)$/i.test(file.name || "")) {
+      showScanError("사진 파일만 올릴 수 있어요.", false);
+      return;
+    }
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function () {
+      URL.revokeObjectURL(url);
+      scan.img = img; scan.rot = 0; scan.drag = null;
+      showScreen("crop");
+      layoutCrop(true);
+    };
+    img.onerror = function () {
+      URL.revokeObjectURL(url);
+      showScanError("사진을 열지 못했어요. 다른 사진(JPG·PNG)으로 다시 시도해 주세요.", false);
+    };
+    img.src = url;
+  }
+
+  /* ── 크롭 캔버스 (8핸들 · 끌어서 이동 · 회전 90°) ── */
+  function handlePoints(r) {
+    var mx = r.x + r.w / 2, my = r.y + r.h / 2;
+    return [
+      { name: "nw", x: r.x, y: r.y }, { name: "n", x: mx, y: r.y }, { name: "ne", x: r.x + r.w, y: r.y },
+      { name: "e", x: r.x + r.w, y: my }, { name: "se", x: r.x + r.w, y: r.y + r.h },
+      { name: "s", x: mx, y: r.y + r.h }, { name: "sw", x: r.x, y: r.y + r.h }, { name: "w", x: r.x, y: my }
+    ];
+  }
+
+  function layoutCrop(resetRect) {
+    var img = scan.img;
+    if (!img) return;
+    var rot = scan.rot;
+    var natW = img.naturalWidth, natH = img.naturalHeight;
+    var rw = (rot % 180 === 0) ? natW : natH;
+    var rh = (rot % 180 === 0) ? natH : natW;
+    var availW = Math.max(160, Math.min(scanBody.clientWidth - 24 - 16 - 28, 560));
+    var availH = Math.max(160, Math.min(Math.round(window.innerHeight * 0.56), 520));
+    var scale = Math.min(availW / rw, availH / rh);
+    var cw = Math.max(1, Math.round(rw * scale)), ch = Math.max(1, Math.round(rh * scale));
+    scan.scale = scale; scan.cw = cw; scan.ch = ch;
+    var cv = document.getElementById("cropCanvas");
+    cv.width = cw; cv.height = ch;
+    cv.style.width = cw + "px";
+    if (resetRect || !scan.rect || !scan.rect.w) {
+      var inset = Math.round(Math.min(cw, ch) * 0.05);
+      scan.rect = { x: inset, y: inset, w: cw - inset * 2, h: ch - inset * 2 };
+    } else {
+      var r = scan.rect;
+      r.x = Math.max(0, Math.min(cw - 10, r.x));
+      r.y = Math.max(0, Math.min(ch - 10, r.y));
+      r.w = Math.max(10, Math.min(cw - r.x, r.w));
+      r.h = Math.max(10, Math.min(ch - r.y, r.h));
+      scan.rect = r;
+    }
+    drawCrop();
+  }
+
+  function drawCrop() {
+    var cv = document.getElementById("cropCanvas");
+    if (!cv || !scan.img) return;
+    var ctx = cv.getContext("2d");
+    var cw = scan.cw, ch = scan.ch, rot = scan.rot;
+    var natW = scan.img.naturalWidth, natH = scan.img.naturalHeight;
+    ctx.clearRect(0, 0, cw, ch);
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, cw, ch);
+    ctx.save();
+    ctx.translate(cw / 2, ch / 2);
+    ctx.rotate(rot * Math.PI / 180);
+    var s = scan.scale;
+    ctx.drawImage(scan.img, -natW * s / 2, -natH * s / 2, natW * s, natH * s);
+    ctx.restore();
+    var r = scan.rect;
+    ctx.fillStyle = "rgba(6, 10, 18, 0.58)";
+    ctx.fillRect(0, 0, cw, r.y);
+    ctx.fillRect(0, r.y + r.h, cw, Math.max(0, ch - (r.y + r.h)));
+    ctx.fillRect(0, r.y, r.x, r.h);
+    ctx.fillRect(r.x + r.w, r.y, Math.max(0, cw - (r.x + r.w)), r.h);
+    ctx.strokeStyle = "rgba(255,255,255,0.45)"; ctx.lineWidth = 1;
+    for (var i = 1; i < 3; i++) {
+      var gx = r.x + r.w * i / 3, gy = r.y + r.h * i / 3;
+      ctx.beginPath(); ctx.moveTo(gx, r.y); ctx.lineTo(gx, r.y + r.h); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(r.x, gy); ctx.lineTo(r.x + r.w, gy); ctx.stroke();
+    }
+    ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2;
+    ctx.strokeRect(r.x + 1, r.y + 1, Math.max(1, r.w - 2), Math.max(1, r.h - 2));
+    var pts = handlePoints(r);
+    ctx.lineWidth = 3; ctx.strokeStyle = "#1d4ed8"; ctx.fillStyle = "#ffffff";
+    for (var j = 0; j < pts.length; j++) {
+      ctx.beginPath(); ctx.arc(pts[j].x, pts[j].y, 6, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+    }
+  }
+
+  (function bindCropPointer() {
+    var cv = document.getElementById("cropCanvas");
+    function pos(ev) {
+      var r = cv.getBoundingClientRect();
+      return { x: (ev.clientX - r.left) * (cv.width / r.width), y: (ev.clientY - r.top) * (cv.height / r.height) };
+    }
+    function hit(p) {
+      var rect = scan.rect;
+      var pts = handlePoints(rect);
+      for (var i = 0; i < pts.length; i++) {
+        if (Math.sqrt(Math.pow(p.x - pts[i].x, 2) + Math.pow(p.y - pts[i].y, 2)) <= 16) return pts[i].name;
+      }
+      if (p.x >= rect.x && p.x <= rect.x + rect.w && p.y >= rect.y && p.y <= rect.y + rect.h) return "move";
+      return "new";
+    }
+    cv.addEventListener("pointerdown", function (ev) {
+      if (!scan.img) return;
+      ev.preventDefault();
+      var p = pos(ev);
+      var mode = hit(p);
+      var orig = { x: scan.rect.x, y: scan.rect.y, w: scan.rect.w, h: scan.rect.h };
+      if (mode === "new") {
+        var nx = Math.max(0, Math.min(scan.cw, p.x)), ny = Math.max(0, Math.min(scan.ch, p.y));
+        scan.rect = { x: nx, y: ny, w: 0, h: 0 };
+        scan.drag = { mode: "new", sx: p.x, sy: p.y, anchorX: nx, anchorY: ny, orig: orig };
+      } else {
+        scan.drag = { mode: mode, sx: p.x, sy: p.y, orig: orig };
+      }
+      try { cv.setPointerCapture(ev.pointerId); } catch (e) {}
+      drawCrop();
+    });
+    cv.addEventListener("pointermove", function (ev) {
+      var d = scan.drag;
+      if (!d) return;
+      ev.preventDefault();
+      var p = pos(ev);
+      var dx = p.x - d.sx, dy = p.y - d.sy;
+      var o = d.orig, W = scan.cw, H = scan.ch, MIN = 40;
+      var r = { x: o.x, y: o.y, w: o.w, h: o.h };
+      if (d.mode === "new") {
+        var cx = Math.max(0, Math.min(W, p.x)), cy = Math.max(0, Math.min(H, p.y));
+        r = { x: Math.min(d.anchorX, cx), y: Math.min(d.anchorY, cy), w: Math.abs(cx - d.anchorX), h: Math.abs(cy - d.anchorY) };
+      } else if (d.mode === "move") {
+        r.x = Math.max(0, Math.min(Math.max(0, W - o.w), o.x + dx));
+        r.y = Math.max(0, Math.min(Math.max(0, H - o.h), o.y + dy));
+      } else {
+        if (d.mode.indexOf("w") >= 0) {
+          var nx = Math.max(0, Math.min(o.x + o.w - MIN, o.x + dx));
+          r.x = nx; r.w = o.x + o.w - nx;
+        }
+        if (d.mode.indexOf("e") >= 0) r.w = Math.max(MIN, Math.min(W - o.x, o.w + dx));
+        if (d.mode.indexOf("n") >= 0) {
+          var ny = Math.max(0, Math.min(o.y + o.h - MIN, o.y + dy));
+          r.y = ny; r.h = o.y + o.h - ny;
+        }
+        if (d.mode.indexOf("s") >= 0) r.h = Math.max(MIN, Math.min(H - o.y, o.h + dy));
+      }
+      r.w = Math.max(1, Math.min(W - r.x, r.w));
+      r.h = Math.max(1, Math.min(H - r.y, r.h));
+      scan.rect = r;
+      drawCrop();
+    });
+    function endDrag() {
+      if (!scan.drag) return;
+      var d = scan.drag;
+      scan.drag = null;
+      if (d.mode === "new" && (scan.rect.w < 24 || scan.rect.h < 24)) scan.rect = d.orig;
+      drawCrop();
+    }
+    cv.addEventListener("pointerup", endDrag);
+    cv.addEventListener("pointercancel", endDrag);
+  })();
+
+  document.getElementById("cropRotL").addEventListener("click", function () {
+    if (!scan.img) return;
+    scan.rot = (scan.rot + 270) % 360;
+    layoutCrop(true);
+  });
+  document.getElementById("cropRotR").addEventListener("click", function () {
+    if (!scan.img) return;
+    scan.rot = (scan.rot + 90) % 360;
+    layoutCrop(true);
+  });
+  document.getElementById("cropRedo").addEventListener("click", resetToPick);
+
+  function exportCrop(maxDim, quality) {
+    var img = scan.img, rot = scan.rot;
+    var natW = img.naturalWidth, natH = img.naturalHeight;
+    var rw = (rot % 180 === 0) ? natW : natH, rh = (rot % 180 === 0) ? natH : natW;
+    var cap = Math.min(1, maxDim / Math.max(rw, rh));
+    var outW = Math.max(1, Math.round(rw * cap)), outH = Math.max(1, Math.round(rh * cap));
+    var full = document.createElement("canvas");
+    full.width = outW; full.height = outH;
+    var fc = full.getContext("2d");
+    fc.fillStyle = "#ffffff"; fc.fillRect(0, 0, outW, outH);
+    fc.save();
+    fc.translate(outW / 2, outH / 2);
+    fc.rotate(rot * Math.PI / 180);
+    fc.drawImage(img, -natW * cap / 2, -natH * cap / 2, natW * cap, natH * cap);
+    fc.restore();
+    var k = outW / scan.cw;
+    var sx = Math.round(scan.rect.x * k), sy = Math.round(scan.rect.y * k);
+    var sw = Math.max(1, Math.round(scan.rect.w * k)), sh = Math.max(1, Math.round(scan.rect.h * k));
+    sw = Math.min(sw, outW - sx); sh = Math.min(sh, outH - sy);
+    var out = document.createElement("canvas");
+    out.width = sw; out.height = sh;
+    var oc = out.getContext("2d");
+    oc.fillStyle = "#ffffff"; oc.fillRect(0, 0, sw, sh);
+    oc.drawImage(full, sx, sy, sw, sh, 0, 0, sw, sh);
+    return out.toDataURL("image/jpeg", quality);
+  }
+
+  function cropGoHandler() {
+    if (!scan.img) return;
+    if (!getGeminiKey()) {
+      showScreen("pick");
+      keyCardUserOpen = true;
+      applyKeyVisibility();
+      toast("Gemini API 키를 먼저 저장해 주세요.");
+      var inp = document.getElementById("scanKeyInput");
+      if (inp) inp.focus();
+      return;
+    }
+    var dataUrl = exportCrop(1600, 0.86);
+    if (dataUrl.length > 3200000) dataUrl = exportCrop(1280, 0.78);
+    if (dataUrl.length > 3200000) dataUrl = exportCrop(1024, 0.72);
+    scan.payload = { dataUrl: dataUrl, base64: dataUrl.slice(dataUrl.indexOf(",") + 1), mime: "image/jpeg" };
+    requestScanSolution();
+  }
+  document.getElementById("cropGo").addEventListener("click", cropGoHandler);
+
+  function showScanError(msg, canRetry) {
+    document.getElementById("scanErrMsg").textContent = msg || "문제를 풀지 못했어요.";
+    document.getElementById("scanErrRetry").hidden = !canRetry;
+    showScreen("error");
+  }
+  document.getElementById("scanErrPick").addEventListener("click", resetToPick);
+  document.getElementById("scanErrRetry").addEventListener("click", function () {
+    if (scan.payload) requestScanSolution();
+    else resetToPick();
+  });
+
+  async function requestScanSolution() {
+    if (!scan.payload) { resetToPick(); return; }
+    var key = getGeminiKey();
+    if (!key) { resetToPick(); applyKeyVisibility(); toast("Gemini API 키를 먼저 저장해 주세요."); return; }
+    document.getElementById("scanLoadMsg").textContent = "AI가 문제를 읽고 있어요…";
+    showScreen("loading");
+    try {
+      var r = await AnsAI.requestWithFallback({
+        apiKey: key, model: getGeminiModel(), prompt: AnsAI.SOLVE_PROMPT,
+        imageBase64: scan.payload.base64, mime: scan.payload.mime, maxOutputTokens: 2048
+      });
+      var sol = AnsAI.parseSolution(r.text);
+      if (sol.refusal) {
+        showScanError(AnsAI.REFUSAL_TEXT + "\n문제집·학습지·시험지 사진으로 다시 찍어 보세요.", false);
+        return;
+      }
+      if (!sol.ok || (!sol.steps[0] && !sol.steps[1] && !sol.steps[2] && !sol.answer)) {
+        showScanError("문제를 읽지 못했어요. 글자가 잘 보이게 다시 찍어 보세요.", true);
+        return;
+      }
+      scan.sol = sol;
+      scan.solModel = r.model;
+      renderScanResult(r);
+    } catch (e) {
+      showScanError(e && e.message ? e.message : String(e), true);
+    }
+  }
+
+  function renderScanResult(r) {
+    var sol = scan.sol;
+    var stages = [
+      { key: "s1", badge: "1단계", title: "핵심 조건 · 개념", kind: "text", text: sol.steps[0] || "핵심 조건을 정리하지 못했어요." },
+      { key: "s2", badge: "2단계", title: "접근 · 식 세우기", kind: "text", text: sol.steps[1] || "접근을 정리하지 못했어요." },
+      { key: "s3", badge: "3단계", title: "상세 계산 · 풀이", kind: "text", text: sol.steps[2] || "상세 풀이를 만들지 못했어요." }
+    ];
+    var view = new StageView({
+      answer: sol.answer || "", answerNote: sol.answerNote || "",
+      stages: stages,
+      follow: {
+        problem: sol.problem || "", step1: sol.steps[0] || "", step2: sol.steps[1] || "", step3: sol.steps[2] || "",
+        answer: sol.answer || "", answerNote: sol.answerNote || ""
+      }
+    });
+    scan.view = view;
+    var html = '';
+    html += '<section class="card">';
+    html += '<div class="scan-res-head"><span class="hero-code">📷 찍은 문제</span>';
+    if (sol.subject) html += '<span class="pill">' + esc(sol.subject) + '</span>';
+    html += '<span class="grow"></span><button type="button" class="btn" id="btnScanAgain">다시 찍기</button></div>';
+    html += '<p class="scan-problem">' + prettyMath(sol.problem || "문제 본문을 읽지 못했어요.") + '</p>';
+    html += '<p class="stage-guide">답은 가려져 있어요. <b>1단계 힌트</b>부터 차례로 펼치고, 막히는 단계는 아래 입력창에서 바로 물어보세요.</p>';
+    html += '</section>';
+    html += '<div class="stage-wrap" data-sv="' + view.uid + '">' + view.html() + '</div>';
+    html += '<div class="scan-actions"><button type="button" class="btn" id="btnScanAgain2">📷 다른 문제 찍기</button><button type="button" class="btn btn-primary" id="btnScanClose2">해설로 돌아가기</button></div>';
+    var res = document.getElementById("screenResult");
+    res.innerHTML = html;
+    scanTitleEl.textContent = "단계별 풀이";
+    showScreen("result");
+    document.getElementById("btnScanAgain").addEventListener("click", resetToPick);
+    document.getElementById("btnScanAgain2").addEventListener("click", resetToPick);
+    document.getElementById("btnScanClose2").addEventListener("click", closeScan);
+  }
+
   searchForm.addEventListener("submit", function (ev) {
     ev.preventDefault();
     if (sg.open && sg.active >= 0 && sg.list[sg.active]) {
@@ -1029,6 +2246,7 @@
 
   buildBookMenu();
   syncBookUI();
+  applyKeyVisibility();
 
   var loaded = {}, errs = 0;
   BOOKS.forEach(function (b) {
@@ -1053,6 +2271,7 @@
             return;
           }
           route(true);
+          if (keyPanelForced || backupForced) openScan();
         }
       });
   });

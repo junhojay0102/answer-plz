@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>문항 해설 · 레벨테스트 30제 / 1권 도형 60제</title>
-<meta name="description" content="중등 심화 레벨테스트 30문항과 1권 도형 집중 마스터 60제 해설 — 교재 드롭다운·검색 자동완성, QR로 열고 C15 라벨로 바로 인쇄">
+<title>문항 해설 · 레벨테스트 30제 / 1권 도형 60제 / 과학 중1 개념 1회독 / 국어 탈내신 비문학</title>
+<meta name="description" content="중등 심화 레벨테스트 30문항·1권 도형 60제·과학 중1 개념 1회독 30문항·국어 탈내신 비문학 16문항 해설 — 교재 드롭다운·검색 자동완성, QR로 열고 C15 라벨로 바로 인쇄">
 <meta name="theme-color" content="#ffffff">
 <style>
   :root {
@@ -372,7 +372,7 @@
   .answer-final { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
   .answer-final .lab { font-size: 12px; font-weight: 800; color: var(--ok); letter-spacing: 0.02em; }
   .answer-final .val { font-size: 26px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: anywhere; }
-  .answer-final .note { font-size: 13px; color: var(--muted); line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
+  .answer-final .note { font-size: 13px; color: var(--muted); line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; white-space: pre-line; }
   .stage-foot { margin-top: 12px; display: flex; justify-content: flex-end; }
   .stage-next {
     appearance: none; border: 1px solid var(--line); background: var(--bg); color: var(--text);
@@ -647,6 +647,32 @@
       keys: ["1권", "도형", "도형집중", "도형 집중 마스터", "기하", "60제", "에이급"],
       filters: [["all", "전체 60"], ["ch1", "Ch.1 1~20"], ["ch2", "Ch.2 21~40"], ["ch3", "Ch.3 41~60"],
                 ["basic", "기본 20"], ["adv", "심화 40 · QR"]]
+    },
+    {
+      id: "sc101", file: "./sc_solutions.json", prefix: "SC", badge: "SC",
+      compact: true, codeBase: 100,
+      name: "과학 중1 개념 1회독",
+      full: "🔬 과학 중1 개념 1회독",
+      sub: "6단원 · 핵심 개념 + 확인 퀴즈 30문항",
+      count: "30문항",
+      sampleCode: "SC101", placeholder: "검색: SC101, 척추동물",
+      intro: "과학 중1 개념 1회독 6단원 30문항(SC101~SC130)입니다. 종이 학습지의 QR(?code=SC101)과 같은 주소로 열려요. 답은 가려져 있으니 1단계 힌트부터 차례로 펼쳐 보세요.",
+      keys: ["과학", "중1 과학", "과학 개념", "개념 1회독", "개념1회독", "생물의 다양성", "물질의 상태 변화", "기체의 성질", "여러 가지 힘", "빛과 파동", "지권의 변화", "광합성", "30제"],
+      filters: [["all", "전체 30"], ["u1", "1단원 생물"], ["u2", "2단원 상태변화"], ["u3", "3단원 기체"],
+                ["u4", "4단원 힘"], ["u5", "5단원 빛·파동"], ["u6", "6단원 지권·광합성"]]
+    },
+    {
+      id: "kr101", file: "./kr_solutions.json", prefix: "KR", badge: "KR",
+      compact: true, codeBase: 100,
+      name: "국어 탈내신 비문학",
+      full: "📖 국어 탈내신 교양 비문학",
+      sub: "4세트 · 객관식 12 + 서술형 4 · 16문항",
+      count: "16문항",
+      sampleCode: "KR101", placeholder: "검색: KR101, 롤스",
+      intro: "국어 탈내신 교양 비문학 4세트 16문항(KR101~KR116)입니다. 객관식 12문항과 서술형 4문항(KR104·KR108·KR112·KR116)으로 이루어져 있어요. 서술형은 최종 답에서 모범 답안·채점 기준을 확인하고 study-lab에서 AI 첨삭을 받을 수 있어요.",
+      keys: ["국어", "비문학", "탈내신", "교양 비문학", "서술형", "롤스", "쿤", "카너먼", "벤야민", "16제"],
+      filters: [["all", "전체 16"], ["s1", "1세트 롤스"], ["s2", "2세트 쿤"], ["s3", "3세트 카너먼"], ["s4", "4세트 벤야민"],
+                ["choice", "객관식 12"], ["essay", "서술형 4"]]
     }
   ];
 
@@ -707,9 +733,26 @@
     return pre.join("|");
   })();
 
+  function codeOfNo(b, n) {
+    // SC101~SC130, KR101~KR116처럼 하이픈 없는 3자리 코드(codeBase 100)를 쓰는 책
+    if (b && b.codeBase) {
+      var cn = n >= b.codeBase ? n : n + b.codeBase;
+      return b.prefix + String(cn).padStart(3, "0");
+    }
+    return b.prefix + "-" + padNo(n);
+  }
+  function codeRange(b, n) {
+    if (b.compact) return b.prefix + (b.codeBase + 1) + " ~ " + b.prefix + (b.codeBase + n);
+    return b.prefix + "-01 ~ " + b.prefix + "-" + padNo(n);
+  }
   function parseCode(raw, bookId) {
     if (!raw) return null;
     var s = String(raw).trim().toUpperCase().replace(/\s+/g, "");
+    // 1) 이미 있는 문항 코드와 정확히 일치하면 그대로 (SC101, KR104, G-08, LT-01)
+    for (var bi = 0; bi < BOOKS.length; bi++) {
+      var its = listOf(BOOKS[bi].id);
+      for (var ii = 0; ii < its.length; ii++) if (its[ii].code.toUpperCase() === s) return its[ii].code;
+    }
     var m = new RegExp("^(" + PREFIX_RE + ")?-?(\\d{1,3})$").exec(s);
     if (!m) return null;
     var pre = m[1] || "", n = parseInt(m[2], 10);
@@ -717,6 +760,8 @@
     var bid = pre ? bookByPrefix(pre) : (bookId || state.current);
     if (!bid) return null;
     var b = bookById(bid);
+    var cand = codeOfNo(b, n);
+    if (itemByCode(cand)) return cand;
     return b.prefix + "-" + padNo(n);
   }
 
@@ -743,7 +788,7 @@
     $("#bkName").textContent = b.name;
     $("#bkCount").textContent = b.count || "";
     $("#brandDot").textContent = b.badge;
-    qInput.placeholder = "검색: " + b.prefix + "-15, 회전";
+    qInput.placeholder = b.placeholder || ("검색: " + b.prefix + "-15, 회전");
     Array.prototype.forEach.call(bookMenu.querySelectorAll(".bookopt"), function (btn) {
       btn.setAttribute("aria-selected", btn.getAttribute("data-book") === b.id ? "true" : "false");
     });
@@ -827,14 +872,16 @@
   }
 
   function codeScore(rec, cq) {
-    var it = rec.it, bid = rec.book.id;
+    var it = rec.it, bid = rec.book.id, b = rec.book;
     if (cq.pre) {
       var target = bookByPrefix(cq.pre);
       if (target !== bid) return 0;
     }
     if (cq.num == null) return 85;
-    if (it.no === cq.num) return (cq.pre || bid === state.current) ? 100 : 90;
-    if (String(it.no).indexOf(cq.raw) === 0) return 65;
+    var wantNo = cq.num;
+    if (b.codeBase && cq.num >= b.codeBase) wantNo = cq.num - b.codeBase;
+    if (it.no === wantNo) return (cq.pre || bid === state.current) ? 100 : 90;
+    if (!b.codeBase && String(it.no).indexOf(cq.raw) === 0) return 65;
     return 0;
   }
 
@@ -1059,6 +1106,7 @@
   /* 한 줄 수식 표기(^, _, (a)/(b), 유니코드)를 살짝 다듬는다. LaTeX 가 섞여 와도 읽히게 바꾼다. */
   function prettyMath(raw) {
     var s = esc(raw);
+    s = s.replace(/&lt;(\/?)u&gt;/g, "<$1u>");
     s = s.replace(/\\(?:text|mathrm|mathbf|operatorname)\s*\{([^{}]*)\}/g, "$1");
     s = s.replace(/\\d?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, "($1)/($2)");
     s = s.replace(/\\sqrt\s*\{([^{}]*)\}/g, "√($1)");
@@ -1170,10 +1218,11 @@
     }
 
     var rest = S.slice(2);
+    var isEssay = !!it.essay || it.type === "essay";
     return [
-      { key: "s1", badge: "1단계", title: "핵심 조건 · 개념", kind: "text", text: s1 || ("단원: " + (it.unit || "") + " — 문제의 조건을 먼저 정리해 보자.") },
-      { key: "s2", badge: "2단계", title: "접근 · 식 세우기", kind: "text", text: s2 || "조건을 식으로 세우고 어떤 관계를 쓸지 골라 보자." },
-      { key: "s3", badge: "3단계", title: "상세 계산 · 풀이", kind: "full", steps: s3 ? [] : rest, text: s3, detail: s3 ? "" : D }
+      { key: "s1", badge: "1단계", title: isEssay ? "핵심 조건 · 무엇을 묻나" : "핵심 조건 · 개념", kind: "text", text: s1 || ("단원: " + (it.unit || "") + " — 문제의 조건을 먼저 정리해 보자.") },
+      { key: "s2", badge: "2단계", title: isEssay ? "답안 구조 잡기" : "접근 · 식 세우기", kind: "text", text: s2 || "조건을 식으로 세우고 어떤 관계를 쓸지 골라 보자." },
+      { key: "s3", badge: "3단계", title: isEssay ? "채점 기준 · 근거 확인" : "상세 계산 · 풀이", kind: "full", steps: s3 ? [] : rest, text: s3, detail: s3 ? "" : D }
     ];
   }
 
@@ -1436,6 +1485,10 @@
       if (f === "ch3") return it.no >= 41;
       if (f === "basic") return !it.advanced;
       if (f === "adv") return !!it.advanced;
+      if (/^u\d+$/.test(f)) return it.unitNo === parseInt(f.slice(1), 10);
+      if (/^s\d+$/.test(f)) return it.setNo === parseInt(f.slice(1), 10);
+      if (f === "choice") return !it.essay;
+      if (f === "essay") return !!it.essay;
       return true;
     });
 
@@ -1444,10 +1497,11 @@
     html += '<p>' + esc(d.meta.subtitle) + '</p>';
     if (b.id === "wb1") {
       html += '<p style="margin-top:8px">문제집 1권의 <b>60문항 전체 해설</b>입니다. QR이 인쇄된 <b>상·에이급 40문항(G-08~G-20 · G-27~G-40 · G-48~G-60)</b>은 책에서 바로 열 수 있어요. 아래 목록에서 아무 문항이나 눌러도 됩니다.</p>';
+    } else if (b.intro) {
+      html += '<p style="margin-top:8px">' + esc(b.intro) + '</p>';
     }
-    html += '<p style="margin-top:8px">위 <b>교재 드롭다운</b>으로 책을 바꾸고, 검색창에 <b>' + esc(b.prefix) +
-      '-01 ~ ' + esc(b.prefix) + '-' + padNo((d.items || []).length) +
-      '</b> 코드나 <b>낱말</b>(회전·닮음·내심)을 넣으면 해당 문항 해설로 바로 이동합니다.</p>';
+    html += '<p style="margin-top:8px">위 <b>교재 드롭다운</b>으로 책을 바꾸고, 검색창에 <b>' + esc(codeRange(b, (d.items || []).length)) +
+      '</b> 코드나 <b>낱말</b>(' + esc(b.sampleCode === "SC101" ? "척추동물·광합성" : b.sampleCode === "KR101" ? "롤스·아우라" : "회전·닮음·내심") + ')을 넣으면 해당 문항 해설로 바로 이동합니다.</p>';
     html += '<div class="chips" role="group" aria-label="구간 필터">';
     b.filters.forEach(function (f) {
       html += '<button type="button" class="chip' + (state.filter === f[0] ? " on" : "") + '" data-filter="' +
@@ -1467,7 +1521,8 @@
     });
     if (!items.length) html += '<div class="empty">해당 구간에 문항이 없습니다.</div>';
     html += '</div>';
-    html += '<p class="footnote">QR 해설 주소: junhojay0102.github.io/answer-plz/?q=' + (b.prefix === "G" ? "G-15" : b.prefix + "-15") +
+    html += '<p class="footnote">QR 해설 주소: junhojay0102.github.io/answer-plz/' + (b.compact ? "?code=" : "?q=") +
+      esc(b.sampleCode || (b.prefix === "G" ? "G-15" : b.prefix + "-15")) +
       ' · C15 프린터 앱: <a href="' + C15_APP + '" target="_blank" rel="noopener">junhojay0102.github.io/c15-printer/</a></p>';
     app.innerHTML = html;
 
@@ -1535,12 +1590,16 @@
     html += '<div class="stage-wrap" data-sv="' + sv.uid + '">' + sv.html() + '</div>';
 
     html += '<section class="card cta-card">';
+    if (it.studyUrl) {
+      html += '<a class="btn btn-primary btn-big" id="btnStudy" href="' + esc(it.studyUrl) + '" target="_blank" rel="noopener">' + esc(it.studyLabel || "📝 study-lab에서 AI 서술형 첨삭받기") + '</a>';
+      html += '<p>내가 쓴 서술형 답안을 <b>study-lab</b>에 적으면 Gemini가 <b>채점 기준별 충족 여부와 근거</b>를 짚어 줘요. 모범 답안과 자가 체크도 함께 있어요.</p>';
+    }
     html += '<a class="btn btn-primary btn-big" id="btnC15" href="' + esc(c15Url(it)) + '">🖨️ C15 라벨로 바로 인쇄</a>';
     html += '<p>C15 프린터 앱이 열리며 이 문항의 <b>정답·핵심 풀이</b>가 384px 흑백 라벨로 자동으로 만들어져요. 그다음 <b>C15 바로 인쇄</b>만 누르면 돼요.</p>';
     html += '</section>';
 
     html += '<p class="footnote">QR 해설 주소: ' + esc((state.data && state.data.meta.testUrl) || "https://junhojay0102.github.io/answer-plz/") +
-      '?q=' + encodeURIComponent(it.code) + '</p>';
+      esc(it.query || ("?q=" + encodeURIComponent(it.code))) + '</p>';
     app.innerHTML = html;
     window.scrollTo(0, 0);
 
@@ -1556,11 +1615,15 @@
   }
 
   function renderUnknown(raw) {
+    var s = String(raw == null ? "" : raw).toUpperCase().replace(/\s+/g, "");
     var b = bookById(state.current);
+    for (var i = 0; i < BOOKS.length; i++) {
+      if (BOOKS[i].compact && s.indexOf(BOOKS[i].prefix.toUpperCase()) === 0) { b = BOOKS[i]; break; }
+    }
     var n = listOf(b.id).length;
     var html = '<section class="card"><h1 style="margin:0 0 8px;font-size:19px">문항을 찾지 못했어요</h1>';
     html += '<p style="margin:0;color:var(--muted);font-size:13.5px">“' + esc(raw || "") +
-      '”에 해당하는 문항 코드가 없어요. <b>' + esc(b.prefix) + '-01 ~ ' + esc(b.prefix) + '-' + padNo(n) +
+      '”에 해당하는 문항 코드가 없어요. <b>' + esc(codeRange(b, n)) +
       '</b> 형식으로 넣거나, 검색창에 낱말(회전·닮음·내심)을 넣어 보세요.</p>';
     html += '<p style="margin:12px 0 0"><button type="button" class="btn btn-primary" id="btnGoList">문항 목록 보기</button></p></section>';
     app.innerHTML = html;
@@ -2235,7 +2298,7 @@
     if (results.length) { runSuggestion(results[0]); return; }
     var code = parseCode(raw, state.current);
     if (code && itemByCode(code)) { openItem(code, false); return; }
-    toast("‘" + raw + "’에 맞는 문항이 없어. 코드는 G-24 형식이야.");
+    toast("‘" + raw + "’에 맞는 문항이 없어. 코드는 G-24 · SC101 형식이야.");
   });
   document.getElementById("brandLink").addEventListener("click", function (ev) {
     ev.preventDefault();

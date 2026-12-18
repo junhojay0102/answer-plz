@@ -75,7 +75,12 @@
       "- 최종 답을 물으면 짧게 풀이를 짚은 뒤 답을 알려 줘.",
       "- 이 앱은 학습 전용이야. 학습과 무관한 질문·요청(잡담, 코딩, 다른 사진 설명 등)은 절대 답하지 말고 거절 JSON만 출력해.",
       "- 수식은 한 줄 텍스트로 써: ^, √, (a)/(b), ∠, °, ≤ ≥. LaTeX는 쓰지 마.",
-      "",
+      ""
+    ];
+    // 문제집 해설 창처럼 문항 정보(코드·단원·제목)가 있으면 함께 넣는다. 사진 풀이에는 없으므로 그대로면 빠진다.
+    var info = [c.code, c.unit, c.title].map(function (v) { return String(v == null ? "" : v).trim(); }).filter(Boolean);
+    if (info.length) lines.push("[문항] " + info.join(" · "), "");
+    lines.push(
       "[문제]",
       String(c.problem || ""),
       "",
@@ -90,7 +95,7 @@
       "",
       "[최종 답] " + String(c.answer || "") + (c.answerOpen ? "" : " (학생 화면에는 아직 가려져 있음)"),
       ""
-    ];
+    );
     if (c.answerNote) lines.push("[답 확인] " + c.answerNote, "");
     if (c.stageLabel) lines.push("[질문이 달린 단계] " + c.stageLabel, "");
     if (c.history && c.history.length) {

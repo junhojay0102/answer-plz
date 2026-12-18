@@ -395,6 +395,21 @@
   .qa-form input:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
   .qa-form .btn { flex: 0 0 auto; padding: 8px 12px; }
   .qa-hint { margin: 6px 2px 0; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+  .qa-keysetup {
+    margin: 0 0 10px; padding: 10px 11px; border: 1px solid var(--line); border-radius: 12px;
+    background: var(--bg); min-width: 0;
+  }
+  .qa-keytitle { margin: 0 0 3px; font-size: 12.5px; font-weight: 800; line-height: 1.5; word-break: keep-all; }
+  .qa-keydesc { margin: 0 0 8px; font-size: 11.5px; color: var(--muted); line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+  .qa-keydesc a { color: var(--accent); font-weight: 700; }
+  .qa-keyform { display: flex; gap: 6px; min-width: 0; }
+  .qa-keyform input {
+    flex: 1 1 auto; min-width: 0; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--text); font: inherit; font-size: 16px;
+  }
+  .qa-keyform input:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+  .qa-keyform .btn { flex: 0 0 auto; padding: 8px 12px; }
+  .qa-keyform input.shake { border-color: var(--warn); outline: 2px solid var(--warn-soft); }
 
   /* 수식 표기: 위첨자·아래첨자·분수 */
   sup, sub { font-size: 0.72em; line-height: 0; }
@@ -1217,6 +1232,18 @@
     ];
   }
 
+  /* 단계 카드에 보이는 내용을 질문용 문맥으로 옮긴다(3단계는 핵심 계산 + 자세한 풀이 + 본문 모두). */
+  function stageTextForFollow(st) {
+    if (!st) return "";
+    if (st.kind !== "full") return String(st.text || "").trim();
+    var parts = [];
+    function add(v) { var t = String(v == null ? "" : v).trim(); if (t && parts.indexOf(t) < 0) parts.push(t); }
+    (st.steps || []).forEach(add);
+    add(st.detail);
+    add(st.text);
+    return parts.join("\n");
+  }
+
   /* 단계 카드 4장(1·2·3단계 + 최종 답). 처음에는 s1 만 열려 있다.
    * 닫힌 카드는 본문을 DOM 에 아예 넣지 않아 스포일러를 막는다. */
   var STAGE_VIEWS = {};
@@ -1356,6 +1383,21 @@
     if (!body || !this.open[key]) return;
     body.innerHTML = this.bodyFor(key);
   };
+  StageView.prototype.refreshOpen = function () {
+    var host = this.host();
+    if (!host) return;
+    for (var i = 0; i < STAGE_ORDER.length; i++) {
+      if (this.open[STAGE_ORDER[i]]) this.refreshBody(STAGE_ORDER[i], host);
+    }
+  };
+  /* 키를 저장·삭제하면 열려 있는 모든 해설 창(단계 카드)의 질문 칸을 다시 그린다. */
+  function refreshOpenStageViews() {
+    Object.keys(STAGE_VIEWS).forEach(function (uid) {
+      var v = STAGE_VIEWS[uid];
+      if (!v.host()) { delete STAGE_VIEWS[uid]; return; }
+      v.refreshOpen();
+    });
+  }
   StageView.prototype.revealMasks = function (host) {
     var masks = host.querySelectorAll(".ans-mask");
     for (var i = 0; i < masks.length; i++) {
@@ -1366,6 +1408,7 @@
   };
   StageView.prototype.qaHtml = function (key) {
     var list = this.qa[key] || [];
+    var hasKey = !!getGeminiKey();
     var html = '<div class="stage-qa" data-qa="' + key + '"><div class="qa-thread">';
     list.forEach(function (item) {
       html += '<div class="qa-item q"><span class="who">나</span>' + esc(item.q) + '</div>';
@@ -1375,10 +1418,20 @@
       if (item.err) html += '<div class="qa-item err"><span class="who">튜터</span>' + esc(item.err) + '</div>';
     });
     html += '</div>';
+    if (!hasKey) {
+      html += '<div class="qa-keysetup" data-qa-keysetup>';
+      html += '<p class="qa-keytitle">🔑 바로 질문하려면 <b>Gemini API 키</b>가 한 번 필요해요.</p>';
+      html += '<p class="qa-keydesc"><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">AI Studio</a>에서 무료 키를 만들어 붙여넣어 주세요. 이 기기에만 저장되고, C15 프린터 앱과 같은 키를 써요.</p>';
+      html += '<form class="qa-keyform" data-qa-keyform autocomplete="off">';
+      html += '<input type="password" class="qa-keyinput" placeholder="Gemini API 키 (AIza…)" aria-label="Gemini API 키" autocomplete="off" autocapitalize="off" spellcheck="false">';
+      html += '<button type="submit" class="btn btn-primary">키 저장</button></form></div>';
+    }
     html += '<form class="qa-form" data-qa-form="' + key + '" autocomplete="off">';
     html += '<input type="text" class="qa-input" placeholder="예: 왜 여기서 이 식을 써?" aria-label="이 단계 추가 질문" maxlength="300" enterkeyhint="send">';
     html += '<button type="submit" class="btn btn-primary qa-send">질문</button></form>';
-    html += '<p class="qa-hint">이 단계에서 막히는 부분을 물어보세요. 학습과 관련된 질문만 답해요.</p>';
+    html += '<p class="qa-hint">' + (hasKey
+      ? '이 단계에서 막히는 부분을 물어보세요. 학습과 관련된 질문만 답해요.'
+      : '🔑 위 칸에 키를 저장하면 이 입력창으로 바로 질문할 수 있어요. 학습과 관련된 질문만 답해요.') + '</p>';
     html += '</div>';
     return html;
   };
@@ -1386,6 +1439,7 @@
     var f = this.cfg.follow || {};
     var labels = { s1: "1단계 · 핵심 조건/개념", s2: "2단계 · 접근/식 세우기", s3: "3단계 · 상세 계산/풀이", ans: "최종 답" };
     return {
+      code: f.code || "", unit: f.unit || "", title: f.title || "",
       problem: f.problem || "", step1: f.step1 || "", step2: f.step2 || "", step3: f.step3 || "",
       answer: f.answer || "", answerNote: f.answerNote || "",
       stageLabel: labels[key] || key, answerOpen: !!this.open.ans
@@ -1400,7 +1454,7 @@
     this.refreshBody(key, this.host());
     try {
       var apiKey = getGeminiKey();
-      if (!apiKey) throw new Error("Gemini API 키가 필요해요. 위 🔑 키에서 먼저 저장해 주세요.");
+      if (!apiKey) throw new Error("Gemini API 키가 필요해요. 질문 입력창 위 🔑 칸에서 먼저 저장해 주세요.");
       var history = list.slice(0, -1).filter(function (h) { return !h.loading && h.a && !h.refused && !h.err; });
       var ctx = Object.assign(this.followContext(key), { history: history });
       var prompt = AnsAI.followPrompt(ctx, q);
@@ -1449,7 +1503,44 @@
     var q = input ? input.value.trim() : "";
     if (!q) { toast("질문을 입력해 주세요."); if (input) input.focus(); return; }
     if (view.qaBusy[key]) return;
+    if (!getGeminiKey()) {
+      toast("Gemini API 키를 먼저 저장해 주세요. 질문 입력창 위 🔑 칸에 붙여넣으면 돼요.");
+      var qa = form.closest(".stage-qa");
+      var ki = qa ? qa.querySelector(".qa-keyinput") : null;
+      if (ki) {
+        try { ki.focus(); } catch (e) {}
+        ki.classList.add("shake");
+        setTimeout(function () { ki.classList.remove("shake"); }, 1200);
+      }
+      return;
+    }
     view.ask(key, q);
+  });
+
+  // 해설 창의 질문 칸에서 바로 Gemini API 키 저장(C15 프린터 앱과 같은 localStorage 키)
+  document.addEventListener("submit", function (ev) {
+    var kf = ev.target && ev.target.closest ? ev.target.closest(".qa-keyform") : null;
+    if (!kf) return;
+    ev.preventDefault();
+    var inp = kf.querySelector(".qa-keyinput");
+    var v = inp ? inp.value.trim() : "";
+    if (v.length < 20) {
+      toast("키가 너무 짧아요. AI Studio에서 받은 키 전체를 붙여넣어 주세요.");
+      if (inp) inp.focus();
+      return;
+    }
+    if (!lsSet(GKEY, v)) { toast("이 브라우저에는 키를 저장할 수 없어요(저장소 차단)."); return; }
+    refreshKeyCard();
+    applyKeyVisibility();
+    var host = kf.closest("[data-sv]");
+    var qa = kf.closest(".stage-qa");
+    var key = qa ? qa.getAttribute("data-qa") : null;
+    refreshOpenStageViews();
+    toast("Gemini API 키를 저장했어요. 이제 바로 질문할 수 있어요.");
+    if (host && key) {
+      var qi = host.querySelector('.stage-qa[data-qa="' + key + '"] .qa-input');
+      if (qi) { try { qi.focus(); } catch (e) {} }
+    }
   });
 
   /* ── 목록·문항 렌더 ── */
@@ -1574,9 +1665,21 @@
     html += '<p class="stage-guide">답은 가려져 있어요. <b>1단계 힌트</b>부터 차례로 펼쳐 보세요.</p>';
     html += '</section>';
 
+    var stages = buildItemStages(it);
     var sv = new StageView({
       answer: it.answer, answerNote: it.answerNote || "",
-      stages: buildItemStages(it)
+      stages: stages,
+      follow: {
+        code: it.code,
+        unit: [it.chapter, it.unit].filter(Boolean).join(" · "),
+        title: it.summary || "",
+        problem: String(it.question || "").trim(),
+        step1: stageTextForFollow(stages[0]),
+        step2: stageTextForFollow(stages[1]),
+        step3: stageTextForFollow(stages[2]),
+        answer: it.answer || "",
+        answerNote: it.answerNote || ""
+      }
     });
     html += '<div class="stage-wrap" data-sv="' + sv.uid + '">' + sv.html() + '</div>';
 
@@ -1749,6 +1852,7 @@
     keyPanelForced = false; backupForced = false;
     refreshKeyCard();
     applyKeyVisibility();
+    refreshOpenStageViews();
     toast("키를 이 브라우저에만 저장했어요.");
   });
 
@@ -1765,6 +1869,7 @@
     lsDel(GKEY);
     document.getElementById("scanKeyInput").value = "";
     applyKeyVisibility();
+    refreshOpenStageViews();
     toast("저장한 키를 지웠어요.");
   });
 
@@ -1819,6 +1924,7 @@
     keyPanelForced = false; backupForced = false;
     applyKeyVisibility();
     refreshKeyCard();
+    refreshOpenStageViews();
     var label = names.map(function (n) { return KEY_LABEL[n]; }).join(" · ");
     var msg = names.length
       ? "🔓 " + label + " " + names.length + "개를 불러왔어요. 이 브라우저(localStorage)에만 저장돼요."

@@ -291,6 +291,14 @@
 
   .cta-card { background: linear-gradient(180deg, var(--accent-soft), var(--surface)); }
   .cta-card p { margin: 8px 2px 0; font-size: 12px; color: var(--muted); line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+  .cta-card > * + .c15-choice { margin-top: 10px; }
+  .c15-choice { display: flex; gap: 8px; align-items: stretch; min-width: 0; }
+  .c15-btn {
+    flex: 1 1 0; min-width: 0; padding: 13px 8px; font-size: 14.5px; border-radius: 13px;
+    white-space: normal; line-height: 1.35; word-break: keep-all; text-align: center;
+  }
+  .c15-btn.btn-answer { background: var(--surface); border-color: var(--accent); color: var(--accent); }
+  @media (max-width: 330px) { .c15-choice { flex-direction: column; } }
   .footnote { font-size: 12px; color: var(--muted); text-align: center; margin-top: 18px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
 
   .toast {
@@ -1631,6 +1639,21 @@
       "&body=" + encodeURIComponent(it.labelBody || "") + "&fsize=18";
   }
 
+  /* 문제 라벨: 답·해설 없이 문제 본문만 C15 라벨로 넘긴다. <u> 같은 표시 태그는 글자만 남긴다. */
+  function plainQuestion(raw) {
+    return String(raw == null ? "" : raw)
+      .replace(/<br\s*\/?>/gi, "\n")
+      .replace(/<\/?[a-zA-Z][^>]*>/g, "")
+      .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&")
+      .trim();
+  }
+
+  function c15ProblemUrl(it, b) {
+    var title = it.code + " · " + (it.unit || (b && b.name) || "");
+    return C15_APP + "?title=" + encodeURIComponent(title) +
+      "&body=" + encodeURIComponent(plainQuestion(it.question)) + "&fsize=18";
+  }
+
   function renderItem(it) {
     var bookId = bookIdOfCode(it.code);
     var b = bookById(bookId);
@@ -1688,8 +1711,11 @@
       html += '<a class="btn btn-primary btn-big" id="btnStudy" href="' + esc(it.studyUrl) + '" target="_blank" rel="noopener">' + esc(it.studyLabel || "📝 study-lab에서 AI 서술형 첨삭받기") + '</a>';
       html += '<p>내가 쓴 서술형 답안을 <b>study-lab</b>에 적으면 Gemini가 <b>채점 기준별 충족 여부와 근거</b>를 짚어 줘요. 모범 답안과 자가 체크도 함께 있어요.</p>';
     }
-    html += '<a class="btn btn-primary btn-big" id="btnC15" href="' + esc(c15Url(it)) + '">🖨️ C15 라벨로 바로 인쇄</a>';
-    html += '<p>C15 프린터 앱이 열리며 이 문항의 <b>정답·핵심 풀이</b>가 384px 흑백 라벨로 자동으로 만들어져요. 그다음 <b>C15 바로 인쇄</b>만 누르면 돼요.</p>';
+    html += '<div class="c15-choice">';
+    html += '<a class="btn btn-primary c15-btn" id="btnC15Problem" href="' + esc(c15ProblemUrl(it, b)) + '">📝 문제 라벨 인쇄</a>';
+    html += '<a class="btn c15-btn btn-answer" id="btnC15Answer" href="' + esc(c15Url(it)) + '">✅ 답·해설 라벨 인쇄</a>';
+    html += '</div>';
+    html += '<p>오답노트에 붙여서 다시 풀 때는 <b>문제 라벨</b>, 핵심 풀이를 같이 붙일 때는 <b>답·해설 라벨</b>을 골라 바로 인쇄하세요. C15 프린터 앱이 열리며 384px 흑백 라벨이 자동으로 만들어지고, <b>C15 바로 인쇄</b>만 누르면 돼요.</p>';
     html += '</section>';
 
     html += '<p class="footnote">QR 해설 주소: ' + esc((state.data && state.data.meta.testUrl) || "https://junhojay0102.github.io/answer-plz/") +

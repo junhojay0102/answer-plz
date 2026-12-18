@@ -72,7 +72,7 @@ QR·OMR 앱이 쓰는 `?q=` 주소와 `?book=`·`?code=` 주소는 그대로 동
 | `ai.js` | Gemini 호출·프롬프트(가드레일 포함)·JSON 파싱·오류 메시지 |
 | `keys.js` | C15 프린터 앱과 호환되는 `keys.enc.json` 암호화·복호화 모듈(`C15Keys`) |
 
-QA 스크립트는 `/workspace/work/answer-plz-qa/qa_no_lt.py`(360×800 모바일·1280×900 데스크톱 Playwright), 스크린샷은 `/workspace/downloads/answer-plz-qa/`에 있습니다.
+QA 스크립트는 `/workspace/work/answer-plz-qa/qa_no_lt.py`(360×800 모바일·1280×900 데스크톱 Playwright), `qa_follow.py`(바로 질문), `qa_c15_choice.py`(C15 문제·답 라벨 선택 인쇄), 스크린샷은 `/workspace/downloads/answer-plz-qa/`에 있습니다.
 
 ## 구성
 
@@ -84,9 +84,12 @@ QA 스크립트는 `/workspace/work/answer-plz-qa/qa_no_lt.py`(360×800 모바�
 | `kr_solutions.json` | 📖 국어 탈내신 교양 비문학 16문항(`KR101`~`KR116`). `chapter`(세트)·`setNo`(1~4)·`essay`(서술형 4)·`studyUrl` |
 | `wb1fig/` | 1권 도형 그림 PNG(300dpi, `g01.png`~`g60.png`, 개념 패턴 `c11`~`c32`) |
 
-각 문항의 **🖨️ C15 라벨로 바로 인쇄** 버튼은
-`https://junhojay0102.github.io/c15-printer/?title=…&body=…&fsize=18` 로 이동해,
+각 문항 하단의 C15 인쇄 영역은 **📝 문제 라벨 인쇄**와 **✅ 답·해설 라벨 인쇄** 두 버튼을 고릅니다.
+둘 다 `https://junhojay0102.github.io/c15-printer/?title=…&body=…&fsize=18` 로 이동해,
 C15 앱의 `직접 쓰기` 탭에 라벨 제목·내용을 채우고 384px 미리보기를 띄웁니다.
+
+- `#btnC15Problem`(문제 라벨): 제목 `코드 · 단원`, 본문은 문제 본문(`question`, `<u>` 같은 표시 태그만 제거) — 정답·해설 없음
+- `#btnC15Answer`(답·해설 라벨): 기존 `c15Url`(JSON의 `c15Url` 또는 `labelTitle`/`labelBody`) — 정답·핵심 풀이
 
 ## 교재 추가하기
 

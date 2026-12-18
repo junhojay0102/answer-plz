@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>문항 해설 · 레벨테스트 30제 / 1권 도형 60제 / 과학 중1 개념 1회독 / 국어 탈내신 비문학</title>
-<meta name="description" content="중등 심화 레벨테스트 30문항·1권 도형 60제·과학 중1 개념 1회독 30문항·국어 탈내신 비문학 16문항 해설 — 교재 드롭다운·검색 자동완성, QR로 열고 C15 라벨로 바로 인쇄">
+<title>문항 해설 · 1권 도형 60제 / 과학 중1 개념 1회독 / 국어 탈내신 비문학</title>
+<meta name="description" content="1권 도형 60제·과학 중1 개념 1회독 30문항·국어 탈내신 비문학 16문항 해설 — 교재 드롭다운·검색 자동완성, QR로 열고 C15 라벨로 바로 인쇄">
 <meta name="theme-color" content="#ffffff">
 <style>
   :root {
@@ -479,15 +479,15 @@
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="./" id="brandLink">
-      <span class="dot" id="brandDot">LT</span>
+      <span class="dot" id="brandDot">G</span>
       <span>문항 해설</span>
     </a>
 
     <div class="booksel" id="bookSel">
       <button type="button" class="bookbtn" id="bookBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="bookMenu" aria-label="교재 선택">
-        <span class="bk-badge" id="bkBadge">LT</span>
-        <span class="bk-name" id="bkName">레벨테스트 30제</span>
-        <span class="bk-count" id="bkCount">30문항</span>
+        <span class="bk-badge" id="bkBadge">G</span>
+        <span class="bk-name" id="bkName">1권 도형 60제</span>
+        <span class="bk-count" id="bkCount">60문항</span>
         <span class="bk-caret" aria-hidden="true">▼</span>
       </button>
       <ul class="bookmenu" id="bookMenu" role="listbox" aria-label="교재 목록" hidden></ul>
@@ -630,15 +630,6 @@
   // id·file·prefix·badge·name·sub·count·keys·filters 만 채우면 드롭다운·검색에 자동으로 들어간다.
   var BOOKS = [
     {
-      id: "lt", file: "./solutions.json", prefix: "LT", badge: "LT",
-      name: "레벨테스트 30제",
-      full: "중등 심화 수학 레벨테스트",
-      sub: "중1~3 최상위 심화 · 30문항",
-      count: "30문항",
-      keys: ["레벨테스트", "레벨", "level test", "심화", "중등 심화", "30제"],
-      filters: [["all", "전체 30"], ["1-10", "1~10번 · 기본"], ["11-20", "11~20번 · 상"], ["21-30", "21~30번 · 최상"]]
-    },
-    {
       id: "wb1", file: "./wb1_solutions.json", prefix: "G", badge: "G",
       name: "1권 도형 60제",
       full: "1권 도형 집중 마스터 60제",
@@ -748,7 +739,7 @@
   function parseCode(raw, bookId) {
     if (!raw) return null;
     var s = String(raw).trim().toUpperCase().replace(/\s+/g, "");
-    // 1) 이미 있는 문항 코드와 정확히 일치하면 그대로 (SC101, KR104, G-08, LT-01)
+    // 1) 이미 있는 문항 코드와 정확히 일치하면 그대로 (SC101, KR104, G-08)
     for (var bi = 0; bi < BOOKS.length; bi++) {
       var its = listOf(BOOKS[bi].id);
       for (var ii = 0; ii < its.length; ii++) if (its[ii].code.toUpperCase() === s) return its[ii].code;

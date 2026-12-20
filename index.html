@@ -425,17 +425,7 @@
   .frac .num { padding: 0 3px; border-bottom: 1.5px solid currentColor; }
   .frac .den { padding: 0 3px; }
 
-  /* ══════════ 📷 문제 찍기 (FAB · 전체 화면 모달) ══════════ */
-  .scan-fab {
-    position: fixed; right: 14px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 30;
-    display: inline-flex; align-items: center; gap: 7px;
-    padding: 12px 17px; border-radius: 999px; border: 0; cursor: pointer;
-    background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff;
-    font: inherit; font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em;
-    box-shadow: 0 10px 26px rgba(29, 78, 216, 0.38);
-  }
-  .scan-fab:active { transform: scale(0.97); }
-  .scan-fab .ico { font-size: 17px; line-height: 1; }
+  /* ══════════ 📷 문제 찍기 (전체 화면 모달) ══════════ */
   body.modal-open { overflow: hidden; }
   .scan-overlay { position: fixed; inset: 0; z-index: 60; background: var(--bg); display: flex; flex-direction: column; overflow: hidden; }
   .scan-overlay[hidden] { display: none; }
@@ -493,17 +483,12 @@
     .stage-head { padding: 12px 11px; gap: 7px; }
     .stage-body { padding: 11px 12px 13px; }
     .stage-lock { font-size: 10.5px; }
-    .scan-fab { right: 10px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); padding: 11px 14px; font-size: 14px; }
   }
 
   /* ══════════ 학습지원 앱(StudyAndroid · v1.5.0+) 안에서만: 하단 둥근 탭 바가 웹뷰 아래 56dp를 덮는다 (S26+ 실측 56dp + 여백 12px = 68px) ══════════ */
-  html.in-study-app main { padding-bottom: 140px; }
-  html.in-study-app .scan-fab { bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
+  html.in-study-app main { padding-bottom: 112px; }
   html.in-study-app .toast { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
   html.in-study-app .scan-body { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
-  @media (max-width: 380px) {
-    html.in-study-app .scan-fab { bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
-  }
 </style>
 <script>
   /* 학습지원 앱 WebView에는 window.StudyAndroid 브리지가 노출된다(v1.5.0+). 앱 안에서만 하단 UI를 탭 바 위로 올린다. */
@@ -544,10 +529,6 @@
 <main id="app">
   <div class="skel">해설 데이터를 불러오는 중…</div>
 </main>
-
-<button type="button" class="scan-fab" id="btnScanFab" aria-haspopup="dialog" aria-controls="scanOverlay">
-  <span class="ico" aria-hidden="true">📷</span><span>문제 찍기</span>
-</button>
 
 <input type="file" id="fileCamera" accept="image/*" capture="environment" hidden>
 <input type="file" id="fileGallery" accept="image/*" hidden>
@@ -2103,7 +2084,6 @@
     scan.drag = null;
   }
 
-  document.getElementById("btnScanFab").addEventListener("click", openScan);
   document.getElementById("scanClose").addEventListener("click", closeScan);
   document.addEventListener("keydown", function (ev) {
     if (ev.key === "Escape" && !scanOverlay.hidden) closeScan();

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>문항 해설 · 1권 도형 60제 / 과학 중1 개념 1회독 / 국어 탈내신 비문학</title>
-<meta name="description" content="1권 도형 60제·과학 중1 개념 1회독 30문항·국어 탈내신 비문학 16문항 해설 — 교재 드롭다운·검색 자동완성, QR로 열고 C15 라벨로 바로 인쇄">
+<title>문항 해설 · 1권 도형 60제</title>
+<meta name="description" content="1권 도형 60제 60문항 해설 — 교재 드롭다운·검색 자동완성, QR로 열고 C15 라벨로 바로 인쇄">
 <meta name="theme-color" content="#ffffff">
 <style>
   :root {
@@ -658,6 +658,7 @@
     },
     {
       id: "sc101", file: "./sc_solutions.json", prefix: "SC", badge: "SC",
+      hidden: true,
       compact: true, codeBase: 100,
       name: "과학 중1 개념 1회독",
       full: "🔬 과학 중1 개념 1회독",
@@ -671,6 +672,7 @@
     },
     {
       id: "kr101", file: "./kr_solutions.json", prefix: "KR", badge: "KR",
+      hidden: true,
       compact: true, codeBase: 100,
       name: "국어 탈내신 비문학",
       full: "📖 국어 탈내신 교양 비문학",
@@ -775,10 +777,24 @@
 
   /* ── 교재 드롭다운 ── */
 
+  // hidden: true 교재는 기본 드롭다운·목록·검색 자동완성에서 숨긴다.
+  // 지금 직접 링크로 그 교재를 보고 있을 때만 현재 교재로 메뉴에 남겨 돌아갈 수 있게 한다.
+  // 데이터·직접 링크(?code=SC101, ?book=sc101 등)는 그대로 동작한다.
+  var bookMenuSig = null;
   function buildBookMenu() {
+    var list = BOOKS.filter(function (b) { return !b.hidden || b.id === state.current; });
+    var sig = state.current + "|" + list.map(function (b) { return b.id; }).join(",");
+    if (sig === bookMenuSig) {
+      Array.prototype.forEach.call(bookMenu.querySelectorAll(".bookopt"), function (btn) {
+        btn.setAttribute("aria-selected", btn.getAttribute("data-book") === state.current ? "true" : "false");
+      });
+      return;
+    }
+    bookMenuSig = sig;
     var html = "";
-    BOOKS.forEach(function (b) {
-      html += '<li role="none"><button type="button" class="bookopt" role="option" aria-selected="false" data-book="' +
+    list.forEach(function (b) {
+      html += '<li role="none"><button type="button" class="bookopt" role="option" aria-selected="' +
+        (b.id === state.current ? "true" : "false") + '" data-book="' +
         esc(b.id) + '"><span class="bk-badge">' + esc(b.badge) + '</span>' +
         '<span class="opt-main"><span class="opt-name">' + esc(b.name) + '</span>' +
         '<span class="opt-sub">' + esc(b.sub) + '</span></span>' +
@@ -797,9 +813,7 @@
     $("#bkCount").textContent = b.count || "";
     $("#brandDot").textContent = b.badge;
     qInput.placeholder = b.placeholder || ("검색: " + b.prefix + "-15, 회전");
-    Array.prototype.forEach.call(bookMenu.querySelectorAll(".bookopt"), function (btn) {
-      btn.setAttribute("aria-selected", btn.getAttribute("data-book") === b.id ? "true" : "false");
-    });
+    buildBookMenu();
   }
 
   function openBookMenu() {
@@ -945,6 +959,7 @@
     if (!cq) {
       var books = [];
       BOOKS.forEach(function (b) {
+        if (b.hidden) return;
         var s = bookScore(b, qc);
         if (s) books.push({ type: "book", book: b, score: s });
       });
@@ -954,6 +969,7 @@
       var tokens = q.split(" ").filter(Boolean);
       var hits = [];
       INDEX.forEach(function (rec) {
+        if (rec.book.hidden) return;
         var sc = keywordScore(rec, tokens);
         if (sc > 0) hits.push({ type: "item", rec: rec, score: sc });
       });
@@ -962,6 +978,7 @@
     } else {
       var hits2 = [];
       INDEX.forEach(function (rec) {
+        if (rec.book.hidden) return;
         var sc = codeScore(rec, cq);
         if (sc > 0) hits2.push({ type: "item", rec: rec, score: sc });
       });
@@ -1044,9 +1061,20 @@
     if (opts[i].scrollIntoView) opts[i].scrollIntoView({ block: "nearest" });
   }
 
+  // 숨김 교재의 문항 코드를 직접 입력한 경우에는 자동완성을 띄우지 않고,
+  // Enter/열기로 바로 열 수 있게 둔다(직접 코드 조회 유지).
+  function isHiddenDirectCode(raw) {
+    var code = parseCode(raw, state.current);
+    if (!code) return false;
+    var it = itemByCode(code);
+    if (!it) return false;
+    return !!bookById(bookIdOfCode(it.code)).hidden;
+  }
+
   function updateSuggest() {
     var raw = qInput.value.trim();
     if (!raw) { closeSuggest(); return; }
+    if (isHiddenDirectCode(raw)) { closeSuggest(); return; }
     var list = searchSuggestions(raw);
     sg.list = list;
     sg.raw = raw;
@@ -1753,6 +1781,7 @@
     p.delete("q");
     p.delete("code");
     p.delete("book");
+    p.delete("wb");
     if (code) p.set("q", code);
     else if (bookId) p.set("book", bookId);
     var qs = p.toString();
@@ -1778,7 +1807,7 @@
   function route(replace) {
     var p = new URLSearchParams(location.search);
     var raw = p.get("q") || p.get("code");
-    var bk = p.get("book");
+    var bk = p.get("book") || p.get("wb");
     if (bk) state.current = normBook(bk);
     if (!raw) {
       state.data = state.books[state.current] || null;
@@ -2414,7 +2443,7 @@
     if (results.length) { runSuggestion(results[0]); return; }
     var code = parseCode(raw, state.current);
     if (code && itemByCode(code)) { openItem(code, false); return; }
-    toast("‘" + raw + "’에 맞는 문항이 없어. 코드는 G-24 · SC101 형식이야.");
+    toast("‘" + raw + "’에 맞는 문항이 없어. 코드는 G-24 · G-60 형식이야.");
   });
   document.getElementById("brandLink").addEventListener("click", function (ev) {
     ev.preventDefault();
@@ -2441,7 +2470,8 @@
         if (Object.keys(loaded).length === BOOKS.length) {
           buildIndex();
           var p = new URLSearchParams(location.search);
-          if (p.get("book")) state.current = normBook(p.get("book"));
+          var bk0 = p.get("book") || p.get("wb");
+          if (bk0) state.current = normBook(bk0);
           state.data = state.books[state.current] || null;
           syncBookUI();
           if (errs === BOOKS.length) {

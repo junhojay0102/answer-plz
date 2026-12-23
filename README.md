@@ -85,6 +85,15 @@ QA 스크립트는 `/workspace/work/answer-plz-qa/qa_no_lt.py`(360×800 모바�
 | `wb1_solutions.json` | 1권 도형 60문항(`G-01`~`G-60`). `chapter`·`advanced`(QR 여부)·`unit`·`difficulty` 포함 |
 | `sc_solutions.json` | 🔬 과학 중1 개념 1회독 30문항(`SC101`~`SC130`). `chapter`(단원)·`unitNo`(1~6)·`answer`·`answerNote`·`step1/2/3` |
 | `kr_solutions.json` | 📖 국어 탈내신 교양 비문학 16문항(`KR101`~`KR116`). `chapter`(세트)·`setNo`(1~4)·`essay`(서술형 4)·`studyUrl` |
+
+## 종합 학습실 바로가기 (`#btnStudy`, 2026-12-23)
+
+- 해설 화면 CTA 카드 맨 위에 `#btnStudy` 버튼이 뜬다(항목에 `studyUrl`·`studyLabel`·`studyNote` 가 있을 때).
+- `wb1_solutions.json` 60문항 전부: `https://junhojay0102.github.io/study-lab/geom/?q=G-xx` — 종합 학습실 `geom/` 문항 도형 탭에서 그 문항 카드를 강조·스크롤하고 `해설에서 넘어왔어요 → 해설 보기` 링크를 띄운다. 버튼 문구 `📐 종합 학습실에서 도형 G-xx 보기`.
+- `sc_solutions.json` 30문항 전부: `https://junhojay0102.github.io/study-lab/?code=SCxxx` (종합 학습실 과학 탭). 버튼 문구 `🧪 종합 학습실에서 SCxxx 문제 보기`.
+- `kr_solutions.json` 16문항 전부: `https://junhojay0102.github.io/study-lab/?code=KRxxx` (국어 탭). 서술형 `KR104·108·112·116` 은 기존 `📝 study-lab에서 AI 서술형 첨삭받기` 링크·안내 문구 유지.
+- 버튼은 `target="_blank" rel="noopener"` — 학습지원 앱 안에서는 `Router.tabForUrl` 이 `/study-lab/…` 링크를 `lab` 탭으로 넘긴다.
+- QA: `study-lab` 저장소 `qa/qa_answer_geom_360.py` (360×800 로컬 37/37 PASS).
 | `wb1fig/` | 1권 도형 그림 PNG(300dpi, `g01.png`~`g60.png`, 개념 패턴 `c11`~`c32`) |
 
 각 문항 하단의 C15 인쇄 영역은 **📝 문제 라벨 인쇄**와 **✅ 답·해설 라벨 인쇄** 두 버튼을 고릅니다.

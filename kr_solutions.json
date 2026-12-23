@@ -40,6 +40,9 @@
    "figAlt": null,
    "query": "?code=KR101",
    "solutionUrl": "https://junhojay0102.github.io/answer-plz/?code=KR101",
+   "studyUrl": "https://junhojay0102.github.io/study-lab/?code=KR101",
+   "studyLabel": "📖 종합 학습실에서 KR101 문제 보기",
+   "studyNote": "종합 학습실 <b>국어</b> 탭에서 이 문제를 다시 풀고, 힌트·해설을 이어서 확인할 수 있어요.",
    "c15Url": "https://junhojay0102.github.io/c15-printer/?title=KR101+%C2%B7+%EC%A7%80%EB%AC%B8+%EB%82%B4%EC%9A%A9+%EC%9D%BC%EC%B9%98&body=%EB%8B%B5%3A+%E2%91%A3%EB%B2%88%0A%EC%83%8C%EB%8D%B8%EC%9D%80+%EB%B6%88%ED%8F%89%EB%93%B1%ED%95%9C+%EC%9E%AC%EC%82%B0%EC%9D%84+%EA%B5%AD%EA%B0%80%EA%B0%80+%EA%B0%95%EC%A0%9C%EB%A1%9C+%EB%82%98%EB%88%84%EB%8A%94+%EA%B2%83%EC%9D%B4+%EA%B0%9C%EC%9D%B8%EC%9D%98+%EC%9E%90%EC%9C%A0%EB%A5%BC+%EC%B9%A8%ED%95%B4%ED%95%9C%EB%8B%A4%EA%B3%A0+%EB%B9%84%ED%8C%90%ED%96%88%EB%8B%A4.&fsize=18"
   },
   {
@@ -71,6 +74,9 @@
    "figAlt": null,
    "query": "?code=KR102",
    "solutionUrl": "https://junhojay0102.github.io/answer-plz/?code=KR102",
+   "studyUrl": "https://junhojay0102.github.io/study-lab/?code=KR102",
+   "studyLabel": "📖 종합 학습실에서 KR102 문제 보기",
+   "studyNote": "종합 학습실 <b>국어</b> 탭에서 이 문제를 다시 풀고, 힌트·해설을 이어서 확인할 수 있어요.",
    "c15Url": "https://junhojay0102.github.io/c15-printer/?title=KR102+%C2%B7+%EB%AA%85%EC%A0%9C+O%2FX+%ED%8C%90%EB%8B%A8&body=%EB%8B%B5%3A+%E2%91%A0%EB%B2%88%0A%E3%84%B1&fsize=18"
   },
   {
@@ -102,6 +108,9 @@
    "figAlt": null,
    "query": "?code=KR103",
    "solutionUrl": "https://junhojay0102.github.io/answer-plz/?code=KR103",
+   "studyUrl": "https://junhojay0102.github.io/study-lab/?code=KR103",
+   "studyLabel": "📖 종합 학습실에서 KR103 문제 보기",
+   "studyNote": "종합 학습실 <b>국어</b> 탭에서 이 문제를 다시 풀고, 힌트·해설을 이어서 확인할 수 있어요.",
    "c15Url": "https://junhojay0102.github.io/c15-printer/?title=KR103+%C2%B7+%EB%85%BC%EB%A6%AC+%EC%A0%81%EC%9A%A9&body=%EB%8B%B5%3A+%E2%91%A0%EB%B2%88%0A%EC%84%B8%EA%B8%88+%EA%B7%9C%EC%B9%99%EC%9D%84+%EC%A0%95%ED%95%A0+%EB%95%8C%2C+%EB%82%B4%EA%B0%80+%EB%B6%80%EC%9E%90%EA%B0%80+%EB%90%A0%EC%A7%80+%EA%B0%80%EB%82%9C%ED%95%B4%EC%A7%88%EC%A7%80+%EB%AA%A8%EB%A5%B8%EB%8B%A4%EA%B3%A0+%EA%B0%80%EC%A0%95%ED%95%98%EA%B3%A0+%EC%96%B4%EB%8A%90+%EC%B2%98%EC%A7%80%EC%97%90%EC%84%9C%EB%8F%84+%EB%82%A9%EB%93%9D%ED%95%A0+%EA%B7%9C%EC%B9%99%EC%9D%84+%EC%A0%95%ED%95%9C%EB%8B%A4.&fsize=18"
   },
   {
@@ -132,6 +141,7 @@
    "labelBody": "모범 답안·채점 기준 3개\nAI 첨삭: study-lab\n?code=KR104",
    "studyUrl": "https://junhojay0102.github.io/study-lab/?code=KR104",
    "studyLabel": "📝 study-lab에서 AI 서술형 첨삭받기",
+   "studyNote": "내가 쓴 서술형 답안을 <b>종합 학습실</b>에 적으면 Gemini가 <b>채점 기준별 충족 여부와 근거</b>를 짚어 줘요. 모범 답안과 자가 체크도 함께 있어요.",
    "figure": null,
    "figAlt": null,
    "query": "?code=KR104",
@@ -167,6 +177,9 @@
    "figAlt": null,
    "query": "?code=KR105",
    "solutionUrl": "https://junhojay0102.github.io/answer-plz/?code=KR105",
+   "studyUrl": "https://junhojay0102.github.io/study-lab/?code=KR105",
+   "studyLabel": "📖 종합 학습실에서 KR105 문제 보기",
+   "studyNote": "종합 학습실 <b>국어</b> 탭에서 이 문제를 다시 풀고, 힌트·해설을 이어서 확인할 수 있어요.",
    "c15Url": "https://junhojay0102.github.io/c15-printer/?title=KR105+%C2%B7+%EC%A7%80%EB%AC%B8+%EB%82%B4%EC%9A%A9+%EC%9D%BC%EC%B9%98&body=%EB%8B%B5%3A+%E2%91%A2%EB%B2%88%0A%EC%BF%A4%EC%9D%80+%EC%84%9C%EB%A1%9C+%EB%8B%A4%EB%A5%B8+%ED%8C%A8%EB%9F%AC%EB%8B%A4%EC%9E%84%EC%9D%84+%EC%A4%91%EB%A6%BD%EC%A0%81%EC%9D%B8+%ED%95%98%EB%82%98%EC%9D%98+%EA%B8%B0%EC%A4%80%EC%9C%BC%EB%A1%9C+%EB%B9%84%EA%B5%90%ED%95%98%EA%B8%B0+%EC%96%B4%EB%A0%B5%EB%8B%A4%EA%B3%A0+%EB%B3%B4%EC%95%98%EB%8B%A4.&fsize=18"
   },
   {
@@ -198,6 +211,9 @@
    "figAlt": null,
    "query": "?code=KR106",
    "solutionUrl": "https://junhojay0102.github.io/answer-plz/?code=KR106",
+   "studyUrl": "https://junhojay0102.github.io/study-lab/?code=KR106",
+   "studyLabel": "📖 종합 학습실에서 KR106 문제 보기",
+   "studyNote": "종합 학습실 <b>국어</b> 탭에서 이 문제를 다시 풀고, 힌트·해설을 이어서 확인할 수 있어요.",
    "c15Url": "https://junhojay0102.github.io/c15-printer/?title=KR106+%C2%B7+%EB%AA%85%EC%A0%9C+O%2FX+%ED%8C%90%EB%8B%A8&body=%EB%8B%B5%3A+%E2%91%A0%EB%B2%88%0A%E3%84%B1&fsize=18"
   },
   {
@@ -229,6 +245,9 @@
    "figAlt": null,
    "query": "?code=KR107",
    "solutionUrl": "https://junhojay0102.github.io/answer-plz/?code=KR107",
+   "studyUrl": "https://junhojay0102.github.io/study-lab/?code=KR107",
+   "studyLabel": "📖 종합 학습실에서 KR107 문제 보기",
+   "studyNote": "종합 학습실 <b>국어</b> 탭에서 이 문제를 다시 풀고, 힌트·해설을 이어서 확인할 수 있어요.",
    "c15Url": "https://junhojay0102.github.io/c15-printer/?title=KR107+%C2%B7+%EB%85%BC%EB%A6%AC+%EC%A0%81%EC%9A%A9&body=%EB%8B%B5%3A+%E2%91%A2%EB%B2%88%0A%EA%B8%B0%EC%A1%B4+%ED%8C%A8%EB%9F%AC%EB%8B%A4%EC%9E%84+%EC%95%88%EC%97%90%EC%84%9C+%EA%B3%84%EC%82%B0%EC%9D%98+%EC%98%A4%EB%A5%98%EB%A5%BC+%EC%B0%BE%EC%95%84+%EC%8B%A4%ED%97%98+%EA%B2%B0%EA%B3%BC%EB%A5%BC+%EB%8B%A4%EC%8B%9C+%EB%A7%9E%EC%B6%B0+%EB%B3%B4%EB%8A%94+%EA%B2%83&fsize=18"
   },
   {
@@ -259,6 +278,7 @@
    "labelBody": "모범 답안·채점 기준 3개\nAI 첨삭: study-lab\n?code=KR108",
    "studyUrl": "https://junhojay0102.github.io/study-lab/?code=KR108",
    "studyLabel": "📝 study-lab에서 AI 서술형 첨삭받기",
+   "studyNote": "내가 쓴 서술형 답안을 <b>종합 학습실</b>에 적으면 Gemini가 <b>채점 기준별 충족 여부와 근거</b>를 짚어 줘요. 모범 답안과 자가 체크도 함께 있어요.",
    "figure": null,
    "figAlt": null,
    "query": "?code=KR108",
@@ -294,6 +314,9 @@
    "figAlt": null,
    "query": "?code=KR109",
    "solutionUrl": "https://junhojay0102.github.io/answer-plz/?code=KR109",
+   "studyUrl": "https://junhojay0102.github.io/study-lab/?code=KR109",
+   "studyLabel": "📖 종합 학습실에서 KR109 문제 보기",
+   "studyNote": "종합 학습실 <b>국어</b> 탭에서 이 문제를 다시 풀고, 힌트·해설을 이어서 확인할 수 있어요.",
    "c15Url": "https://junhojay0102.github.io/c15-printer/?title=KR109+%C2%B7+%EC%A7%80%EB%AC%B8+%EB%82%B4%EC%9A%A9+%EC%9D%BC%EC%B9%98&body=%EB%8B%B5%3A+%E2%91%A3%EB%B2%88%0A%EC%B9%B4%EB%84%88%EB%A8%BC%EC%9D%80+%EC%8B%9C%EC%8A%A4%ED%85%9C+1%EC%9D%B4+%EB%8A%98+%ED%8B%80%EB%A6%AC%EB%AF%80%EB%A1%9C+%EC%A7%81%EA%B4%80%EC%9D%84+%EB%AC%B4%EC%8B%9C%ED%95%B4%EC%95%BC+%ED%95%9C%EB%8B%A4%EA%B3%A0+%EB%B3%B4%EC%95%98%EB%8B%A4.&fsize=18"
   },
   {
@@ -325,6 +348,9 @@
    "figAlt": null,
    "query": "?code=KR110",
    "solutionUrl": "https://junhojay0102.github.io/answer-plz/?code=KR110",
+   "studyUrl": "https://junhojay0102.github.io/study-lab/?code=KR110",
+   "studyLabel": "📖 종합 학습실에서 KR110 문제 보기",
+   "studyNote": "종합 학습실 <b>국어</b> 탭에서 이 문제를 다시 풀고, 힌트·해설을 이어서 확인할 수 있어요.",
    "c15Url": "https://junhojay0102.github.io/c15-printer/?title=KR110+%C2%B7+%EB%AA%85%EC%A0%9C+O%2FX+%ED%8C%90%EB%8B%A8&body=%EB%8B%B5%3A+%E2%91%A1%EB%B2%88%0A%E3%84%B1%2C+%E3%84%B7&fsize=18"
   },
   {
@@ -356,6 +382,9 @@
    "figAlt": null,
    "query": "?code=KR111",
    "solutionUrl": "https://junhojay0102.github.io/answer-plz/?code=KR111",
+   "studyUrl": "https://junhojay0102.github.io/study-lab/?code=KR111",
+   "studyLabel": "📖 종합 학습실에서 KR111 문제 보기",
+   "studyNote": "종합 학습실 <b>국어</b> 탭에서 이 문제를 다시 풀고, 힌트·해설을 이어서 확인할 수 있어요.",
    "c15Url": "https://junhojay0102.github.io/c15-printer/?title=KR111+%C2%B7+%EB%85%BC%EB%A6%AC+%EC%A0%81%EC%9A%A9&body=%EB%8B%B5%3A+%E2%91%A0%EB%B2%88%0A%EB%89%B4%EC%8A%A4%EC%97%90%EC%84%9C+%EB%B9%84%ED%96%89%EA%B8%B0+%EC%82%AC%EA%B3%A0%EB%A5%BC+%EB%B3%B8+%EB%92%A4+%EB%B9%84%ED%96%89%EA%B8%B0%EA%B0%80+%EC%9E%90%EB%8F%99%EC%B0%A8%EB%B3%B4%EB%8B%A4+%EB%8D%94+%EC%9C%84%ED%97%98%ED%95%98%EB%8B%A4%EA%B3%A0+%EB%8A%90%EB%82%80%EB%8B%A4.&fsize=18"
   },
   {
@@ -386,6 +415,7 @@
    "labelBody": "모범 답안·채점 기준 3개\nAI 첨삭: study-lab\n?code=KR112",
    "studyUrl": "https://junhojay0102.github.io/study-lab/?code=KR112",
    "studyLabel": "📝 study-lab에서 AI 서술형 첨삭받기",
+   "studyNote": "내가 쓴 서술형 답안을 <b>종합 학습실</b>에 적으면 Gemini가 <b>채점 기준별 충족 여부와 근거</b>를 짚어 줘요. 모범 답안과 자가 체크도 함께 있어요.",
    "figure": null,
    "figAlt": null,
    "query": "?code=KR112",
@@ -421,6 +451,9 @@
    "figAlt": null,
    "query": "?code=KR113",
    "solutionUrl": "https://junhojay0102.github.io/answer-plz/?code=KR113",
+   "studyUrl": "https://junhojay0102.github.io/study-lab/?code=KR113",
+   "studyLabel": "📖 종합 학습실에서 KR113 문제 보기",
+   "studyNote": "종합 학습실 <b>국어</b> 탭에서 이 문제를 다시 풀고, 힌트·해설을 이어서 확인할 수 있어요.",
    "c15Url": "https://junhojay0102.github.io/c15-printer/?title=KR113+%C2%B7+%EC%A7%80%EB%AC%B8+%EB%82%B4%EC%9A%A9+%EC%9D%BC%EC%B9%98&body=%EB%8B%B5%3A+%E2%91%A2%EB%B2%88%0A%EB%B2%A4%EC%95%BC%EB%AF%BC%EC%9D%80+%EC%95%84%EC%9A%B0%EB%9D%BC%EC%9D%98+%EC%83%81%EC%8B%A4%EC%9D%84+%EC%98%88%EC%88%A0%EC%9D%98+%EA%B0%80%EC%B9%98%EA%B0%80+%EC%99%84%EC%A0%84%ED%9E%88+%EC%97%86%EC%96%B4%EC%A7%84+%EA%B2%83%EC%9C%BC%EB%A1%9C%EB%A7%8C+%EB%B3%B4%EC%95%98%EB%8B%A4.&fsize=18"
   },
   {
@@ -452,6 +485,9 @@
    "figAlt": null,
    "query": "?code=KR114",
    "solutionUrl": "https://junhojay0102.github.io/answer-plz/?code=KR114",
+   "studyUrl": "https://junhojay0102.github.io/study-lab/?code=KR114",
+   "studyLabel": "📖 종합 학습실에서 KR114 문제 보기",
+   "studyNote": "종합 학습실 <b>국어</b> 탭에서 이 문제를 다시 풀고, 힌트·해설을 이어서 확인할 수 있어요.",
    "c15Url": "https://junhojay0102.github.io/c15-printer/?title=KR114+%C2%B7+%EB%AA%85%EC%A0%9C+O%2FX+%ED%8C%90%EB%8B%A8&body=%EB%8B%B5%3A+%E2%91%A0%EB%B2%88%0A%E3%84%B1%2C+%E3%84%B4&fsize=18"
   },
   {
@@ -483,6 +519,9 @@
    "figAlt": null,
    "query": "?code=KR115",
    "solutionUrl": "https://junhojay0102.github.io/answer-plz/?code=KR115",
+   "studyUrl": "https://junhojay0102.github.io/study-lab/?code=KR115",
+   "studyLabel": "📖 종합 학습실에서 KR115 문제 보기",
+   "studyNote": "종합 학습실 <b>국어</b> 탭에서 이 문제를 다시 풀고, 힌트·해설을 이어서 확인할 수 있어요.",
    "c15Url": "https://junhojay0102.github.io/c15-printer/?title=KR115+%C2%B7+%EB%85%BC%EB%A6%AC+%EC%A0%81%EC%9A%A9&body=%EB%8B%B5%3A+%E2%91%A1%EB%B2%88%0A%EA%B0%99%EC%9D%80+%EA%B7%B8%EB%A6%BC%EC%9D%84+%EC%8A%A4%EB%A7%88%ED%8A%B8%ED%8F%B0%EC%9C%BC%EB%A1%9C+%EC%B0%8D%EC%96%B4+%EC%88%98%EB%A7%8E%EC%9D%80+%EC%82%AC%EB%9E%8C%EC%97%90%EA%B2%8C+%EB%B3%B4%EB%82%B4%EA%B3%A0%2C+%EB%88%84%EA%B5%AC%EB%82%98+%ED%99%94%EB%A9%B4%EC%9C%BC%EB%A1%9C+%EA%B7%B8+%EA%B7%B8%EB%A6%BC%EC%9D%84+%EB%B3%BC+%EC%88%98+%EC%9E%88%EA%B2%8C+%EB%90%9C%EB%8B%A4.&fsize=18"
   },
   {
@@ -513,6 +552,7 @@
    "labelBody": "모범 답안·채점 기준 3개\nAI 첨삭: study-lab\n?code=KR116",
    "studyUrl": "https://junhojay0102.github.io/study-lab/?code=KR116",
    "studyLabel": "📝 study-lab에서 AI 서술형 첨삭받기",
+   "studyNote": "내가 쓴 서술형 답안을 <b>종합 학습실</b>에 적으면 Gemini가 <b>채점 기준별 충족 여부와 근거</b>를 짚어 줘요. 모범 답안과 자가 체크도 함께 있어요.",
    "figure": null,
    "figAlt": null,
    "query": "?code=KR116",

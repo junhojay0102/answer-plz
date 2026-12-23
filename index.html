@@ -1730,8 +1730,8 @@
 
     html += '<section class="card cta-card">';
     if (it.studyUrl) {
-      html += '<a class="btn btn-primary btn-big" id="btnStudy" href="' + esc(it.studyUrl) + '" target="_blank" rel="noopener">' + esc(it.studyLabel || "📝 study-lab에서 AI 서술형 첨삭받기") + '</a>';
-      html += '<p>내가 쓴 서술형 답안을 <b>study-lab</b>에 적으면 Gemini가 <b>채점 기준별 충족 여부와 근거</b>를 짚어 줘요. 모범 답안과 자가 체크도 함께 있어요.</p>';
+      html += '<a class="btn btn-primary btn-big" id="btnStudy" href="' + esc(it.studyUrl) + '" target="_blank" rel="noopener">' + esc(it.studyLabel || "📝 종합 학습실에서 이어서 보기") + '</a>';
+      html += '<p>' + (it.studyNote || '내가 쓴 서술형 답안을 <b>종합 학습실</b>에 적으면 Gemini가 <b>채점 기준별 충족 여부와 근거</b>를 짚어 줘요. 모범 답안과 자가 체크도 함께 있어요.') + '</p>';
     }
     html += '<div class="c15-choice">';
     html += '<a class="btn btn-primary c15-btn" id="btnC15Problem" href="' + esc(c15ProblemUrl(it, b)) + '">📝 문제 라벨 인쇄</a>';
